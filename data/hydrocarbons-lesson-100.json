@@ -1,0 +1,1407 @@
+{
+  "id": "hydrocarbons-lesson-100",
+  "title": "Hydrocarbons Lesson: 100 MCQs",
+  "source": "Week 5 homologous series and hydrocarbon introduction; Weeks 10–11 organic reactions of hydrocarbons",
+  "questions": [
+    {
+      "id": "hc100-q1",
+      "type": "mcq",
+      "topic": "Organic compounds and hydrocarbons",
+      "prompt": "A student finds a substance containing carbon, hydrogen and oxygen in a laboratory. Which statement best describes the substance?",
+      "choices": [
+        "It must be a hydrocarbon because it contains carbon.",
+        "It may be organic, but it is not necessarily a hydrocarbon.",
+        "It must be inorganic because it contains oxygen.",
+        "It is a hydrocarbon if its formula contains hydrogen."
+      ],
+      "answer": 1,
+      "explanation": "Organic compounds contain carbon, but hydrocarbons contain ONLY carbon and hydrogen. Oxygen in the compound means it is not a hydrocarbon."
+    },
+    {
+      "id": "hc100-q2",
+      "type": "mcq",
+      "topic": "Organic compounds and hydrocarbons",
+      "prompt": "Which of the following substances is classified as a hydrocarbon?",
+      "choices": [
+        "Ethanol (C₂H₅OH)",
+        "Methanol (CH₃OH)",
+        "Ethene (C₂H₄)",
+        "Acetic acid (CH₃COOH)"
+      ],
+      "answer": 2,
+      "explanation": "Ethene contains only carbon and hydrogen. The other substances contain oxygen."
+    },
+    {
+      "id": "hc100-q3",
+      "type": "mcq",
+      "topic": "Organic compounds and hydrocarbons",
+      "prompt": "A researcher studies gasoline, crude oil and natural substances found in plants and animals. Which field of chemistry is mainly concerned with studying carbon compounds?",
+      "choices": [
+        "Inorganic chemistry",
+        "Analytical chemistry",
+        "Physical chemistry",
+        "Organic chemistry"
+      ],
+      "answer": 3,
+      "explanation": "Organic chemistry is the study of carbon and its compounds. These compounds are found in fossil fuels, plants and animals."
+    },
+    {
+      "id": "hc100-q4",
+      "type": "mcq",
+      "topic": "Organic compounds and hydrocarbons",
+      "prompt": "Which statement correctly describes the relationship between organic compounds and hydrocarbons?",
+      "choices": [
+        "All organic compounds are hydrocarbons.",
+        "All hydrocarbons are organic compounds.",
+        "All compounds containing oxygen are hydrocarbons.",
+        "All compounds containing hydrogen are organic compounds."
+      ],
+      "answer": 1,
+      "explanation": "Hydrocarbons are a type of organic compound, but organic compounds can contain other elements such as oxygen."
+    },
+    {
+      "id": "hc100-q5",
+      "type": "mcq",
+      "topic": "Organic compounds and hydrocarbons",
+      "prompt": "A compound has the molecular formula C₆H₁₂O₆. How should it be classified?",
+      "choices": [
+        "Organic compound and hydrocarbon.",
+        "Inorganic compound and hydrocarbon.",
+        "Organic compound but not hydrocarbon.",
+        "Inorganic compound but not hydrocarbon."
+      ],
+      "answer": 2,
+      "explanation": "Glucose is organic, but it contains oxygen. Therefore, it is not a hydrocarbon."
+    },
+    {
+      "id": "hc100-q6",
+      "type": "mcq",
+      "topic": "Organic compounds and hydrocarbons",
+      "prompt": "Which pair contains ONLY hydrocarbons?",
+      "choices": [
+        "Propane and butane.",
+        "Ethanol and propane.",
+        "Methanol and ethane.",
+        "Phenol and benzene."
+      ],
+      "answer": 0,
+      "explanation": "Propane (C₃H₈) and butane (C₄H₁₀) contain only carbon and hydrogen."
+    },
+    {
+      "id": "hc100-q7",
+      "type": "mcq",
+      "topic": "Organic compounds and hydrocarbons",
+      "prompt": "A student selects chloroform (CHCl₃) as a hydrocarbon because it contains carbon. What is the main mistake?",
+      "choices": [
+        "It contains too many carbon atoms.",
+        "It contains chlorine instead of hydrogen only.",
+        "It contains no carbon–carbon bonds.",
+        "It contains fewer hydrogen atoms than carbon atoms."
+      ],
+      "answer": 1,
+      "explanation": "A hydrocarbon must contain ONLY carbon and hydrogen. Chloroform contains chlorine."
+    },
+    {
+      "id": "hc100-q8",
+      "type": "mcq",
+      "topic": "Organic compounds and hydrocarbons",
+      "prompt": "Which substance is organic but contains an element other than carbon and hydrogen?",
+      "choices": [
+        "Propane (C₃H₈)",
+        "Benzene (C₆H₆)",
+        "Butane (C₄H₁₀)",
+        "Glucose (C₆H₁₂O₆)"
+      ],
+      "answer": 3,
+      "explanation": "Glucose contains carbon, hydrogen and oxygen, making it an organic compound but not a hydrocarbon."
+    },
+    {
+      "id": "hc100-q9",
+      "type": "mcq",
+      "topic": "Organic compounds and hydrocarbons",
+      "prompt": "A student is asked to identify the elements present in every hydrocarbon. Which answer is correct?",
+      "choices": [
+        "Carbon and hydrogen.",
+        "Carbon and oxygen.",
+        "Hydrogen and oxygen.",
+        "Carbon, hydrogen and nitrogen."
+      ],
+      "answer": 0,
+      "explanation": "The definition of a hydrocarbon is a compound containing only carbon and hydrogen."
+    },
+    {
+      "id": "hc100-q10",
+      "type": "mcq",
+      "topic": "Organic compounds and hydrocarbons",
+      "prompt": "Which classification is correct for the following substances?",
+      "choices": [
+        "NaCl is organic; C₂H₄ is inorganic.",
+        "CH₃OH is a hydrocarbon; C₂H₄ is organic.",
+        "C₂H₄ is a hydrocarbon; CH₃OH is organic.",
+        "CO₂ is a hydrocarbon; C₂H₄ is inorganic."
+      ],
+      "answer": 2,
+      "explanation": "Ethene contains only carbon and hydrogen, while methanol is organic but not a hydrocarbon."
+    },
+    {
+      "id": "hc100-q11",
+      "type": "mcq",
+      "topic": "Properties of organic compounds and carbon",
+      "prompt": "Why do many organic compounds react relatively slowly?",
+      "choices": [
+        "They contain ionic bonds between metals.",
+        "They contain covalent bonds between nonmetals.",
+        "They contain metallic bonds between atoms.",
+        "They contain hydrogen bonds between metals."
+      ],
+      "answer": 1,
+      "explanation": "Organic compounds commonly contain covalent bonds, which are associated with relatively slow reactions in many organic substances."
+    },
+    {
+      "id": "hc100-q12",
+      "type": "mcq",
+      "topic": "Properties of organic compounds and carbon",
+      "prompt": "A student connects an organic liquid to an electrical circuit, but the bulb does not light. Which property explains this observation?",
+      "choices": [
+        "Organic compounds are usually electrolytes.",
+        "Organic compounds usually contain free electrons.",
+        "Organic compounds are usually nonelectrolytes.",
+        "Organic compounds usually contain mobile ions."
+      ],
+      "answer": 2,
+      "explanation": "Organic compounds are generally nonelectrolytes, meaning they do not conduct electricity."
+    },
+    {
+      "id": "hc100-q13",
+      "type": "mcq",
+      "topic": "Properties of organic compounds and carbon",
+      "prompt": "Which set correctly describes the general properties of organic compounds in the lesson?",
+      "choices": [
+        "High melting points, high boiling points and water solubility.",
+        "Low melting points, high conductivity and water solubility.",
+        "High conductivity, slow reactions and water miscibility.",
+        "Low melting points, slow reactions and water insolubility."
+      ],
+      "answer": 3,
+      "explanation": "The lesson identifies organic compounds as generally having low melting and boiling points, slow reactions, no electrical conductivity and poor water solubility."
+    },
+    {
+      "id": "hc100-q14",
+      "type": "mcq",
+      "topic": "Properties of organic compounds and carbon",
+      "prompt": "A student mixes an organic liquid with water. The two liquids form separate layers. Which property is demonstrated?",
+      "choices": [
+        "Immiscibility.",
+        "Conductivity.",
+        "Electrolysis.",
+        "Neutralization."
+      ],
+      "answer": 0,
+      "explanation": "Immiscible liquids do not mix uniformly with each other."
+    },
+    {
+      "id": "hc100-q15",
+      "type": "mcq",
+      "topic": "Properties of organic compounds and carbon",
+      "prompt": "Why can carbon form four covalent bonds?",
+      "choices": [
+        "It has four occupied electron shells.",
+        "It has four valence electrons.",
+        "It has four positively charged protons.",
+        "It has four completely empty orbitals."
+      ],
+      "answer": 1,
+      "explanation": "Carbon has four valence electrons and can form four covalent bonds to achieve a stable octet."
+    },
+    {
+      "id": "hc100-q16",
+      "type": "mcq",
+      "topic": "Properties of organic compounds and carbon",
+      "prompt": "A carbon atom forms four single covalent bonds with other atoms. How many electrons are shared in total across these four bonds?",
+      "choices": [
+        "2 electrons.",
+        "4 electrons.",
+        "6 electrons.",
+        "8 electrons."
+      ],
+      "answer": 3,
+      "explanation": "Each covalent bond contains one shared pair (2 electrons). Four bonds contain 8 shared electrons in total."
+    },
+    {
+      "id": "hc100-q17",
+      "type": "mcq",
+      "topic": "Properties of organic compounds and carbon",
+      "prompt": "Which statement best explains why carbon is important in organic chemistry?",
+      "choices": [
+        "It can form four bonds and build different structures.",
+        "It can form only one bond with another atom.",
+        "It can form ionic bonds with every nonmetal.",
+        "It cannot form bonds with other carbon atoms."
+      ],
+      "answer": 0,
+      "explanation": "Carbon's four valence electrons allow it to form many different structures and compounds."
+    },
+    {
+      "id": "hc100-q18",
+      "type": "mcq",
+      "topic": "Properties of organic compounds and carbon",
+      "prompt": "Which property would be least expected for a typical organic compound according to the lesson?",
+      "choices": [
+        "Covalent bonding between nonmetals.",
+        "Relatively slow chemical reactions.",
+        "Strong electrical conductivity in solution.",
+        "Relatively low melting and boiling points."
+      ],
+      "answer": 2,
+      "explanation": "Organic compounds are generally nonelectrolytes and do not conduct electricity."
+    },
+    {
+      "id": "hc100-q19",
+      "type": "mcq",
+      "topic": "Properties of organic compounds and carbon",
+      "prompt": "A student claims that all organic compounds dissolve easily in water. Which correction is most accurate?",
+      "choices": [
+        "Organic compounds are generally insoluble and immiscible in water.",
+        "Organic compounds are generally soluble because they contain carbon.",
+        "Organic compounds are always miscible because they contain hydrogen.",
+        "Organic compounds are generally soluble because they contain covalent bonds."
+      ],
+      "answer": 0,
+      "explanation": "The lesson identifies water insolubility and immiscibility as general properties of organic compounds."
+    },
+    {
+      "id": "hc100-q20",
+      "type": "mcq",
+      "topic": "Properties of organic compounds and carbon",
+      "prompt": "Which combination correctly matches a property with its explanation?",
+      "choices": [
+        "Electrical conductivity — presence of mobile ions.",
+        "Slow reactions — presence of metallic bonds.",
+        "Low melting points — presence of ionic lattices.",
+        "Water insolubility — presence of free electrons."
+      ],
+      "answer": 1,
+      "explanation": "Organic compounds commonly contain covalent bonds, which are associated with relatively slow reactions."
+    },
+    {
+      "id": "hc100-q21",
+      "type": "mcq",
+      "topic": "Chemical formulas",
+      "prompt": "A student writes propane as C₃H₈. Which type of formula is being used?",
+      "choices": [
+        "Structural formula.",
+        "Condensed formula.",
+        "Molecular formula.",
+        "Displayed formula."
+      ],
+      "answer": 2,
+      "explanation": "A molecular formula shows the number of atoms of each element in a compound, without showing how the atoms are arranged."
+    },
+    {
+      "id": "hc100-q22",
+      "type": "mcq",
+      "topic": "Chemical formulas",
+      "prompt": "Which formula provides information about both the atoms present and how they are connected?",
+      "choices": [
+        "Molecular formula.",
+        "Structural formula.",
+        "General formula.",
+        "Empirical formula."
+      ],
+      "answer": 1,
+      "explanation": "A structural formula shows the arrangement and connections of atoms, making it more informative."
+    },
+    {
+      "id": "hc100-q23",
+      "type": "mcq",
+      "topic": "Chemical formulas",
+      "prompt": "A student writes propane as CH₃CH₂CH₃. What type of formula is this?",
+      "choices": [
+        "Molecular formula.",
+        "General formula.",
+        "Empirical formula.",
+        "Condensed formula."
+      ],
+      "answer": 3,
+      "explanation": "A condensed or collapsed formula combines information about the atoms and their arrangement."
+    },
+    {
+      "id": "hc100-q24",
+      "type": "mcq",
+      "topic": "Chemical formulas",
+      "prompt": "Which formula correctly represents propane using its molecular formula?",
+      "choices": [
+        "C₃H₆.",
+        "C₃H₈.",
+        "C₃H₄.",
+        "C₃H₁₀."
+      ],
+      "answer": 1,
+      "explanation": "Propane is an alkane. Using CₙH₂ₙ₊₂, when n = 3, hydrogen = 8."
+    },
+    {
+      "id": "hc100-q25",
+      "type": "mcq",
+      "topic": "Chemical formulas",
+      "prompt": "A chemistry student needs to identify the exact arrangement of atoms in a molecule. Which formula should the student choose?",
+      "choices": [
+        "Molecular formula.",
+        "General formula.",
+        "Structural formula.",
+        "Empirical formula."
+      ],
+      "answer": 2,
+      "explanation": "Structural formulas show the arrangement of atoms and the bonds between them."
+    },
+    {
+      "id": "hc100-q26",
+      "type": "mcq",
+      "topic": "Chemical formulas",
+      "prompt": "Which pair represents the molecular and condensed formulas of propane, respectively?",
+      "choices": [
+        "C₃H₈ and CH₃CH₂CH₃.",
+        "C₃H₆ and CH₃CH₂CH₃.",
+        "C₃H₈ and CH₂CH₂CH₂.",
+        "C₃H₁₀ and CH₃CH₂CH₃."
+      ],
+      "answer": 0,
+      "explanation": "Propane contains three carbon atoms and eight hydrogen atoms. Its condensed formula is CH₃CH₂CH₃."
+    },
+    {
+      "id": "hc100-q27",
+      "type": "mcq",
+      "topic": "Chemical formulas",
+      "prompt": "A student writes CH₃CH₂CH₂CH₃. Which compound is represented?",
+      "choices": [
+        "Propane.",
+        "Pentane.",
+        "Butane.",
+        "Ethane."
+      ],
+      "answer": 2,
+      "explanation": "The formula contains four carbon atoms and ten hydrogen atoms, which is butane (C₄H₁₀)."
+    },
+    {
+      "id": "hc100-q28",
+      "type": "mcq",
+      "topic": "Chemical formulas",
+      "prompt": "Which formula shows ethene in condensed form?",
+      "choices": [
+        "CH₃CH₃.",
+        "CH₂CH₂.",
+        "CH₃CH₂CH₃.",
+        "CH₄."
+      ],
+      "answer": 1,
+      "explanation": "Ethene has two carbon atoms joined by a double bond, with two hydrogen atoms attached to each carbon."
+    },
+    {
+      "id": "hc100-q29",
+      "type": "mcq",
+      "topic": "Chemical formulas",
+      "prompt": "A molecular formula contains C₄H₁₀. How many carbon atoms and hydrogen atoms are present?",
+      "choices": [
+        "Four carbon atoms and eight hydrogen atoms.",
+        "Two carbon atoms and ten hydrogen atoms.",
+        "Four carbon atoms and ten hydrogen atoms.",
+        "Ten carbon atoms and four hydrogen atoms."
+      ],
+      "answer": 2,
+      "explanation": "The subscripts indicate the number of atoms of each element. C₄H₁₀ contains 4 carbon and 10 hydrogen atoms."
+    },
+    {
+      "id": "hc100-q30",
+      "type": "mcq",
+      "topic": "Chemical formulas",
+      "prompt": "Which statement correctly compares molecular and structural formulas?",
+      "choices": [
+        "Both show only the total number of atoms.",
+        "Molecular formulas show connections, while structural formulas show only totals.",
+        "Both show the same information in exactly the same way.",
+        "Molecular formulas show atom counts, while structural formulas show arrangement."
+      ],
+      "answer": 3,
+      "explanation": "Molecular formulas give the number of atoms, while structural formulas show how those atoms are connected."
+    },
+    {
+      "id": "hc100-q31",
+      "type": "mcq",
+      "topic": "Homologous series",
+      "prompt": "Which statement best defines a homologous series?",
+      "choices": [
+        "A group of compounds with different elements and unrelated properties.",
+        "A group of organic compounds with similar chemical properties and a common pattern.",
+        "A group of inorganic compounds with identical molecular masses.",
+        "A group of compounds with different functional groups and identical formulas."
+      ],
+      "answer": 1,
+      "explanation": "Members of a homologous series have the same general formula, similar chemical properties and a common structural pattern."
+    },
+    {
+      "id": "hc100-q32",
+      "type": "mcq",
+      "topic": "Homologous series",
+      "prompt": "Two consecutive members of an alkane homologous series differ by which unit?",
+      "choices": [
+        "CH₂.",
+        "CH₃.",
+        "C₂H₂.",
+        "H₂O."
+      ],
+      "answer": 0,
+      "explanation": "Each successive member of a homologous series differs by one CH₂ unit."
+    },
+    {
+      "id": "hc100-q33",
+      "type": "mcq",
+      "topic": "Homologous series",
+      "prompt": "A chemist compares methane (CH₄) and ethane (C₂H₆). What is the difference between their molecular formulas?",
+      "choices": [
+        "One additional CH₃ unit.",
+        "One additional C₂H₂ unit.",
+        "One additional CH₂ unit.",
+        "One additional H₂O unit."
+      ],
+      "answer": 2,
+      "explanation": "Ethane contains one more carbon and two more hydrogen atoms than methane, representing CH₂."
+    },
+    {
+      "id": "hc100-q34",
+      "type": "mcq",
+      "topic": "Homologous series",
+      "prompt": "Which property gradually changes as the molecular mass of members of a homologous series increases?",
+      "choices": [
+        "Chemical formula pattern.",
+        "Functional group identity.",
+        "Chemical reaction type.",
+        "Physical properties such as boiling point."
+      ],
+      "answer": 3,
+      "explanation": "Physical properties such as boiling point, melting point and density gradually change as molecular mass increases."
+    },
+    {
+      "id": "hc100-q35",
+      "type": "mcq",
+      "topic": "Homologous series",
+      "prompt": "A student notices that methane and ethane undergo similar types of chemical reactions. Which characteristic explains this similarity?",
+      "choices": [
+        "They have identical molecular masses.",
+        "They belong to the same homologous series.",
+        "They contain different functional groups.",
+        "They have identical numbers of carbon atoms."
+      ],
+      "answer": 1,
+      "explanation": "Members of the same homologous series have similar chemical properties because they share a common chemical pattern."
+    },
+    {
+      "id": "hc100-q36",
+      "type": "mcq",
+      "topic": "Homologous series",
+      "prompt": "Which sequence shows the first four members of the alkane homologous series in the correct order?",
+      "choices": [
+        "Methane, ethane, propane, butane.",
+        "Methane, propane, ethane, butane.",
+        "Ethane, methane, butane, propane.",
+        "Propane, ethane, methane, butane."
+      ],
+      "answer": 0,
+      "explanation": "The correct sequence follows increasing carbon atoms: CH₄, C₂H₆, C₃H₈ and C₄H₁₀."
+    },
+    {
+      "id": "hc100-q37",
+      "type": "mcq",
+      "topic": "Homologous series",
+      "prompt": "A student is given an unknown alkane with five carbon atoms. Which molecular formula should be predicted?",
+      "choices": [
+        "C₅H₈.",
+        "C₅H₁₀.",
+        "C₅H₁₂.",
+        "C₅H₁₄."
+      ],
+      "answer": 2,
+      "explanation": "The alkane formula is CₙH₂ₙ₊₂. For n = 5, hydrogen = 12."
+    },
+    {
+      "id": "hc100-q38",
+      "type": "mcq",
+      "topic": "Homologous series",
+      "prompt": "Which statement about members of a homologous series is incorrect?",
+      "choices": [
+        "They share a general formula.",
+        "They have similar chemical properties.",
+        "They differ by a constant CH₂ unit.",
+        "They have exactly the same physical properties."
+      ],
+      "answer": 3,
+      "explanation": "Physical properties change gradually between successive members. They are not exactly identical."
+    },
+    {
+      "id": "hc100-q39",
+      "type": "mcq",
+      "topic": "Homologous series",
+      "prompt": "A researcher finds that an unknown compound belongs to the alkane homologous series. Which formula pattern should be expected?",
+      "choices": [
+        "CₙH₂ₙ.",
+        "CₙH₂ₙ₊₂.",
+        "CₙH₂ₙ₋₂.",
+        "CₙHₙ₊₂."
+      ],
+      "answer": 1,
+      "explanation": "The general formula of open-chain alkanes is CₙH₂ₙ₊₂."
+    },
+    {
+      "id": "hc100-q40",
+      "type": "mcq",
+      "topic": "Homologous series",
+      "prompt": "Which feature is most useful for identifying members of the same homologous series?",
+      "choices": [
+        "Having the same colour and physical state.",
+        "Having exactly the same molecular formula.",
+        "Having the same general formula and similar reactions.",
+        "Having exactly the same melting and boiling points."
+      ],
+      "answer": 2,
+      "explanation": "A common general formula and similar chemical properties are key characteristics of a homologous series."
+    },
+    {
+      "id": "hc100-q41",
+      "type": "mcq",
+      "topic": "Alkanes and alkenes",
+      "prompt": "Which statement correctly describes an alkane?",
+      "choices": [
+        "It contains only carbon–carbon single bonds.",
+        "It contains at least one carbon–carbon double bond.",
+        "It contains at least one carbon–carbon triple bond.",
+        "It contains alternating single and double bonds."
+      ],
+      "answer": 0,
+      "explanation": "Alkanes are saturated hydrocarbons containing carbon–carbon single bonds."
+    },
+    {
+      "id": "hc100-q42",
+      "type": "mcq",
+      "topic": "Alkanes and alkenes",
+      "prompt": "Which statement correctly describes an alkene?",
+      "choices": [
+        "It contains only carbon–carbon single bonds.",
+        "It contains at least one carbon–carbon double bond.",
+        "It contains only carbon–hydrogen double bonds.",
+        "It contains at least one carbon–carbon triple bond."
+      ],
+      "answer": 1,
+      "explanation": "Alkenes are unsaturated hydrocarbons containing at least one C=C double bond."
+    },
+    {
+      "id": "hc100-q43",
+      "type": "mcq",
+      "topic": "Alkanes and alkenes",
+      "prompt": "Which general formula represents an open-chain alkene with one double bond?",
+      "choices": [
+        "CₙH₂ₙ₊₂.",
+        "CₙH₂ₙ₋₂.",
+        "CₙH₂ₙ.",
+        "CₙHₙ₊₂."
+      ],
+      "answer": 2,
+      "explanation": "The general formula for open-chain alkenes containing one double bond is CₙH₂ₙ."
+    },
+    {
+      "id": "hc100-q44",
+      "type": "mcq",
+      "topic": "Alkanes and alkenes",
+      "prompt": "A student identifies a hydrocarbon with the formula C₄H₁₀. Which family does it belong to?",
+      "choices": [
+        "Alkenes.",
+        "Alkynes.",
+        "Alcohols.",
+        "Alkanes."
+      ],
+      "answer": 3,
+      "explanation": "C₄H₁₀ follows the alkane formula CₙH₂ₙ₊₂."
+    },
+    {
+      "id": "hc100-q45",
+      "type": "mcq",
+      "topic": "Alkanes and alkenes",
+      "prompt": "Which compound is an alkene?",
+      "choices": [
+        "Ethane (C₂H₆).",
+        "Ethene (C₂H₄).",
+        "Methane (CH₄).",
+        "Propane (C₃H₈)."
+      ],
+      "answer": 1,
+      "explanation": "Ethene contains a C=C double bond and follows the alkene formula."
+    },
+    {
+      "id": "hc100-q46",
+      "type": "mcq",
+      "topic": "Alkanes and alkenes",
+      "prompt": "Why are alkanes described as saturated hydrocarbons?",
+      "choices": [
+        "They contain the maximum number of hydrogen atoms attached to the carbon skeleton.",
+        "They contain the minimum number of hydrogen atoms attached to the carbon skeleton.",
+        "They contain at least one carbon–carbon double bond.",
+        "They contain additional oxygen atoms between carbon atoms."
+      ],
+      "answer": 0,
+      "explanation": "Single-bonded alkanes have the maximum number of hydrogen atoms possible for their open-chain carbon skeleton."
+    },
+    {
+      "id": "hc100-q47",
+      "type": "mcq",
+      "topic": "Alkanes and alkenes",
+      "prompt": "A compound contains three carbon atoms and follows the alkene general formula. Which formula is correct?",
+      "choices": [
+        "C₃H₈.",
+        "C₃H₄.",
+        "C₃H₆.",
+        "C₃H₁₀."
+      ],
+      "answer": 2,
+      "explanation": "Substituting n = 3 into CₙH₂ₙ gives C₃H₆."
+    },
+    {
+      "id": "hc100-q48",
+      "type": "mcq",
+      "topic": "Alkanes and alkenes",
+      "prompt": "Which pair contains one alkane and one alkene, respectively?",
+      "choices": [
+        "Ethene and ethane.",
+        "Propane and butane.",
+        "Methane and ethane.",
+        "Ethane and ethene."
+      ],
+      "answer": 3,
+      "explanation": "Ethane is an alkane, while ethene is an alkene."
+    },
+    {
+      "id": "hc100-q49",
+      "type": "mcq",
+      "topic": "Alkanes and alkenes",
+      "prompt": "A student compares ethane (C₂H₆) with ethene (C₂H₄). Why does ethene have two fewer hydrogen atoms?",
+      "choices": [
+        "It contains a carbon–carbon double bond.",
+        "It contains an additional carbon atom.",
+        "It contains an oxygen atom in its structure.",
+        "It contains a carbon–carbon triple bond."
+      ],
+      "answer": 0,
+      "explanation": "The C=C double bond means fewer hydrogen atoms can attach to the two carbon atoms."
+    },
+    {
+      "id": "hc100-q50",
+      "type": "mcq",
+      "topic": "Alkanes and alkenes",
+      "prompt": "Which statement best explains why alkenes commonly undergo addition reactions?",
+      "choices": [
+        "Their carbon atoms contain no covalent bonds.",
+        "Their C=C double bond can open and form new bonds.",
+        "Their hydrogen atoms are completely removed before reacting.",
+        "Their molecules contain metallic bonds that break easily."
+      ],
+      "answer": 1,
+      "explanation": "The double bond changes during addition, allowing new atoms or groups to attach to the carbon atoms."
+    },
+    {
+      "id": "hc100-q51",
+      "type": "mcq",
+      "topic": "Combustion reactions",
+      "prompt": "A gas burner receives enough oxygen to burn methane completely. Which products should form?",
+      "choices": [
+        "Carbon monoxide and hydrogen.",
+        "Carbon and hydrogen peroxide.",
+        "Carbon dioxide and water.",
+        "Carbon monoxide and carbon dioxide."
+      ],
+      "answer": 2,
+      "explanation": "Complete combustion occurs when sufficient oxygen is available. It produces CO₂ and H₂O."
+    },
+    {
+      "id": "hc100-q52",
+      "type": "mcq",
+      "topic": "Combustion reactions",
+      "prompt": "Which equation correctly represents the complete combustion of methane?",
+      "choices": [
+        "CH₄ + O₂ → CO + H₂O.",
+        "CH₄ + 2O₂ → CO₂ + 2H₂O.",
+        "CH₄ + 3O₂ → CO₂ + H₂O.",
+        "CH₄ + O₂ → C + 2H₂O."
+      ],
+      "answer": 1,
+      "explanation": "The equation is balanced: 1 carbon, 4 hydrogen and 4 oxygen atoms on each side."
+    },
+    {
+      "id": "hc100-q53",
+      "type": "mcq",
+      "topic": "Combustion reactions",
+      "prompt": "A faulty gas appliance burns methane with an insufficient oxygen supply. Which reaction is most likely?",
+      "choices": [
+        "Incomplete combustion.",
+        "Complete combustion.",
+        "Hydrogenation reaction.",
+        "Substitution reaction."
+      ],
+      "answer": 0,
+      "explanation": "Insufficient oxygen causes incomplete combustion, which can produce carbon monoxide or soot."
+    },
+    {
+      "id": "hc100-q54",
+      "type": "mcq",
+      "topic": "Combustion reactions",
+      "prompt": "Which product makes incomplete combustion particularly dangerous?",
+      "choices": [
+        "Carbon dioxide.",
+        "Water vapour.",
+        "Oxygen gas.",
+        "Carbon monoxide."
+      ],
+      "answer": 3,
+      "explanation": "Carbon monoxide is poisonous, colourless and odourless. It can cause serious harm."
+    },
+    {
+      "id": "hc100-q55",
+      "type": "mcq",
+      "topic": "Combustion reactions",
+      "prompt": "Which equation represents the incomplete combustion example shown in the lesson?",
+      "choices": [
+        "CH₄ + 2O₂ → CO₂ + 2H₂O.",
+        "2CH₄ + 3O₂ → 2CO + 4H₂O.",
+        "2CH₄ + 4O₂ → 2CO₂ + 4H₂O.",
+        "CH₄ + O₂ → C + 2H₂O."
+      ],
+      "answer": 1,
+      "explanation": "The lesson gives this equation as an example of incomplete combustion, producing carbon monoxide and water."
+    },
+    {
+      "id": "hc100-q56",
+      "type": "mcq",
+      "topic": "Combustion reactions",
+      "prompt": "A student observes a black deposit forming when a fuel burns with insufficient oxygen. What is the deposit most likely to contain?",
+      "choices": [
+        "Carbon soot.",
+        "Pure hydrogen.",
+        "Liquid oxygen.",
+        "Sodium chloride."
+      ],
+      "answer": 0,
+      "explanation": "Incomplete combustion can produce solid carbon, commonly called soot."
+    },
+    {
+      "id": "hc100-q57",
+      "type": "mcq",
+      "topic": "Combustion reactions",
+      "prompt": "Which comparison between complete and incomplete combustion is correct?",
+      "choices": [
+        "Both always produce carbon dioxide only.",
+        "Complete combustion produces CO, while incomplete produces CO₂ only.",
+        "Complete combustion needs sufficient oxygen, while incomplete combustion occurs with limited oxygen.",
+        "Complete combustion requires UV light, while incomplete combustion requires nickel."
+      ],
+      "answer": 2,
+      "explanation": "Oxygen availability determines whether combustion is complete or incomplete."
+    },
+    {
+      "id": "hc100-q58",
+      "type": "mcq",
+      "topic": "Combustion reactions",
+      "prompt": "A student balances the equation:\nCH₄ + O₂ → CO₂ + H₂O\nWhich coefficient must be placed before O₂?",
+      "choices": [
+        "1.",
+        "2.",
+        "3.",
+        "4."
+      ],
+      "answer": 1,
+      "explanation": "The right side contains four oxygen atoms, so two O₂ molecules are required."
+    },
+    {
+      "id": "hc100-q59",
+      "type": "mcq",
+      "topic": "Combustion reactions",
+      "prompt": "Which equation is correctly balanced for complete combustion of methane?",
+      "choices": [
+        "CH₄ + 2O₂ → CO₂ + 2H₂O.",
+        "CH₄ + O₂ → CO₂ + 2H₂O.",
+        "2CH₄ + 2O₂ → 2CO₂ + 4H₂O.",
+        "CH₄ + 3O₂ → CO₂ + 2H₂O."
+      ],
+      "answer": 0,
+      "explanation": "Both sides contain 1 carbon, 4 hydrogen and 4 oxygen atoms."
+    },
+    {
+      "id": "hc100-q60",
+      "type": "mcq",
+      "topic": "Combustion reactions",
+      "prompt": "A student argues that incomplete combustion is safer because it uses less oxygen. Which response is scientifically correct?",
+      "choices": [
+        "It is safer because carbon monoxide is harmless.",
+        "It is safer because it produces only water.",
+        "It is safer because soot prevents chemical reactions.",
+        "It can be more dangerous because it may produce poisonous carbon monoxide."
+      ],
+      "answer": 3,
+      "explanation": "Carbon monoxide is toxic. Proper ventilation and maintained fuel-burning appliances are important."
+    },
+    {
+      "id": "hc100-q61",
+      "type": "mcq",
+      "topic": "Substitution reactions",
+      "prompt": "Which reaction type occurs when a hydrogen atom in methane is replaced by chlorine?",
+      "choices": [
+        "Combustion.",
+        "Substitution.",
+        "Hydrogenation.",
+        "Hydration."
+      ],
+      "answer": 1,
+      "explanation": "Substitution involves replacing one atom with another. Here, chlorine replaces hydrogen."
+    },
+    {
+      "id": "hc100-q62",
+      "type": "mcq",
+      "topic": "Substitution reactions",
+      "prompt": "What condition is shown above the reaction arrow in methane's reaction with chlorine?",
+      "choices": [
+        "UV light.",
+        "Steam pressure.",
+        "Nickel catalyst.",
+        "Phosphoric acid."
+      ],
+      "answer": 0,
+      "explanation": "UV light provides energy to initiate the substitution reaction."
+    },
+    {
+      "id": "hc100-q63",
+      "type": "mcq",
+      "topic": "Substitution reactions",
+      "prompt": "Which products form when methane reacts with chlorine under UV light?",
+      "choices": [
+        "Ethane and hydrogen chloride.",
+        "Methanol and chlorine.",
+        "Chloromethane and hydrogen chloride.",
+        "Carbon dioxide and hydrogen chloride."
+      ],
+      "answer": 2,
+      "explanation": "One hydrogen atom in CH₄ is replaced by chlorine, producing CH₃Cl and HCl."
+    },
+    {
+      "id": "hc100-q64",
+      "type": "mcq",
+      "topic": "Substitution reactions",
+      "prompt": "Complete the following reaction:\nCH₄ + Cl₂ —(UV)→ ___ + HCl",
+      "choices": [
+        "CH₂Cl₂.",
+        "CH₃OH.",
+        "C₂H₆.",
+        "CH₃Cl."
+      ],
+      "answer": 3,
+      "explanation": "Chloromethane (CH₃Cl) is formed when one hydrogen atom is replaced by chlorine."
+    },
+    {
+      "id": "hc100-q65",
+      "type": "mcq",
+      "topic": "Substitution reactions",
+      "prompt": "Which statement best distinguishes substitution from addition?",
+      "choices": [
+        "Substitution replaces an atom, while addition adds atoms across a double bond.",
+        "Substitution adds atoms across a double bond, while addition replaces hydrogen.",
+        "Substitution always produces water, while addition always produces carbon dioxide.",
+        "Substitution requires oxygen, while addition requires UV light."
+      ],
+      "answer": 0,
+      "explanation": "Substitution replaces an existing atom. Addition adds atoms or groups across a C=C bond."
+    },
+    {
+      "id": "hc100-q66",
+      "type": "mcq",
+      "topic": "Substitution reactions",
+      "prompt": "A student identifies the reaction below:\nCH₄ + Cl₂ —(UV)→ CH₃Cl + HCl\nWhich atom has been replaced in the methane molecule?",
+      "choices": [
+        "Carbon.",
+        "Hydrogen.",
+        "Oxygen.",
+        "Nitrogen."
+      ],
+      "answer": 1,
+      "explanation": "One hydrogen atom from methane is replaced by a chlorine atom."
+    },
+    {
+      "id": "hc100-q67",
+      "type": "mcq",
+      "topic": "Substitution reactions",
+      "prompt": "Which reactant is the halogen in methane's substitution reaction?",
+      "choices": [
+        "CH₄.",
+        "HCl.",
+        "Cl₂.",
+        "CH₃Cl."
+      ],
+      "answer": 2,
+      "explanation": "Chlorine (Cl₂) is the halogen reactant."
+    },
+    {
+      "id": "hc100-q68",
+      "type": "mcq",
+      "topic": "Substitution reactions",
+      "prompt": "What is the role of UV light in the substitution reaction?",
+      "choices": [
+        "It acts as the main carbon source.",
+        "It replaces chlorine atoms in the product.",
+        "It supplies hydrogen to the methane molecule.",
+        "It provides energy to initiate the reaction."
+      ],
+      "answer": 3,
+      "explanation": "UV light supplies the energy needed to start the reaction."
+    },
+    {
+      "id": "hc100-q69",
+      "type": "mcq",
+      "topic": "Substitution reactions",
+      "prompt": "Which statement correctly describes chloromethane?",
+      "choices": [
+        "It is produced by replacing one hydrogen in methane with chlorine.",
+        "It is produced by adding oxygen to methane.",
+        "It is produced by adding hydrogen to ethene.",
+        "It is produced by removing all hydrogen from methane."
+      ],
+      "answer": 0,
+      "explanation": "Chloromethane has the formula CH₃Cl, showing that one hydrogen in methane has been replaced."
+    },
+    {
+      "id": "hc100-q70",
+      "type": "mcq",
+      "topic": "Substitution reactions",
+      "prompt": "A student writes the following equation:\nCH₄ + Cl₂ → CH₃Cl + HCl\nWhat is missing from the reaction conditions shown in the lesson?",
+      "choices": [
+        "Nickel catalyst.",
+        "UV light.",
+        "Phosphoric acid.",
+        "Steam."
+      ],
+      "answer": 1,
+      "explanation": "The lesson shows UV light above the arrow for methane's substitution reaction."
+    },
+    {
+      "id": "hc100-q71",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "What is the main structural change during an addition reaction of an alkene?",
+      "choices": [
+        "The C–C single bond becomes a triple bond.",
+        "The carbon atoms separate completely.",
+        "The C=C double bond opens and new bonds form.",
+        "All hydrogen atoms are removed from the molecule."
+      ],
+      "answer": 2,
+      "explanation": "The double bond changes into a single bond as new atoms or groups attach to the carbon atoms."
+    },
+    {
+      "id": "hc100-q72",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Ethene reacts with hydrogen to produce which compound?",
+      "choices": [
+        "Ethanol.",
+        "Bromoethane.",
+        "1,2-dichloroethane.",
+        "Ethane."
+      ],
+      "answer": 3,
+      "explanation": "Hydrogenation adds H₂ across the double bond, converting ethene into ethane."
+    },
+    {
+      "id": "hc100-q73",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Which equation correctly represents hydrogenation of ethene?",
+      "choices": [
+        "C₂H₄ + H₂ → C₂H₆.",
+        "C₂H₄ + H₂O → C₂H₆.",
+        "C₂H₄ + Cl₂ → C₂H₆.",
+        "C₂H₄ + HBr → C₂H₆."
+      ],
+      "answer": 0,
+      "explanation": "Hydrogen is added across the double bond, producing ethane."
+    },
+    {
+      "id": "hc100-q74",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Which catalyst is commonly used for hydrogenation in the lesson?",
+      "choices": [
+        "Phosphoric acid.",
+        "Nickel.",
+        "Sodium chloride.",
+        "Calcium carbonate."
+      ],
+      "answer": 1,
+      "explanation": "Nickel acts as a catalyst in hydrogenation and helps the reaction occur faster."
+    },
+    {
+      "id": "hc100-q75",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "A factory wants to convert ethene into ethanol. Which reactant should be added?",
+      "choices": [
+        "Chlorine gas.",
+        "Hydrogen gas.",
+        "Steam.",
+        "Hydrogen bromide."
+      ],
+      "answer": 2,
+      "explanation": "Adding steam (water) to ethene is called hydration and produces ethanol."
+    },
+    {
+      "id": "hc100-q76",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Which equation correctly represents hydration of ethene?",
+      "choices": [
+        "C₂H₄ + H₂ → C₂H₆.",
+        "C₂H₄ + Cl₂ → C₂H₄Cl₂.",
+        "C₂H₄ + HBr → C₂H₅Br.",
+        "C₂H₄ + H₂O → C₂H₅OH."
+      ],
+      "answer": 3,
+      "explanation": "Hydration adds water across the double bond, producing ethanol."
+    },
+    {
+      "id": "hc100-q77",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Which product is formed when ethene reacts with steam?",
+      "choices": [
+        "Ethanol.",
+        "Ethane.",
+        "Bromoethane.",
+        "Chloromethane."
+      ],
+      "answer": 0,
+      "explanation": "Hydration of ethene produces ethanol, an alcohol."
+    },
+    {
+      "id": "hc100-q78",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Which condition is associated with the hydration of ethene?",
+      "choices": [
+        "UV light and chlorine.",
+        "Phosphoric acid catalyst.",
+        "Nickel catalyst only.",
+        "Limited oxygen supply."
+      ],
+      "answer": 1,
+      "explanation": "Phosphoric acid acts as a catalyst in the hydration of ethene."
+    },
+    {
+      "id": "hc100-q79",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Ethene reacts with chlorine. Which product is formed?",
+      "choices": [
+        "Chloroethane.",
+        "Ethanol.",
+        "1,2-dichloroethane.",
+        "Ethane."
+      ],
+      "answer": 2,
+      "explanation": "One chlorine atom attaches to each carbon atom, producing CH₂Cl–CH₂Cl."
+    },
+    {
+      "id": "hc100-q80",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Which equation correctly represents the addition of chlorine to ethene?",
+      "choices": [
+        "C₂H₄ + Cl₂ → C₂H₆.",
+        "C₂H₄ + Cl₂ → C₂H₅Cl.",
+        "C₂H₄ + Cl₂ → C₂H₄Cl.",
+        "C₂H₄ + Cl₂ → C₂H₄Cl₂."
+      ],
+      "answer": 3,
+      "explanation": "The chlorine molecule contributes two chlorine atoms, producing 1,2-dichloroethane."
+    },
+    {
+      "id": "hc100-q81",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "A student adds HBr to ethene. Which product should be expected?",
+      "choices": [
+        "Bromoethane.",
+        "Ethanol.",
+        "Ethane.",
+        "1,2-dibromoethane."
+      ],
+      "answer": 0,
+      "explanation": "HBr adds across the double bond, producing CH₃CH₂Br."
+    },
+    {
+      "id": "hc100-q82",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Which equation correctly represents the addition of hydrogen bromide to ethene?",
+      "choices": [
+        "C₂H₄ + HBr → C₂H₆.",
+        "C₂H₄ + HBr → C₂H₅Br.",
+        "C₂H₄ + HBr → C₂H₄Br₂.",
+        "C₂H₄ + HBr → C₂H₅OH."
+      ],
+      "answer": 1,
+      "explanation": "The hydrogen and bromine atoms attach to the two carbon atoms, producing bromoethane."
+    },
+    {
+      "id": "hc100-q83",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Which reaction produces an alcohol?",
+      "choices": [
+        "Ethene + hydrogen.",
+        "Ethene + chlorine.",
+        "Ethene + water.",
+        "Ethene + hydrogen bromide."
+      ],
+      "answer": 2,
+      "explanation": "Hydration adds water across the double bond, producing an alcohol."
+    },
+    {
+      "id": "hc100-q84",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "A chemist wants to produce bromoethane from ethene. Which reactant should be selected?",
+      "choices": [
+        "H₂.",
+        "Cl₂.",
+        "H₂O.",
+        "HBr."
+      ],
+      "answer": 3,
+      "explanation": "HBr adds across the C=C double bond to form bromoethane."
+    },
+    {
+      "id": "hc100-q85",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Which reaction is correctly matched with its product?",
+      "choices": [
+        "Hydrogenation → Ethane.",
+        "Hydration → Bromoethane.",
+        "Chlorine addition → Ethanol.",
+        "HBr addition → 1,2-dichloroethane."
+      ],
+      "answer": 0,
+      "explanation": "Hydrogenation converts ethene into ethane. The other products are incorrectly matched."
+    },
+    {
+      "id": "hc100-q86",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Four students perform different reactions using ethene. Which student will produce ethanol?",
+      "choices": [
+        "Student 1 adds hydrogen using nickel.",
+        "Student 2 adds steam using an acid catalyst.",
+        "Student 3 adds chlorine across the double bond.",
+        "Student 4 adds hydrogen bromide across the double bond."
+      ],
+      "answer": 1,
+      "explanation": "Student 2 performs hydration, which produces ethanol."
+    },
+    {
+      "id": "hc100-q87",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Which pair correctly matches the added reactant with its product?",
+      "choices": [
+        "H₂ → Ethanol.",
+        "Cl₂ → Bromoethane.",
+        "H₂O → Ethanol.",
+        "HBr → Ethane."
+      ],
+      "answer": 2,
+      "explanation": "Adding water to ethene produces ethanol."
+    },
+    {
+      "id": "hc100-q88",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "A student predicts that adding hydrogen to ethene will produce ethanol. What is the error?",
+      "choices": [
+        "Hydrogen cannot react with ethene.",
+        "Hydrogen produces carbon dioxide instead.",
+        "Hydrogen produces a halogenoalkane.",
+        "Hydrogen produces ethane, not ethanol."
+      ],
+      "answer": 3,
+      "explanation": "Hydrogenation produces ethane. Ethanol is produced through hydration."
+    },
+    {
+      "id": "hc100-q89",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "Which product contains two chlorine atoms attached to a two-carbon chain?",
+      "choices": [
+        "1,2-dichloroethane.",
+        "Chloroethane.",
+        "Chloromethane.",
+        "Bromoethane."
+      ],
+      "answer": 0,
+      "explanation": "1,2-dichloroethane has the structure CH₂Cl–CH₂Cl, with one chlorine on each carbon."
+    },
+    {
+      "id": "hc100-q90",
+      "type": "mcq",
+      "topic": "Addition reactions of alkenes",
+      "prompt": "A reaction converts an unsaturated hydrocarbon into a saturated hydrocarbon by adding hydrogen. Which reaction is taking place?",
+      "choices": [
+        "Hydration.",
+        "Hydrogenation.",
+        "Substitution.",
+        "Combustion."
+      ],
+      "answer": 1,
+      "explanation": "Hydrogenation adds hydrogen across a double bond and produces a saturated compound."
+    },
+    {
+      "id": "hc100-q91",
+      "type": "mcq",
+      "topic": "Equation balancing and missing coefficients",
+      "prompt": "Which equation is correctly balanced?",
+      "choices": [
+        "CH₄ + O₂ → CO₂ + H₂O.",
+        "CH₄ + 3O₂ → CO₂ + 2H₂O.",
+        "CH₄ + 2O₂ → CO₂ + 2H₂O.",
+        "CH₄ + 2O₂ → CO₂ + H₂O."
+      ],
+      "answer": 2,
+      "explanation": "Both sides contain 1 carbon atom, 4 hydrogen atoms and 4 oxygen atoms."
+    },
+    {
+      "id": "hc100-q92",
+      "type": "mcq",
+      "topic": "Equation balancing and missing coefficients",
+      "prompt": "What coefficient should be placed before O₂ to balance the equation?\n__ CH₄ + __ O₂ → CO₂ + 2H₂O",
+      "choices": [
+        "1.",
+        "2.",
+        "3.",
+        "4."
+      ],
+      "answer": 1,
+      "explanation": "The products contain four oxygen atoms. Each O₂ molecule contains two oxygen atoms, so the coefficient must be 2."
+    },
+    {
+      "id": "hc100-q93",
+      "type": "mcq",
+      "topic": "Equation balancing and missing coefficients",
+      "prompt": "What coefficient is required before methane to balance this equation?\n__ CH₄ + 3O₂ → 2CO + 4H₂O",
+      "choices": [
+        "1.",
+        "3.",
+        "4.",
+        "2."
+      ],
+      "answer": 3,
+      "explanation": "There are two carbon atoms on the right, so two CH₄ molecules are needed on the left."
+    },
+    {
+      "id": "hc100-q94",
+      "type": "mcq",
+      "topic": "Equation balancing and missing coefficients",
+      "prompt": "Which set of coefficients correctly balances the equation below?\na CH₄ + b O₂ → c CO₂ + d H₂O",
+      "choices": [
+        "a = 1, b = 2, c = 1, d = 2.",
+        "a = 1, b = 1, c = 1, d = 2.",
+        "a = 2, b = 2, c = 2, d = 4.",
+        "a = 1, b = 3, c = 1, d = 2."
+      ],
+      "answer": 0,
+      "explanation": "The smallest whole-number coefficients are 1, 2, 1 and 2. Option C is also balanced mathematically, but it is not the simplest whole-number ratio."
+    },
+    {
+      "id": "hc100-q95",
+      "type": "mcq",
+      "topic": "Equation balancing and missing coefficients",
+      "prompt": "A student writes the equation:\nCH₄ + Cl₂ → CH₃Cl + HCl\nWhat is the total number of chlorine atoms on the product side?",
+      "choices": [
+        "1.",
+        "3.",
+        "2.",
+        "4."
+      ],
+      "answer": 2,
+      "explanation": "CH₃Cl contains one chlorine atom and HCl contains another. Total = 2 chlorine atoms."
+    },
+    {
+      "id": "hc100-q96",
+      "type": "mcq",
+      "topic": "Equation balancing and missing coefficients",
+      "prompt": "Which equation correctly represents the addition of hydrogen to ethene with the correct atom count?",
+      "choices": [
+        "C₂H₄ + H₂ → C₂H₄.",
+        "C₂H₄ + H₂ → C₂H₅.",
+        "C₂H₄ + H₂ → C₂H₈.",
+        "C₂H₄ + H₂ → C₂H₆."
+      ],
+      "answer": 3,
+      "explanation": "Ethene has four hydrogen atoms and hydrogen gas contributes two more. The product contains six hydrogen atoms, forming ethane."
+    },
+    {
+      "id": "hc100-q97",
+      "type": "mcq",
+      "topic": "Applications, critical thinking and safety",
+      "prompt": "A food-processing company uses hydrogenation in its production process. Which chemical change is involved?",
+      "choices": [
+        "Adding hydrogen across carbon–carbon double bonds.",
+        "Adding chlorine across carbon–carbon single bonds.",
+        "Adding oxygen across carbon–carbon double bonds.",
+        "Replacing hydrogen with chlorine atoms."
+      ],
+      "answer": 0,
+      "explanation": "Hydrogenation adds hydrogen across double bonds. It is used in food processing and chemical manufacturing."
+    },
+    {
+      "id": "hc100-q98",
+      "type": "mcq",
+      "topic": "Applications, critical thinking and safety",
+      "prompt": "A company manufactures PVC products. Which chemical intermediate from the lesson is used to produce vinyl chloride?",
+      "choices": [
+        "Ethanol.",
+        "1,2-dichloroethane.",
+        "Bromoethane.",
+        "Chloromethane."
+      ],
+      "answer": 1,
+      "explanation": "1,2-dichloroethane is used to manufacture vinyl chloride, which is then used to produce PVC."
+    },
+    {
+      "id": "hc100-q99",
+      "type": "mcq",
+      "topic": "Applications, critical thinking and safety",
+      "prompt": "A family uses a fuel-burning appliance in a poorly ventilated room. Which safety concern is most important?",
+      "choices": [
+        "Hydrogen formation during hydration.",
+        "Ethanol formation during combustion.",
+        "Carbon monoxide production during incomplete combustion.",
+        "Chloromethane formation during hydrogenation."
+      ],
+      "answer": 2,
+      "explanation": "Poor ventilation can contribute to incomplete combustion and carbon monoxide accumulation. CO is poisonous, so proper ventilation and carbon monoxide alarms are important."
+    },
+    {
+      "id": "hc100-q100",
+      "type": "mcq",
+      "topic": "Applications, critical thinking and safety",
+      "prompt": "A chemistry student must identify an unknown reaction using these clues:\n- The reactant is an alkene.\n- A new substance is added across its double bond.\n- The final product is an alcohol.\nWhich reaction and added substance correctly match all the clues?",
+      "choices": [
+        "Hydrogenation using hydrogen.",
+        "Substitution using chlorine.",
+        "Combustion using oxygen.",
+        "Hydration using water."
+      ],
+      "answer": 3,
+      "explanation": "Hydration adds water across the C=C double bond and produces an alcohol. For example, ethene reacts with steam to form ethanol."
+    }
+  ]
+}

@@ -201,6 +201,14 @@
       "difficulty": "Intermediate"
     },
     {
+      "id": "hydrocarbons-lesson-100",
+      "title": "Hydrocarbons Lesson: 100 MCQs",
+      "file": "hydrocarbons-lesson-100.json",
+      "subject": "chemistry",
+      "gradeLevel": "University",
+      "difficulty": "Intermediate"
+    },
+    {
       "id": "atomic-physics",
       "title": "Atomic Physics & Quantum Theory (33 Questions)",
       "file": "atomic-physics.json",
