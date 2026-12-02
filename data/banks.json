@@ -97,6 +97,14 @@
       "difficulty": "Intermediate"
     },
     {
+      "id": "islamic-test-3-activities",
+      "title": "Islamic Test 3: Activities 5–7",
+      "file": "islamic-test-3-activities.json",
+      "subject": "Islamic Studies",
+      "gradeLevel": "High School",
+      "difficulty": "Intermediate"
+    },
+    {
       "id": "linear-regression",
       "title": "Linear Regression (100 Questions)",
       "file": "linear-regression.json",
