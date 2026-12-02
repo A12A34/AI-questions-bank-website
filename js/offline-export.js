@@ -242,30 +242,75 @@ function getOfflineStyles() {
       margin-inline-start: auto;
     }
 
+    .quiz-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .quiz-header-row .quiz-title {
+      margin: 0;
+    }
+
+    .quiz-setup {
+      margin-bottom: 1.5rem;
+      padding: 1.25rem;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-setup[hidden] { display: none !important; }
+
+    .setup-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setup-header h2 { margin: 0; font-size: 1.2rem; }
+    .setup-desc { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+    .setup-grid { display: grid; gap: 1.1rem; }
+    .setup-block { display: grid; gap: 0.5rem; }
+    .setup-block-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 0.75rem; }
+    .setup-block-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .setup-hint { color: var(--muted); font-size: 0.84rem; }
+    .quiz-setup .segmented { width: fit-content; }
+
     .quiz-filter-container {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
-      margin-top: 0.75rem;
-      padding: 0.75rem 1rem;
-      background: var(--bg-elev);
+      gap: 0.9rem;
+      padding: 0.95rem 1rem;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
     }
 
-    .quiz-filter-container[hidden] {
-      display: none !important;
-    }
+    .quiz-filter-container[hidden] { display: none !important; }
 
     .filter-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem 0.65rem;
+      display: grid;
+      gap: 0.55rem;
     }
 
-    .filter-group[hidden] {
-      display: none !important;
+    .filter-group[hidden] { display: none !important; }
+
+    .filter-group-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 0.75rem;
     }
 
     .filter-label {
@@ -274,61 +319,181 @@ function getOfflineStyles() {
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      min-width: 4.2rem;
-      flex-shrink: 0;
     }
+
+    .filter-bulk-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-link {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.15rem 0.35rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-link:hover, .btn-link:focus-visible {
+      text-decoration: underline;
+      background: rgba(110, 168, 254, 0.12);
+      outline: none;
+    }
+
+    .bulk-sep { color: var(--muted); font-size: 0.8rem; }
 
     .filter-buttons {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.4rem 0.5rem;
+      gap: 0.45rem 0.55rem;
     }
 
     .filter-chip {
       appearance: none;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg-elev);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 500;
-      padding: 0.32rem 0.75rem;
+      padding: 0.38rem 0.75rem;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease-in-out;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
       line-height: 1.2;
+      user-select: none;
+    }
+
+    .filter-chip input[type="checkbox"] {
+      accent-color: var(--accent-strong);
+      width: 0.95rem;
+      height: 0.95rem;
+      margin: 0;
+      cursor: pointer;
     }
 
     .filter-chip:hover {
       border-color: var(--accent);
-      color: #fff;
-      background: rgba(110, 168, 254, 0.15);
+      background: rgba(110, 168, 254, 0.12);
     }
 
     .filter-chip.is-active {
-      background: var(--accent);
-      border-color: var(--accent-strong);
-      color: #0b1118;
+      background: rgba(110, 168, 254, 0.16);
+      border-color: var(--accent);
+      color: var(--text);
       font-weight: 600;
-      box-shadow: 0 0 12px rgba(110, 168, 254, 0.35);
     }
 
     .filter-chip .chip-count {
       font-size: 0.76rem;
       font-weight: 600;
-      opacity: 0.85;
+      opacity: 0.9;
       padding: 0.1rem 0.45rem;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--muted);
     }
 
     .filter-chip.is-active .chip-count {
-      background: rgba(0, 0, 0, 0.22);
-      color: #0b1118;
+      background: rgba(110, 168, 254, 0.22);
+      color: var(--accent);
+    }
+
+    .grouping-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .grouping-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.8rem 0.95rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .grouping-card:hover { border-color: var(--accent); }
+    .grouping-card:has(input:checked) { border-color: var(--accent); background: rgba(110, 168, 254, 0.12); }
+    .grouping-card:has(input:disabled) { opacity: 0.55; cursor: not-allowed; }
+    .grouping-card input[type="radio"] { margin-top: 0.25rem; accent-color: var(--accent-strong); flex-shrink: 0; }
+    .grouping-card-body { display: grid; gap: 0.18rem; }
+    .grouping-card-body strong { font-size: 0.95rem; color: var(--text); }
+    .grouping-card-body small { color: var(--muted); font-size: 0.83rem; line-height: 1.4; }
+
+    .shuffle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .shuffle-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.75rem 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .shuffle-option:hover:not(.is-disabled) { border-color: var(--accent); }
+    .shuffle-option:has(input:checked):not(.is-disabled) { border-color: rgba(110, 168, 254, 0.55); background: rgba(110, 168, 254, 0.08); }
+    .shuffle-option.is-disabled { opacity: 0.5; cursor: not-allowed; }
+    .shuffle-option input[type="checkbox"] { margin-top: 0.25rem; accent-color: var(--accent-strong); width: 1rem; height: 1rem; flex-shrink: 0; }
+    .shuffle-option-body { display: grid; gap: 0.15rem; }
+    .shuffle-option-body strong { font-size: 0.93rem; color: var(--text); }
+    .shuffle-option-body small { color: var(--muted); font-size: 0.82rem; line-height: 1.38; }
+
+    .setup-summary {
+      padding: 0.9rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .setup-summary-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .setup-summary-title { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .setup-match-count { font-size: 0.92rem; font-weight: 700; color: var(--ok); }
+    .setup-match-count.is-empty { color: var(--err); }
+    .setup-summary-details { display: flex; flex-wrap: wrap; gap: 0.45rem 0.65rem; font-size: 0.85rem; }
+    .summary-pill, .config-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .summary-pill strong, .config-pill strong { color: var(--text); font-weight: 600; }
+    .setup-warning { margin: 0; color: var(--err); font-size: 0.88rem; font-weight: 600; }
+    .setup-actions { display: flex; justify-content: flex-end; gap: 0.75rem; }
+    .active-config-summary { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; margin-bottom: 1rem; }
+
+    @media (max-width: 900px) {
+      .shuffle-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .grouping-options { grid-template-columns: 1fr; }
     }
 
     .question-section.is-hidden {
@@ -581,12 +746,25 @@ function getOfflineStyles() {
     }
 
     .question-section {
-      margin: 1rem 0 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 0.85rem 0 0;
+      padding: 0.55rem 0.9rem;
+      border-left: 3px solid var(--accent);
+      background: rgba(110, 168, 254, 0.08);
+      border-radius: 0 10px 10px 0;
       color: var(--accent);
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.4rem;
+    }
+
+    .topic-section-count {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
     }
 
     .card {
@@ -1096,16 +1274,35 @@ function getOfflineClientScript() {
     };
   }
 
+  const TYPE_LABELS = {
+    coding: "Coding",
+    mcq: "Multiple Choice (MCQ)",
+    tf: "True / False",
+    match: "Matching",
+    numeric: "Numeric",
+    writing: "Short Answer / Essay",
+    reading: "Reading",
+    multi: "Multi-Select",
+    fill: "Fill in the Blanks",
+    essay: "Essay",
+  };
+  const TYPE_ORDER = ["mcq", "coding", "tf", "multi", "numeric", "match", "fill", "writing", "essay", "reading"];
+
   // State Management
   const state = {
     bank: null,
+    bankMeta: null,
     questions: [],
     mode: "practice",
-    shuffleQuestions: false,
-    shuffleChoices: false,
+    shuffleQuestions: true,
+    shuffleChoices: true,
+    shuffleTopics: true,
+    topicGrouping: "grouped",
     bookmarksOnly: false,
-    selectedType: "all",
-    selectedTopic: "all",
+    selectedTypes: new Set(),
+    selectedTopics: new Set(),
+    quizStarted: false,
+    hasActiveAttempt: false,
     bookmarks: new Set(),
     answers: new Map(),
     revealed: new Set(),
@@ -1121,39 +1318,111 @@ function getOfflineClientScript() {
     return q.type === "code" || q.type === "code-writing";
   }
 
-  function matchesTypeFilter(q) {
-    if (!state.selectedType || state.selectedType === "all") return true;
-    if (state.selectedType === "coding") return isCodeQuestion(q);
-    return q.type === state.selectedType;
+  function questionTypeKey(q) {
+    return isCodeQuestion(q) ? "coding" : q.type;
   }
 
-  function matchesTopicFilter(q) {
-    if (!state.selectedTopic || state.selectedTopic === "all") return true;
-    const topic = (q.topic || q.section || "").trim();
-    return topic === state.selectedTopic;
+  function rawQuestionTopic(q) {
+    return String(q.topic || q.section || "").trim();
+  }
+
+  function getBankMetadata(bank) {
+    const questions = bank.questions || [];
+    const typeCounts = new Map();
+    const rawTopics = questions.map((q) => rawQuestionTopic(q));
+    const hasAnyTopic = rawTopics.some(Boolean);
+    const hasPartialTopics = hasAnyTopic && rawTopics.some((t) => !t);
+    const topicCounts = new Map();
+
+    questions.forEach((q, idx) => {
+      const t = questionTypeKey(q);
+      typeCounts.set(t, (typeCounts.get(t) || 0) + 1);
+      if (hasAnyTopic) {
+        const topic = rawTopics[idx] || (hasPartialTopics ? "General" : "");
+        if (topic) topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1);
+      }
+    });
+
+    const sortedTypes = [...typeCounts.keys()].sort((a, b) => {
+      const ia = TYPE_ORDER.indexOf(a);
+      const ib = TYPE_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b);
+    });
+
+    return {
+      uniqueQuestions: questions,
+      typeCounts,
+      topicCounts,
+      sortedTypes,
+      hasTopics: topicCounts.size > 0,
+      hasPartialTopics,
+    };
+  }
+
+  function questionTopicForMeta(q, meta) {
+    if (!meta || !meta.hasTopics) return "";
+    const raw = rawQuestionTopic(q);
+    return raw || (meta.hasPartialTopics ? "General" : "");
+  }
+
+  function matchesSetupFilters(q, meta) {
+    if (!state.selectedTypes.has(questionTypeKey(q))) return false;
+    if (meta.hasTopics && !state.selectedTopics.has(questionTopicForMeta(q, meta))) return false;
+    return true;
+  }
+
+  function getFilteredQuestions() {
+    if (!state.bank || !state.bankMeta) return [];
+    return state.bankMeta.uniqueQuestions.filter((q) => matchesSetupFilters(q, state.bankMeta));
   }
 
   function matchesQuestionFilter(q) {
     if (state.bookmarksOnly && !state.bookmarks.has(q.id)) return false;
-    if (!matchesTypeFilter(q)) return false;
-    if (!matchesTopicFilter(q)) return false;
     return true;
   }
 
-  function prepareQuestions() {
-    let list = state.bank.questions.map((q) => ({ ...q }));
+  function shufflePreservingGroups(list) {
+    const groups = new Map();
+    list.forEach((q) => {
+      const key = q.group ? ("group:" + q.group) : ("item:" + q.id);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(q);
+    });
+    return shuffle([...groups.values()]).flat();
+  }
 
-    if (state.shuffleQuestions) {
-      const groups = new Map();
-      list.forEach((q) => {
-        const key = q.group ?? q.section ?? ("item:" + q.id);
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(q);
+  function prepareQuestions() {
+    const meta = state.bankMeta || getBankMetadata(state.bank);
+    const filtered = getFilteredQuestions();
+
+    let ordered;
+    if (meta.hasTopics && state.topicGrouping === "grouped") {
+      const buckets = new Map();
+      filtered.forEach((q) => {
+        const topic = questionTopicForMeta(q, meta);
+        if (!buckets.has(topic)) buckets.set(topic, []);
+        buckets.get(topic).push({ ...q, _displayTopic: topic });
       });
-      list = shuffle([...groups.values()]).flat();
+      let entries = [...buckets.entries()];
+      if (state.shuffleTopics && entries.length > 1) {
+        entries = shuffle(entries);
+      }
+      ordered = entries.flatMap(([, tQuestions]) => (
+        state.shuffleQuestions ? shufflePreservingGroups(tQuestions) : tQuestions
+      ));
+    } else {
+      const mixed = filtered.map((q) => ({ ...q, _displayTopic: null }));
+      ordered = state.shuffleQuestions ? shufflePreservingGroups(mixed) : mixed;
     }
 
-    return list.map((q) => {
+    const seen = new Set();
+    const prepared = [];
+    ordered.forEach((q) => {
+      if (seen.has(q.id)) return;
+      seen.add(q.id);
       const item = { ...q };
       if (item.type === "mcq" || item.type === "multi") {
         const indices = (item.choices || []).map((_, i) => i);
@@ -1174,8 +1443,9 @@ function getOfflineClientScript() {
         }
         item.shuffledRights = state.shuffleChoices ? shuffle(rights) : rights;
       }
-      return item;
+      prepared.push(item);
     });
+    return prepared;
   }
 
   function gradeQuestion(q) {
@@ -1674,11 +1944,21 @@ function getOfflineClientScript() {
       card.classList.toggle("is-hidden", !matchesQuestionFilter(q));
     });
     const visible = state.questions.filter(matchesQuestionFilter);
-    const visibleSections = new Set(visible.map((q) => q.section).filter(Boolean));
+    const visibleTopicCounts = new Map();
+    visible.forEach((q) => {
+      if (q._displayTopic) {
+        visibleTopicCounts.set(q._displayTopic, (visibleTopicCounts.get(q._displayTopic) || 0) + 1);
+      }
+    });
     if (els.questionList) {
       els.questionList.querySelectorAll(".question-section").forEach((h) => {
-        const sec = h.dataset.section || h.textContent.trim();
-        h.classList.toggle("is-hidden", !visibleSections.has(sec));
+        const topic = h.dataset.topic;
+        const count = visibleTopicCounts.get(topic) || 0;
+        h.classList.toggle("is-hidden", count === 0);
+        const countEl = h.querySelector(".topic-section-count");
+        if (countEl && count > 0) {
+          countEl.textContent = count + " " + (count === 1 ? "question" : "questions");
+        }
       });
     }
     const visibleIds = visible.map((q) => q.id);
@@ -1689,77 +1969,61 @@ function getOfflineClientScript() {
     updateProgress();
     els.emptyFilter.hidden = visible.length > 0;
     if (visible.length === 0) {
-      els.emptyFilter.textContent = "No questions match the selected filter.";
+      els.emptyFilter.textContent = state.bookmarksOnly
+        ? "No bookmarked questions yet. Star a question to save it here."
+        : "No questions match the selected filter.";
     }
   }
 
+  function renderCheckboxChip(labelText, count, checked, onToggle) {
+    const chip = document.createElement("label");
+    chip.className = "filter-chip " + (checked ? "is-active" : "");
+
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = checked;
+    input.addEventListener("change", () => {
+      onToggle(input.checked);
+      chip.classList.toggle("is-active", input.checked);
+    });
+
+    const span = document.createElement("span");
+    span.textContent = labelText;
+
+    const badge = document.createElement("span");
+    badge.className = "chip-count";
+    badge.textContent = String(count);
+
+    chip.append(input, span, badge);
+    return chip;
+  }
+
   function renderQuizFilters() {
-    if (!state.bank || !state.questions.length) {
+    const meta = state.bankMeta;
+    if (!state.bank || !meta || !meta.uniqueQuestions.length) {
       if (els.quizFilterContainer) els.quizFilterContainer.hidden = true;
       return;
     }
 
-    const typeCounts = new Map();
-    state.questions.forEach((q) => {
-      const t = isCodeQuestion(q) ? "coding" : q.type;
-      typeCounts.set(t, (typeCounts.get(t) || 0) + 1);
-    });
-
-    const topicCounts = new Map();
-    state.questions.forEach((q) => {
-      const topic = q.topic || q.section;
-      if (topic && String(topic).trim()) {
-        const trimmed = String(topic).trim();
-        topicCounts.set(trimmed, (topicCounts.get(trimmed) || 0) + 1);
-      }
-    });
-
     els.quizFilterContainer.hidden = false;
 
     if (els.quizTypeFilters && els.quizTypeButtons) {
-      if (typeCounts.size) {
+      if (meta.typeCounts.size) {
         els.quizTypeFilters.hidden = false;
         els.quizTypeButtons.innerHTML = "";
-
-        const allBtn = document.createElement("button");
-        allBtn.type = "button";
-        allBtn.className = "filter-chip " + (state.selectedType === "all" ? "is-active" : "");
-        allBtn.dataset.type = "all";
-        allBtn.innerHTML = 'All <span class="chip-count">' + state.questions.length + '</span>';
-        allBtn.addEventListener("click", () => setTypeFilter("all"));
-        els.quizTypeButtons.append(allBtn);
-
-        const typeLabels = {
-          coding: "Coding",
-          mcq: "Multiple Choice",
-          tf: "True / False",
-          match: "Matching",
-          numeric: "Numeric",
-          writing: "Short Answer",
-          reading: "Reading",
-          multi: "Multi-Select",
-        };
-
-        const order = ["coding", "mcq", "tf", "numeric", "match", "multi", "writing", "reading"];
-        const sortedTypes = [...typeCounts.keys()].sort((a, b) => {
-          const ia = order.indexOf(a);
-          const ib = order.indexOf(b);
-          if (ia !== -1 && ib !== -1) return ia - ib;
-          if (ia !== -1) return -1;
-          if (ib !== -1) return 1;
-          return a.localeCompare(b);
-        });
-
-        sortedTypes.forEach((typeKey) => {
-          const count = typeCounts.get(typeKey);
-          const label = typeLabels[typeKey] || typeKey;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "filter-chip " + (state.selectedType === typeKey ? "is-active" : "");
-          btn.dataset.type = typeKey;
-          btn.innerHTML = label + ' <span class="chip-count">' + count + '</span>';
-          btn.addEventListener("click", () => setTypeFilter(typeKey));
-          els.quizTypeButtons.append(btn);
+        meta.sortedTypes.forEach((typeKey) => {
+          const count = meta.typeCounts.get(typeKey);
+          const label = TYPE_LABELS[typeKey] || typeKey;
+          els.quizTypeButtons.append(renderCheckboxChip(
+            label,
+            count,
+            state.selectedTypes.has(typeKey),
+            (isChecked) => {
+              if (isChecked) state.selectedTypes.add(typeKey);
+              else state.selectedTypes.delete(typeKey);
+              updateSetupSummary();
+            }
+          ));
         });
       } else {
         els.quizTypeFilters.hidden = true;
@@ -1767,26 +2031,20 @@ function getOfflineClientScript() {
     }
 
     if (els.quizTopicFilters && els.quizTopicButtons) {
-      if (topicCounts.size) {
+      if (meta.hasTopics) {
         els.quizTopicFilters.hidden = false;
         els.quizTopicButtons.innerHTML = "";
-
-        const allTopicBtn = document.createElement("button");
-        allTopicBtn.type = "button";
-        allTopicBtn.className = "filter-chip " + (state.selectedTopic === "all" ? "is-active" : "");
-        allTopicBtn.dataset.topic = "all";
-        allTopicBtn.innerHTML = 'All Topics <span class="chip-count">' + state.questions.length + '</span>';
-        allTopicBtn.addEventListener("click", () => setTopicFilter("all"));
-        els.quizTopicButtons.append(allTopicBtn);
-
-        topicCounts.forEach((count, topicName) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "filter-chip " + (state.selectedTopic === topicName ? "is-active" : "");
-          btn.dataset.topic = topicName;
-          btn.innerHTML = escapeHtml(topicName) + ' <span class="chip-count">' + count + '</span>';
-          btn.addEventListener("click", () => setTopicFilter(topicName));
-          els.quizTopicButtons.append(btn);
+        meta.topicCounts.forEach((count, topicName) => {
+          els.quizTopicButtons.append(renderCheckboxChip(
+            topicName,
+            count,
+            state.selectedTopics.has(topicName),
+            (isChecked) => {
+              if (isChecked) state.selectedTopics.add(topicName);
+              else state.selectedTopics.delete(topicName);
+              updateSetupSummary();
+            }
+          ));
         });
       } else {
         els.quizTopicFilters.hidden = true;
@@ -1794,24 +2052,158 @@ function getOfflineClientScript() {
     }
   }
 
-  function setTypeFilter(typeKey) {
-    state.selectedType = state.selectedType === typeKey ? "all" : typeKey;
-    if (els.quizTypeButtons) {
-      els.quizTypeButtons.querySelectorAll(".filter-chip").forEach((btn) => {
-        btn.classList.toggle("is-active", btn.dataset.type === state.selectedType);
-      });
+  function syncTopicGroupingControls() {
+    const meta = state.bankMeta;
+    const hasMultipleTopics = meta.topicCounts.size > 1;
+    document.querySelectorAll('input[name="topic-grouping"]').forEach((input) => {
+      input.checked = input.value === state.topicGrouping;
+      input.disabled = !meta.hasTopics;
+    });
+    if (els.topicGroupingNote) {
+      if (!meta.hasTopics) {
+        els.topicGroupingNote.textContent = "This bank has no topic sections — questions appear in one continuous list.";
+        els.topicGroupingNote.hidden = false;
+      } else if (!hasMultipleTopics) {
+        els.topicGroupingNote.textContent = "This bank has a single topic section.";
+        els.topicGroupingNote.hidden = false;
+      } else {
+        els.topicGroupingNote.hidden = true;
+      }
     }
-    applyVisibility();
   }
 
-  function setTopicFilter(topicKey) {
-    state.selectedTopic = state.selectedTopic === topicKey ? "all" : topicKey;
-    if (els.quizTopicButtons) {
-      els.quizTopicButtons.querySelectorAll(".filter-chip").forEach((btn) => {
-        btn.classList.toggle("is-active", btn.dataset.topic === state.selectedTopic);
+  function syncShuffleControls() {
+    const meta = state.bankMeta;
+    if (els.shuffleQ) els.shuffleQ.checked = state.shuffleQuestions;
+    if (els.shuffleC) els.shuffleC.checked = state.shuffleChoices;
+
+    const canShuffleTopics = meta.topicCounts.size > 1 && state.topicGrouping === "grouped";
+    if (els.shuffleT) {
+      els.shuffleT.checked = state.shuffleTopics;
+      els.shuffleT.disabled = !canShuffleTopics;
+    }
+    if (els.shuffleTOption) {
+      els.shuffleTOption.classList.toggle("is-disabled", !canShuffleTopics);
+    }
+    if (els.shuffleTHint) {
+      if (!meta.hasTopics || meta.topicCounts.size <= 1) {
+        els.shuffleTHint.textContent = "Requires multiple topics in this bank.";
+      } else if (state.topicGrouping !== "grouped") {
+        els.shuffleTHint.textContent = "Applies only when Group by Topic is selected.";
+      } else {
+        els.shuffleTHint.textContent = "Randomize the order of topic sections when Group by Topic is enabled.";
+      }
+    }
+  }
+
+  function formatSelectedTypesText(meta) {
+    if (!state.selectedTypes.size) return "None";
+    if (state.selectedTypes.size === meta.sortedTypes.length) return "All (" + meta.sortedTypes.length + ")";
+    return meta.sortedTypes.filter((t) => state.selectedTypes.has(t)).map((t) => TYPE_LABELS[t] || t).join(", ");
+  }
+
+  function formatSelectedTopicsText(meta) {
+    if (!meta.hasTopics) return "No topic sections";
+    const allTopics = [...meta.topicCounts.keys()];
+    if (!state.selectedTopics.size) return "None";
+    if (state.selectedTopics.size === allTopics.length) return "All (" + allTopics.length + ")";
+    const selected = allTopics.filter((t) => state.selectedTopics.has(t));
+    if (selected.length <= 3) return selected.join(", ");
+    return selected.slice(0, 2).join(", ") + " +" + (selected.length - 2) + " more";
+  }
+
+  function updateSetupSummary() {
+    const meta = state.bankMeta;
+    if (!meta) return;
+    const total = meta.uniqueQuestions.length;
+    const matchCount = getFilteredQuestions().length;
+
+    if (els.setupMatchCount) {
+      els.setupMatchCount.textContent = matchCount + " of " + total + " questions selected";
+      els.setupMatchCount.classList.toggle("is-empty", matchCount === 0);
+    }
+
+    if (els.setupSummaryDetails) {
+      els.setupSummaryDetails.innerHTML = "";
+      const pills = [
+        ["Types", formatSelectedTypesText(meta)],
+        ...(meta.hasTopics ? [["Topics", formatSelectedTopicsText(meta)]] : []),
+        ["Organization", meta.hasTopics ? (state.topicGrouping === "grouped" ? "Group by Topic" : "Mixed Topics") : "Single list"],
+        ["Shuffle Questions", state.shuffleQuestions ? "On" : "Off"],
+        ["Shuffle Choices", state.shuffleChoices ? "On" : "Off"],
+        ...(meta.topicCounts.size > 1 && state.topicGrouping === "grouped"
+          ? [["Shuffle Topics", state.shuffleTopics ? "On" : "Off"]]
+          : []),
+      ];
+      pills.forEach(([label, value]) => {
+        const pill = document.createElement("span");
+        pill.className = "summary-pill";
+        const strong = document.createElement("strong");
+        strong.textContent = label + ":";
+        pill.append(strong, document.createTextNode(" " + value));
+        els.setupSummaryDetails.append(pill);
       });
     }
-    applyVisibility();
+
+    if (els.setupWarning) {
+      if (matchCount === 0) {
+        els.setupWarning.hidden = false;
+        if (!state.selectedTypes.size && meta.hasTopics && !state.selectedTopics.size) {
+          els.setupWarning.textContent = "Select at least one question type and one topic to start the quiz.";
+        } else if (!state.selectedTypes.size) {
+          els.setupWarning.textContent = "Select at least one question type to start the quiz.";
+        } else if (meta.hasTopics && !state.selectedTopics.size) {
+          els.setupWarning.textContent = "Select at least one topic to start the quiz.";
+        } else {
+          els.setupWarning.textContent = "No questions match the combined type and topic filters.";
+        }
+      } else {
+        els.setupWarning.hidden = true;
+      }
+    }
+
+    if (els.btnStartQuiz) {
+      els.btnStartQuiz.disabled = matchCount === 0;
+    }
+  }
+
+  function renderActiveConfigSummary() {
+    if (!els.activeConfigSummary || !state.bankMeta) return;
+    const meta = state.bankMeta;
+    els.activeConfigSummary.innerHTML = "";
+    const modeLabel = state.mode.charAt(0).toUpperCase() + state.mode.slice(1);
+    const shuffles = [];
+    if (state.shuffleQuestions) shuffles.push("Questions");
+    if (state.shuffleChoices) shuffles.push("Choices");
+    if (meta.topicCounts.size > 1 && state.topicGrouping === "grouped" && state.shuffleTopics) shuffles.push("Topics");
+
+    const pills = [
+      ["Mode", modeLabel],
+      ["Types", formatSelectedTypesText(meta)],
+      ...(meta.hasTopics ? [["Topics", formatSelectedTopicsText(meta)]] : []),
+      ...(meta.hasTopics ? [["Organization", state.topicGrouping === "grouped" ? "Group by Topic" : "Mixed Topics"]] : []),
+      ["Shuffle", shuffles.length ? shuffles.join(", ") : "Off"],
+    ];
+
+    pills.forEach(([label, value]) => {
+      const pill = document.createElement("span");
+      pill.className = "config-pill";
+      const strong = document.createElement("strong");
+      strong.textContent = label + ":";
+      pill.append(strong, document.createTextNode(" " + value));
+      els.activeConfigSummary.append(pill);
+    });
+  }
+
+  function showSetupView(show) {
+    if (els.quizSetup) els.quizSetup.hidden = !show;
+    if (els.quizActive) els.quizActive.hidden = show;
+    if (els.btnConfigure) els.btnConfigure.hidden = show;
+    if (els.btnRestart) els.btnRestart.hidden = show;
+    if (els.btnResume) els.btnResume.hidden = !(show && state.hasActiveAttempt);
+    if (els.btnStartQuiz) {
+      els.btnStartQuiz.textContent = state.hasActiveAttempt ? "Apply & Start Quiz" : "Start Quiz";
+    }
   }
 
   function observeQuestions() {
@@ -1833,20 +2225,36 @@ function getOfflineClientScript() {
 
   function render() {
     renderPinnedReference();
+    renderActiveConfigSummary();
     updateProgress();
     els.btnSubmit.hidden = state.mode !== "test" || state.submitted;
 
+    const topicTotals = new Map();
+    if (state.topicGrouping === "grouped") {
+      state.questions.forEach((q) => {
+        if (q._displayTopic) {
+          topicTotals.set(q._displayTopic, (topicTotals.get(q._displayTopic) || 0) + 1);
+        }
+      });
+    }
+
     const frag = document.createDocumentFragment();
-    let prevSection = null;
+    let prevTopic = null;
 
     state.questions.forEach((q, idx) => {
-      if (q.section && q.section !== prevSection) {
+      if (state.topicGrouping === "grouped" && q._displayTopic && q._displayTopic !== prevTopic) {
         const secHeading = document.createElement("h2");
         secHeading.className = "question-section";
-        secHeading.textContent = q.section;
-        secHeading.dataset.section = q.section;
+        secHeading.dataset.topic = q._displayTopic;
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = q._displayTopic;
+        const countSpan = document.createElement("span");
+        countSpan.className = "topic-section-count";
+        const count = topicTotals.get(q._displayTopic) || 0;
+        countSpan.textContent = count + " " + (count === 1 ? "question" : "questions");
+        secHeading.append(titleSpan, countSpan);
         frag.append(secHeading);
-        prevSection = q.section;
+        prevTopic = q._displayTopic;
       }
       frag.append(renderQuestionCard(q, idx));
     });
@@ -1856,15 +2264,21 @@ function getOfflineClientScript() {
     observeQuestions();
   }
 
-  function restart(fullShuffle) {
-    if (fullShuffle) {
-      state.questions = prepareQuestions();
+  function startQuizAttempt() {
+    if (!getFilteredQuestions().length) {
+      showSetupView(true);
+      updateSetupSummary();
+      return;
     }
+    state.questions = prepareQuestions();
     state.answers.clear();
     state.revealed.clear();
     state.submitted = false;
     state.score = null;
+    state.quizStarted = true;
+    state.hasActiveAttempt = true;
     state.activeId = state.questions[0]?.id || null;
+    showSetupView(false);
     render();
   }
 
@@ -1884,8 +2298,9 @@ function getOfflineClientScript() {
   function init() {
     try {
       state.bank = parseBankData();
-      state.questions = prepareQuestions();
-      state.activeId = state.questions[0]?.id || null;
+      state.bankMeta = getBankMetadata(state.bank);
+      state.selectedTypes = new Set(state.bankMeta.sortedTypes);
+      state.selectedTopics = new Set(state.bankMeta.topicCounts.keys());
 
       els.questionList = document.getElementById("questions");
       els.jumpGrid = document.getElementById("jump-grid");
@@ -1893,11 +2308,24 @@ function getOfflineClientScript() {
       els.score = document.getElementById("score");
       els.btnSubmit = document.getElementById("btn-submit");
       els.btnRestart = document.getElementById("btn-restart");
+      els.btnConfigure = document.getElementById("btn-configure-quiz");
+      els.btnResume = document.getElementById("btn-resume-quiz");
+      els.btnStartQuiz = document.getElementById("btn-start-quiz");
+      els.quizSetup = document.getElementById("quiz-setup");
+      els.quizActive = document.getElementById("quiz-active");
+      els.activeConfigSummary = document.getElementById("active-config-summary");
       els.emptyFilter = document.getElementById("empty");
       els.jumpPrev = document.getElementById("jump-prev");
       els.jumpNext = document.getElementById("jump-next");
       els.shuffleQ = document.getElementById("shuffle-questions");
       els.shuffleC = document.getElementById("shuffle-choices");
+      els.shuffleT = document.getElementById("shuffle-topics");
+      els.shuffleTOption = document.getElementById("shuffle-topics-option");
+      els.shuffleTHint = document.getElementById("shuffle-topics-hint");
+      els.topicGroupingNote = document.getElementById("topic-grouping-note");
+      els.setupMatchCount = document.getElementById("setup-match-count");
+      els.setupSummaryDetails = document.getElementById("setup-summary-details");
+      els.setupWarning = document.getElementById("setup-warning");
       els.bookmarksOnly = document.getElementById("bookmarks-only");
       els.quizFilterContainer = document.getElementById("quiz-filter-container");
       els.quizTypeFilters = document.getElementById("quiz-type-filters");
@@ -1905,34 +2333,77 @@ function getOfflineClientScript() {
       els.quizTopicFilters = document.getElementById("quiz-topic-filters");
       els.quizTopicButtons = document.getElementById("quiz-topic-buttons");
 
-      renderQuizFilters();
+      const btnTypesAll = document.getElementById("btn-types-all");
+      const btnTypesClear = document.getElementById("btn-types-clear");
+      const btnTopicsAll = document.getElementById("btn-topics-all");
+      const btnTopicsClear = document.getElementById("btn-topics-clear");
+
+      if (btnTypesAll) btnTypesAll.addEventListener("click", () => {
+        state.selectedTypes = new Set(state.bankMeta.sortedTypes);
+        renderQuizFilters();
+        updateSetupSummary();
+      });
+      if (btnTypesClear) btnTypesClear.addEventListener("click", () => {
+        state.selectedTypes.clear();
+        renderQuizFilters();
+        updateSetupSummary();
+      });
+      if (btnTopicsAll) btnTopicsAll.addEventListener("click", () => {
+        state.selectedTopics = new Set(state.bankMeta.topicCounts.keys());
+        renderQuizFilters();
+        updateSetupSummary();
+      });
+      if (btnTopicsClear) btnTopicsClear.addEventListener("click", () => {
+        state.selectedTopics.clear();
+        renderQuizFilters();
+        updateSetupSummary();
+      });
 
       document.querySelectorAll('input[name="mode"]').forEach((input) => {
+        input.checked = input.value === state.mode;
         input.addEventListener("change", () => {
           state.mode = input.value;
-          restart(false);
+        });
+      });
+
+      document.querySelectorAll('input[name="topic-grouping"]').forEach((input) => {
+        input.checked = input.value === state.topicGrouping;
+        input.addEventListener("change", () => {
+          state.topicGrouping = input.value === "mixed" ? "mixed" : "grouped";
+          syncShuffleControls();
+          updateSetupSummary();
         });
       });
 
       els.shuffleQ.addEventListener("change", (e) => {
         state.shuffleQuestions = e.target.checked;
-        restart(true);
+        updateSetupSummary();
       });
 
       els.shuffleC.addEventListener("change", (e) => {
         state.shuffleChoices = e.target.checked;
-        restart(true);
+        updateSetupSummary();
       });
+
+      if (els.shuffleT) {
+        els.shuffleT.addEventListener("change", (e) => {
+          state.shuffleTopics = e.target.checked;
+          updateSetupSummary();
+        });
+      }
 
       els.bookmarksOnly.addEventListener("change", (e) => {
         state.bookmarksOnly = e.target.checked;
-        render();
+        applyVisibility();
       });
 
       if (els.jumpPrev) els.jumpPrev.addEventListener("click", () => moveStepper(-1));
       if (els.jumpNext) els.jumpNext.addEventListener("click", () => moveStepper(1));
       els.btnSubmit.addEventListener("click", submitTest);
-      els.btnRestart.addEventListener("click", () => restart(true));
+      if (els.btnStartQuiz) els.btnStartQuiz.addEventListener("click", startQuizAttempt);
+      if (els.btnRestart) els.btnRestart.addEventListener("click", startQuizAttempt);
+      if (els.btnConfigure) els.btnConfigure.addEventListener("click", () => showSetupView(true));
+      if (els.btnResume) els.btnResume.addEventListener("click", () => showSetupView(false));
 
       window.getProcessedQuestionData = () => state.questions.map((q, idx) => ({
         number: idx + 1,
@@ -1942,7 +2413,11 @@ function getOfflineClientScript() {
         question: q,
       }));
 
-      render();
+      renderQuizFilters();
+      syncTopicGroupingControls();
+      syncShuffleControls();
+      updateSetupSummary();
+      showSetupView(true);
     } catch (err) {
       console.error("[offline-quiz] Init failed:", err);
       const app = document.querySelector(".app");
@@ -1999,78 +2474,167 @@ export function buildOfflineQuizHtml(bank) {
 
       <main class="view" aria-labelledby="quiz-title">
         <header class="quiz-header">
-          <h1 id="quiz-title" class="quiz-title">${title}</h1>
+          <div class="quiz-header-row">
+            <h1 id="quiz-title" class="quiz-title">${title}</h1>
+            <button type="button" id="btn-configure-quiz" class="btn btn-secondary" hidden>Filters &amp; Settings</button>
+            <button type="button" id="btn-restart" class="btn btn-ghost" hidden title="Reset all answers and re-shuffle">↺ Restart</button>
+          </div>
+        </header>
+
+        <section id="quiz-setup" class="quiz-setup" aria-labelledby="quiz-setup-heading">
+          <div class="setup-header">
+            <div>
+              <h2 id="quiz-setup-heading">Quiz Setup</h2>
+              <p class="setup-desc">Choose question types, topics, organization, and shuffle options before starting.</p>
+            </div>
+            <button type="button" id="btn-resume-quiz" class="btn btn-ghost" hidden>Back to current quiz</button>
+          </div>
+
+          <div class="setup-grid">
+            <div class="setup-block">
+              <span class="setup-block-label">Mode</span>
+              <fieldset class="segmented">
+                <legend class="sr-only">Quiz mode</legend>
+                <label>
+                  <input type="radio" name="mode" value="practice" checked />
+                  Practice
+                </label>
+                <label>
+                  <input type="radio" name="mode" value="test" />
+                  Test
+                </label>
+              </fieldset>
+            </div>
+
+            <div id="quiz-filter-container" class="quiz-filter-container" hidden>
+              <div id="quiz-type-filters" class="filter-group" hidden>
+                <div class="filter-group-header">
+                  <span class="filter-label">Question Types</span>
+                  <div class="filter-bulk-actions">
+                    <button type="button" id="btn-types-all" class="btn-link">Select All</button>
+                    <span class="bulk-sep" aria-hidden="true">·</span>
+                    <button type="button" id="btn-types-clear" class="btn-link">Clear All</button>
+                  </div>
+                </div>
+                <div id="quiz-type-buttons" class="filter-buttons" role="group" aria-label="Filter by question type"></div>
+              </div>
+              <div id="quiz-topic-filters" class="filter-group" hidden>
+                <div class="filter-group-header">
+                  <span class="filter-label">Topics</span>
+                  <div class="filter-bulk-actions">
+                    <button type="button" id="btn-topics-all" class="btn-link">Select All</button>
+                    <span class="bulk-sep" aria-hidden="true">·</span>
+                    <button type="button" id="btn-topics-clear" class="btn-link">Clear All</button>
+                  </div>
+                </div>
+                <div id="quiz-topic-buttons" class="filter-buttons" role="group" aria-label="Filter by topic"></div>
+              </div>
+            </div>
+
+            <div class="setup-block">
+              <div class="setup-block-header">
+                <span class="setup-block-label">Topic Organization</span>
+                <span id="topic-grouping-note" class="setup-hint" hidden></span>
+              </div>
+              <div class="grouping-options" role="radiogroup" aria-label="Topic organization">
+                <label class="grouping-card">
+                  <input type="radio" name="topic-grouping" value="grouped" checked />
+                  <span class="grouping-card-body">
+                    <strong>Group by Topic</strong>
+                    <small>Organize questions into separate topic sections and keep same-topic questions together.</small>
+                  </span>
+                </label>
+                <label class="grouping-card">
+                  <input type="radio" name="topic-grouping" value="mixed" />
+                  <span class="grouping-card-body">
+                    <strong>Mixed Topics</strong>
+                    <small>Display questions from all selected topics in one continuous quiz without section headers.</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setup-block">
+              <span class="setup-block-label">Shuffle Settings</span>
+              <div class="shuffle-grid">
+                <label class="shuffle-option">
+                  <input type="checkbox" id="shuffle-questions" checked />
+                  <span class="shuffle-option-body">
+                    <strong>Shuffle Questions</strong>
+                    <small>Randomize question order (kept within each topic when Group by Topic is enabled).</small>
+                  </span>
+                </label>
+                <label class="shuffle-option">
+                  <input type="checkbox" id="shuffle-choices" checked />
+                  <span class="shuffle-option-body">
+                    <strong>Shuffle Choices</strong>
+                    <small>Randomize answer choices within each question while preserving correct answers.</small>
+                  </span>
+                </label>
+                <label class="shuffle-option" id="shuffle-topics-option">
+                  <input type="checkbox" id="shuffle-topics" checked />
+                  <span class="shuffle-option-body">
+                    <strong>Shuffle Topics</strong>
+                    <small id="shuffle-topics-hint">Randomize the order of topic sections when Group by Topic is enabled.</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div id="setup-summary" class="setup-summary" aria-live="polite">
+              <div class="setup-summary-top">
+                <span class="setup-summary-title">Selected Filters &amp; Settings</span>
+                <span id="setup-match-count" class="setup-match-count"></span>
+              </div>
+              <div id="setup-summary-details" class="setup-summary-details"></div>
+              <p id="setup-warning" class="setup-warning" hidden></p>
+            </div>
+
+            <div class="setup-actions">
+              <button type="button" id="btn-start-quiz" class="btn btn-primary">Start Quiz</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="quiz-active" hidden>
           <div class="meta-row">
             <p id="progress" class="progress" role="status" aria-live="polite"></p>
             <p id="score" class="score-banner" role="status" aria-live="polite" hidden></p>
           </div>
-          <form class="controls" id="quiz-controls" onsubmit="return false;">
-            <fieldset class="segmented">
-              <legend class="sr-only">Quiz mode</legend>
-              <label>
-                <input type="radio" name="mode" value="practice" checked />
-                Practice
-              </label>
-              <label>
-                <input type="radio" name="mode" value="test" />
-                Test
-              </label>
-            </fieldset>
-            <label class="toggle">
-              <input type="checkbox" id="shuffle-questions" />
-              Shuffle questions
-            </label>
-            <label class="toggle">
-              <input type="checkbox" id="shuffle-choices" />
-              Shuffle choices
-            </label>
-            <div class="controls-actions">
-              <button type="button" id="btn-restart" class="btn btn-ghost" title="Reset all answers and re-shuffle">↺ Restart</button>
-            </div>
-          </form>
-          <div id="quiz-filter-container" class="quiz-filter-container" hidden>
-            <div id="quiz-type-filters" class="filter-group" hidden>
-              <span class="filter-label">Type:</span>
-              <div id="quiz-type-buttons" class="filter-buttons" role="group" aria-label="Filter by question type"></div>
-            </div>
-            <div id="quiz-topic-filters" class="filter-group" hidden>
-              <span class="filter-label">Topic:</span>
-              <div id="quiz-topic-buttons" class="filter-buttons" role="group" aria-label="Filter by topic"></div>
-            </div>
-          </div>
-        </header>
+          <div id="active-config-summary" class="active-config-summary"></div>
 
-        <div class="quiz-layout">
-          <nav id="jump-nav" class="jump-nav" aria-label="Jump to question">
-            <div class="jump-toolbar">
-              <p class="jump-label">Questions</p>
-              <label class="toggle">
-                <input type="checkbox" id="bookmarks-only" />
-                Bookmarks
-              </label>
-              <div class="jump-stepper" aria-label="Move between questions">
-                <button type="button" id="jump-prev" class="jump-step-btn" aria-label="Previous question">‹</button>
-                <button type="button" id="jump-next" class="jump-step-btn" aria-label="Next question">›</button>
+          <div class="quiz-layout">
+            <nav id="jump-nav" class="jump-nav" aria-label="Jump to question">
+              <div class="jump-toolbar">
+                <p class="jump-label">Questions</p>
+                <label class="toggle">
+                  <input type="checkbox" id="bookmarks-only" />
+                  Bookmarks
+                </label>
+                <div class="jump-stepper" aria-label="Move between questions">
+                  <button type="button" id="jump-prev" class="jump-step-btn" aria-label="Previous question">‹</button>
+                  <button type="button" id="jump-next" class="jump-step-btn" aria-label="Next question">›</button>
+                </div>
               </div>
-            </div>
-            <div id="jump-grid" class="jump-grid"></div>
-          </nav>
+              <div id="jump-grid" class="jump-grid"></div>
+            </nav>
 
-          <aside id="pinned-reference" class="pinned-reference" aria-labelledby="pinned-reference-title" hidden>
-            <div class="pinned-reference-header">
-              <h2 id="pinned-reference-title">Pinned reference</h2>
-              <span class="pinned-reference-badge">Reference</span>
-            </div>
-            <div id="pinned-reference-content" class="pinned-reference-content"></div>
-          </aside>
+            <aside id="pinned-reference" class="pinned-reference" aria-labelledby="pinned-reference-title" hidden>
+              <div class="pinned-reference-header">
+                <h2 id="pinned-reference-title">Pinned reference</h2>
+                <span class="pinned-reference-badge">Reference</span>
+              </div>
+              <div id="pinned-reference-content" class="pinned-reference-content"></div>
+            </aside>
 
-          <section class="quiz-content" aria-labelledby="quiz-title">
-            <div id="questions" class="question-list"></div>
-            <p id="empty" class="empty-filter" role="status" hidden>No bookmarked questions match your filter.</p>
-            <div class="quiz-actions">
-              <button type="button" id="btn-submit" class="btn btn-primary" hidden>Submit test</button>
-            </div>
-          </section>
+            <section class="quiz-content" aria-labelledby="quiz-title">
+              <div id="questions" class="question-list"></div>
+              <p id="empty" class="empty-filter" role="status" hidden>No bookmarked questions match your filter.</p>
+              <div class="quiz-actions">
+                <button type="button" id="btn-submit" class="btn btn-primary" hidden>Submit test</button>
+              </div>
+            </section>
+          </div>
         </div>
       </main>
     </div>

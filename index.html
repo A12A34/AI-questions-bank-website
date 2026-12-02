@@ -151,81 +151,171 @@
           <div class="quiz-header-row">
             <button type="button" id="btn-back" class="btn btn-ghost">← Banks</button>
             <button type="button" id="btn-export-html" class="btn btn-secondary">Download Interactive HTML</button>
+            <button type="button" id="btn-configure-quiz" class="btn btn-secondary" hidden>Filters &amp; Settings</button>
+            <button type="button" id="btn-restart-quiz" class="btn btn-ghost" hidden>↺ Restart</button>
             <h1 id="quiz-title" class="quiz-title"></h1>
           </div>
+        </div>
+
+        <section id="quiz-setup" class="quiz-setup" aria-labelledby="quiz-setup-heading">
+          <div class="setup-header">
+            <div>
+              <h2 id="quiz-setup-heading">Quiz Setup</h2>
+              <p id="setup-bank-desc" class="setup-desc">Choose question types, topics, organization, and shuffle options before starting.</p>
+            </div>
+            <button type="button" id="btn-resume-quiz" class="btn btn-ghost" hidden>Back to current quiz</button>
+          </div>
+
+          <div class="setup-grid">
+            <div class="setup-block">
+              <span class="setup-block-label">Mode</span>
+              <fieldset class="segmented">
+                <legend class="sr-only">Mode</legend>
+                <label>
+                  <input type="radio" name="mode" value="practice" checked />
+                  Practice
+                </label>
+                <label>
+                  <input type="radio" name="mode" value="test" />
+                  Test
+                </label>
+                <label>
+                  <input type="radio" name="mode" value="timed" />
+                  Timed
+                </label>
+              </fieldset>
+            </div>
+
+            <div id="quiz-filter-container" class="quiz-filter-container" hidden>
+              <div id="quiz-type-filters" class="filter-group" hidden>
+                <div class="filter-group-header">
+                  <span class="filter-label">Question Types</span>
+                  <div class="filter-bulk-actions">
+                    <button type="button" id="btn-types-all" class="btn-link">Select All</button>
+                    <span class="bulk-sep" aria-hidden="true">·</span>
+                    <button type="button" id="btn-types-clear" class="btn-link">Clear All</button>
+                  </div>
+                </div>
+                <div id="quiz-type-buttons" class="filter-buttons" role="group" aria-label="Filter by question type"></div>
+              </div>
+              <div id="quiz-topic-filters" class="filter-group" hidden>
+                <div class="filter-group-header">
+                  <span class="filter-label">Topics</span>
+                  <div class="filter-bulk-actions">
+                    <button type="button" id="btn-topics-all" class="btn-link">Select All</button>
+                    <span class="bulk-sep" aria-hidden="true">·</span>
+                    <button type="button" id="btn-topics-clear" class="btn-link">Clear All</button>
+                  </div>
+                </div>
+                <div id="quiz-topic-buttons" class="filter-buttons" role="group" aria-label="Filter by topic"></div>
+              </div>
+            </div>
+
+            <div id="topic-grouping-section" class="setup-block">
+              <div class="setup-block-header">
+                <span class="setup-block-label">Topic Organization</span>
+                <span id="topic-grouping-note" class="setup-hint" hidden></span>
+              </div>
+              <div class="grouping-options" role="radiogroup" aria-label="Topic organization">
+                <label class="grouping-card">
+                  <input type="radio" name="topic-grouping" value="grouped" checked />
+                  <span class="grouping-card-body">
+                    <strong>Group by Topic</strong>
+                    <small>Organize questions into separate topic sections and keep same-topic questions together.</small>
+                  </span>
+                </label>
+                <label class="grouping-card">
+                  <input type="radio" name="topic-grouping" value="mixed" />
+                  <span class="grouping-card-body">
+                    <strong>Mixed Topics</strong>
+                    <small>Display questions from all selected topics in one continuous quiz without section headers.</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setup-block">
+              <span class="setup-block-label">Shuffle Settings</span>
+              <div class="shuffle-grid">
+                <label class="shuffle-option">
+                  <input type="checkbox" id="shuffle-questions" checked />
+                  <span class="shuffle-option-body">
+                    <strong>Shuffle Questions</strong>
+                    <small>Randomize question order (kept within each topic when Group by Topic is enabled).</small>
+                  </span>
+                </label>
+                <label class="shuffle-option">
+                  <input type="checkbox" id="shuffle-choices" checked />
+                  <span class="shuffle-option-body">
+                    <strong>Shuffle Choices</strong>
+                    <small>Randomize answer choices within each question while preserving correct answers.</small>
+                  </span>
+                </label>
+                <label class="shuffle-option" id="shuffle-topics-option">
+                  <input type="checkbox" id="shuffle-topics" checked />
+                  <span class="shuffle-option-body">
+                    <strong>Shuffle Topics</strong>
+                    <small id="shuffle-topics-hint">Randomize the order of topic sections when Group by Topic is enabled.</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div id="setup-summary" class="setup-summary" aria-live="polite">
+              <div class="setup-summary-top">
+                <span class="setup-summary-title">Selected Filters &amp; Settings</span>
+                <span id="setup-match-count" class="setup-match-count"></span>
+              </div>
+              <div id="setup-summary-details" class="setup-summary-details"></div>
+              <p id="setup-warning" class="setup-warning" hidden></p>
+            </div>
+
+            <div class="setup-actions">
+              <button type="button" id="btn-start-quiz" class="btn btn-primary">Start Quiz</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="quiz-active" hidden>
           <div class="meta-row">
             <p id="progress" class="progress"></p>
             <p id="score-banner" class="score-banner" hidden></p>
             <p id="timer" class="timer" hidden></p>
           </div>
-          <div class="controls">
-            <fieldset class="segmented">
-              <legend class="sr-only">Mode</legend>
-              <label>
-                <input type="radio" name="mode" value="practice" checked />
-                Practice
-              </label>
-              <label>
-                <input type="radio" name="mode" value="test" />
-                Test
-              </label>
-              <label>
-                <input type="radio" name="mode" value="timed" />
-                Timed
-              </label>
-            </fieldset>
-            <label class="toggle">
-              <input type="checkbox" id="shuffle-questions" />
-              Shuffle questions
-            </label>
-            <label class="toggle">
-              <input type="checkbox" id="shuffle-choices" />
-              Shuffle choices
-            </label>
-          </div>
-          <div id="quiz-filter-container" class="quiz-filter-container" hidden>
-            <div id="quiz-type-filters" class="filter-group" hidden>
-              <span class="filter-label">Type:</span>
-              <div id="quiz-type-buttons" class="filter-buttons" role="group" aria-label="Filter by question type"></div>
-            </div>
-            <div id="quiz-topic-filters" class="filter-group" hidden>
-              <span class="filter-label">Topic:</span>
-              <div id="quiz-topic-buttons" class="filter-buttons" role="group" aria-label="Filter by topic"></div>
-            </div>
-          </div>
-        </div>
+          <div id="active-config-summary" class="active-config-summary"></div>
 
-        <div class="quiz-layout">
-          <nav id="jump-nav" class="jump-nav" aria-label="Jump to question">
-            <div class="jump-toolbar">
-              <p class="jump-label">Jump to question</p>
-              <label class="toggle">
-                <input type="checkbox" id="bookmarks-only" />
-                Bookmarks only
-              </label>
-              <div class="jump-stepper" aria-label="Move between questions">
-                <button type="button" id="jump-prev" class="jump-step-btn" aria-label="Previous question">‹</button>
-                <button type="button" id="jump-next" class="jump-step-btn" aria-label="Next question">›</button>
+          <div class="quiz-layout">
+            <nav id="jump-nav" class="jump-nav" aria-label="Jump to question">
+              <div class="jump-toolbar">
+                <p class="jump-label">Jump to question</p>
+                <label class="toggle">
+                  <input type="checkbox" id="bookmarks-only" />
+                  Bookmarks only
+                </label>
+                <div class="jump-stepper" aria-label="Move between questions">
+                  <button type="button" id="jump-prev" class="jump-step-btn" aria-label="Previous question">‹</button>
+                  <button type="button" id="jump-next" class="jump-step-btn" aria-label="Next question">›</button>
+                </div>
               </div>
-            </div>
-            <div id="jump-grid" class="jump-grid"></div>
-          </nav>
+              <div id="jump-grid" class="jump-grid"></div>
+            </nav>
 
-          <aside id="pinned-reference" class="pinned-reference" aria-labelledby="pinned-reference-title" hidden>
-            <div class="pinned-reference-header">
-              <h2 id="pinned-reference-title">Pinned reference</h2>
-              <span class="pinned-reference-badge">Reference</span>
-            </div>
-            <div id="pinned-reference-content" class="pinned-reference-content"></div>
-          </aside>
+            <aside id="pinned-reference" class="pinned-reference" aria-labelledby="pinned-reference-title" hidden>
+              <div class="pinned-reference-header">
+                <h2 id="pinned-reference-title">Pinned reference</h2>
+                <span class="pinned-reference-badge">Reference</span>
+              </div>
+              <div id="pinned-reference-content" class="pinned-reference-content"></div>
+            </aside>
 
-          <div class="quiz-content">
-            <div id="question-list" class="question-list"></div>
-            <p id="empty-filter" class="empty-filter" hidden>No bookmarked questions yet. Star a question to save it here.</p>
+            <div class="quiz-content">
+              <div id="question-list" class="question-list"></div>
+              <p id="empty-filter" class="empty-filter" hidden>No bookmarked questions yet. Star a question to save it here.</p>
 
-            <div class="quiz-actions">
-              <button type="button" id="btn-next-timed" class="btn btn-primary" hidden>Next question</button>
-              <button type="button" id="btn-submit" class="btn btn-primary" hidden>Submit</button>
+              <div class="quiz-actions">
+                <button type="button" id="btn-next-timed" class="btn btn-primary" hidden>Next question</button>
+                <button type="button" id="btn-submit" class="btn btn-primary" hidden>Submit</button>
+              </div>
             </div>
           </div>
         </div>
@@ -254,6 +344,6 @@
         </div>
       </form>
     </dialog>
-    <script src="./js/app.js?v=6" type="module"></script>
+    <script src="./js/app.js?v=7" type="module"></script>
   </body>
 </html>

@@ -3,6 +3,8 @@ import { downloadOfflineQuizHtml } from "./offline-export.js";
 const STORAGE_KEYS = {
   shuffleQuestions: "qb-shuffle-questions",
   shuffleChoices: "qb-shuffle-choices",
+  shuffleTopics: "qb-shuffle-topics",
+  topicGrouping: "qb-topic-grouping",
   mode: "qb-mode",
   bookmarksOnly: "qb-bookmarks-only",
   folderConfig: "qb-folder-config",
@@ -13,6 +15,21 @@ const STORAGE_KEYS = {
   authoredQuizzes: "qb-authored-quizzes",
   activity: "qb-activity",
 };
+
+const TYPE_LABELS = {
+  coding: "Coding",
+  mcq: "Multiple Choice (MCQ)",
+  tf: "True / False",
+  match: "Matching",
+  numeric: "Numeric",
+  writing: "Short Answer / Essay",
+  reading: "Reading",
+  multi: "Multi-Select",
+  fill: "Fill in the Blanks",
+  essay: "Essay",
+};
+
+const TYPE_ORDER = ["mcq", "coding", "tf", "multi", "numeric", "match", "fill", "writing", "essay", "reading"];
 
 const ARABIC_RE = /[\u0600-\u06FF]/;
 const SUBJECT_FOLDERS = ["ML", "DL", "IoT", "Arabic", "Islamic Studies", "Math", "Biology", "GRD", "phyisics", "chemistry", "history"];
@@ -103,8 +120,28 @@ const els = {
   btnSubmit: document.getElementById("btn-submit"),
   btnNextTimed: document.getElementById("btn-next-timed"),
   btnExport: document.getElementById("btn-export-html"),
+  btnConfigureQuiz: document.getElementById("btn-configure-quiz"),
+  btnRestartQuiz: document.getElementById("btn-restart-quiz"),
+  quizSetup: document.getElementById("quiz-setup"),
+  setupBankDesc: document.getElementById("setup-bank-desc"),
+  btnResumeQuiz: document.getElementById("btn-resume-quiz"),
+  btnTypesAll: document.getElementById("btn-types-all"),
+  btnTypesClear: document.getElementById("btn-types-clear"),
+  btnTopicsAll: document.getElementById("btn-topics-all"),
+  btnTopicsClear: document.getElementById("btn-topics-clear"),
+  topicGroupingSection: document.getElementById("topic-grouping-section"),
+  topicGroupingNote: document.getElementById("topic-grouping-note"),
   shuffleQuestions: document.getElementById("shuffle-questions"),
   shuffleChoices: document.getElementById("shuffle-choices"),
+  shuffleTopics: document.getElementById("shuffle-topics"),
+  shuffleTopicsOption: document.getElementById("shuffle-topics-option"),
+  shuffleTopicsHint: document.getElementById("shuffle-topics-hint"),
+  setupMatchCount: document.getElementById("setup-match-count"),
+  setupSummaryDetails: document.getElementById("setup-summary-details"),
+  setupWarning: document.getElementById("setup-warning"),
+  btnStartQuiz: document.getElementById("btn-start-quiz"),
+  quizActive: document.getElementById("quiz-active"),
+  activeConfigSummary: document.getElementById("active-config-summary"),
   bookmarksOnly: document.getElementById("bookmarks-only"),
   quizFilterContainer: document.getElementById("quiz-filter-container"),
   quizTypeFilters: document.getElementById("quiz-type-filters"),
@@ -116,13 +153,18 @@ const els = {
 const state = {
   banks: [],
   bank: null,
+  bankMeta: null,
   questions: [],
   mode: readStored(STORAGE_KEYS.mode, "practice"),
-  shuffleQuestions: readStoredBool(STORAGE_KEYS.shuffleQuestions, false),
-  shuffleChoices: readStoredBool(STORAGE_KEYS.shuffleChoices, false),
+  shuffleQuestions: readStoredBool(STORAGE_KEYS.shuffleQuestions, true),
+  shuffleChoices: readStoredBool(STORAGE_KEYS.shuffleChoices, true),
+  shuffleTopics: readStoredBool(STORAGE_KEYS.shuffleTopics, true),
+  topicGrouping: readStored(STORAGE_KEYS.topicGrouping, "grouped") === "mixed" ? "mixed" : "grouped",
   bookmarksOnly: readStoredBool(STORAGE_KEYS.bookmarksOnly, false),
-  selectedType: "all",
-  selectedTopic: "all",
+  selectedTypes: new Set(),
+  selectedTopics: new Set(),
+  quizStarted: false,
+  hasActiveAttempt: false,
   bookmarks: new Set(),
   answers: {},
   revealed: {},
@@ -676,6 +718,100 @@ function matchValue(value) {
   return typeof value === "object" && value !== null ? value.text ?? "" : value;
 }
 
+function questionTypeKey(question) {
+  return isCodeQuestion(question) ? "coding" : question.type;
+}
+
+function rawQuestionTopic(question) {
+  return String(question.topic || question.section || "").trim();
+}
+
+function deduplicateQuestions(rawQuestions) {
+  const seenIds = new Set();
+  const unique = [];
+  (rawQuestions || []).forEach((question, index) => {
+    if (!question || typeof question !== "object") return;
+    const id = question.id || `q${index + 1}`;
+    if (seenIds.has(id)) return;
+    seenIds.add(id);
+    unique.push({ ...question, id });
+  });
+  return unique;
+}
+
+function getBankMetadata(bank) {
+  const uniqueQuestions = deduplicateQuestions(bank?.questions);
+  const typeCounts = new Map();
+  const rawTopics = uniqueQuestions.map((q) => rawQuestionTopic(q));
+  const hasAnyTopic = rawTopics.some(Boolean);
+  const hasPartialTopics = hasAnyTopic && rawTopics.some((t) => !t);
+  const topicCounts = new Map();
+
+  uniqueQuestions.forEach((question, idx) => {
+    const typeKey = questionTypeKey(question);
+    typeCounts.set(typeKey, (typeCounts.get(typeKey) || 0) + 1);
+    if (hasAnyTopic) {
+      const topic = rawTopics[idx] || (hasPartialTopics ? "General" : "");
+      if (topic) {
+        topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1);
+      }
+    }
+  });
+
+  const sortedTypes = [...typeCounts.keys()].sort((a, b) => {
+    const ia = TYPE_ORDER.indexOf(a);
+    const ib = TYPE_ORDER.indexOf(b);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.localeCompare(b);
+  });
+
+  return {
+    uniqueQuestions,
+    typeCounts,
+    topicCounts,
+    sortedTypes,
+    hasTopics: topicCounts.size > 0,
+    hasPartialTopics,
+  };
+}
+
+function questionTopicForMeta(question, meta) {
+  if (!meta?.hasTopics) return "";
+  const raw = rawQuestionTopic(question);
+  return raw || (meta.hasPartialTopics ? "General" : "");
+}
+
+function matchesSetupFilters(question, meta) {
+  if (!state.selectedTypes.has(questionTypeKey(question))) return false;
+  if (meta.hasTopics) {
+    const topic = questionTopicForMeta(question, meta);
+    if (!state.selectedTopics.has(topic)) return false;
+  }
+  return true;
+}
+
+function getFilteredQuestions(bank) {
+  const meta = state.bankMeta || getBankMetadata(bank);
+  return meta.uniqueQuestions.filter((question) => matchesSetupFilters(question, meta));
+}
+
+function shufflePreservingQuestionGroups(questions) {
+  const groups = [];
+  const groupIndexes = new Map();
+  questions.forEach((question) => {
+    const group = question.group;
+    const key = group ? `group:${group}` : `question:${question.id}`;
+    if (!groupIndexes.has(key)) {
+      groupIndexes.set(key, groups.length);
+      groups.push([]);
+    }
+    groups[groupIndexes.get(key)].push(question);
+  });
+  return shuffle(groups).flat();
+}
+
 function prepareQuestion(question, shuffleChoices) {
   const prepared = {
     ...question,
@@ -684,7 +820,8 @@ function prepareQuestion(question, shuffleChoices) {
   };
 
   if (prepared.type === "mcq" || prepared.type === "multi") {
-    const order = shuffleChoices ? shuffle(range(prepared.choices.length)) : range(prepared.choices.length);
+    const choicesLen = (prepared.choices || []).length;
+    const order = shuffleChoices ? shuffle(range(choicesLen)) : range(choicesLen);
     prepared.choiceOrder = order;
     prepared.displayChoices = order.map((i) => prepared.choices[i]);
   }
@@ -702,10 +839,10 @@ function prepareQuestion(question, shuffleChoices) {
     if (Array.isArray(prepared.options)) {
       rights = prepared.options.map((opt, i) => ({ originalIndex: i, text: opt }));
     } else {
-      rights = prepared.pairs.map((pair, i) => ({ originalIndex: i, text: pair.right }));
+      rights = (prepared.pairs || []).map((pair, i) => ({ originalIndex: i, text: pair.right }));
       if (Array.isArray(prepared.distractors)) {
         prepared.distractors.forEach((d, di) => {
-          rights.push({ originalIndex: prepared.pairs.length + di, text: d });
+          rights.push({ originalIndex: (prepared.pairs || []).length + di, text: d });
         });
       }
     }
@@ -716,22 +853,43 @@ function prepareQuestion(question, shuffleChoices) {
 }
 
 function prepareAttempt(bank) {
-  let questions = bank.questions.map((question) => ({ ...question }));
-  if (state.shuffleQuestions) {
-    const groups = [];
-    const groupIndexes = new Map();
-    questions.forEach((question) => {
-      const group = question.group ?? question.section;
-      const key = group ? `group:${group}` : `question:${question.id}`;
-      if (!groupIndexes.has(key)) {
-        groupIndexes.set(key, groups.length);
-        groups.push([]);
-      }
-      groups[groupIndexes.get(key)].push(question);
+  const meta = state.bankMeta || getBankMetadata(bank);
+  // 1. Apply filters BEFORE shuffling (and deduplicate)
+  const filtered = getFilteredQuestions(bank);
+
+  let ordered;
+  if (meta.hasTopics && state.topicGrouping === "grouped") {
+    // 2A. Group by Topic: keep same-topic questions together
+    const topicBuckets = new Map();
+    filtered.forEach((question) => {
+      const topic = questionTopicForMeta(question, meta);
+      if (!topicBuckets.has(topic)) topicBuckets.set(topic, []);
+      topicBuckets.get(topic).push({ ...question, _displayTopic: topic });
     });
-    questions = shuffle(groups).flat();
+    let entries = [...topicBuckets.entries()];
+    // Shuffle Topics independently (does not alter question order inside topics)
+    if (state.shuffleTopics && entries.length > 1) {
+      entries = shuffle(entries);
+    }
+    // Shuffle Questions within each topic independently
+    ordered = entries.flatMap(([, topicQuestions]) => (
+      state.shuffleQuestions ? shufflePreservingQuestionGroups(topicQuestions) : topicQuestions
+    ));
+  } else {
+    // 2B. Mixed Topics (or bank without topics): one continuous list without topic sections
+    const mixed = filtered.map((question) => ({ ...question, _displayTopic: null }));
+    ordered = state.shuffleQuestions ? shufflePreservingQuestionGroups(mixed) : mixed;
   }
-  return questions.map((question) => prepareQuestion(question, state.shuffleChoices));
+
+  // Deduplicate safety guard + 3. Shuffle Choices independently
+  const seen = new Set();
+  const result = [];
+  ordered.forEach((question) => {
+    if (seen.has(question.id)) return;
+    seen.add(question.id);
+    result.push(prepareQuestion(question, state.shuffleChoices));
+  });
+  return result;
 }
 
 function setView(name) {
@@ -929,7 +1087,7 @@ function exportCurrentBank() {
 async function openBank(meta) {
   if (meta.authored) {
     logActivity("opened-quiz", `Opened ${meta.title}`);
-    startAttempt(meta);
+    openBankSetup(meta);
     return;
   }
   const response = await fetch(`./data/${meta.file}`);
@@ -938,7 +1096,7 @@ async function openBank(meta) {
     return;
   }
   const bank = await response.json();
-  startAttempt({ ...bank, file: meta.file, title: bank.title || meta.title });
+  openBankSetup({ ...bank, file: meta.file, title: bank.title || meta.title });
 }
 
 function showFormStatus(message, isError = false) {
@@ -1050,7 +1208,67 @@ function moderateQuiz(id, status) {
   renderHome();
 }
 
-function startAttempt(bank, resetFilters = true) {
+function openBankSetup(bank) {
+  stopTimedTimer();
+  const meta = getBankMetadata(bank);
+  state.bank = bank;
+  state.bankMeta = meta;
+  state.selectedTypes = new Set(meta.sortedTypes);
+  state.selectedTopics = new Set(meta.topicCounts.keys());
+  state.questions = [];
+  state.answers = {};
+  state.revealed = {};
+  state.submitted = false;
+  state.score = null;
+  state.quizStarted = false;
+  state.hasActiveAttempt = false;
+  state.bookmarks = loadBookmarks(bank.id);
+  els.title.textContent = bank.title;
+  if (els.setupBankDesc) {
+    els.setupBankDesc.textContent = bank.description
+      || "Choose question types, topics, organization, and shuffle options before starting.";
+  }
+  showSetupView(true);
+  renderSetupPanel();
+  setView("quiz");
+}
+
+function showSetupView(show) {
+  if (els.quizSetup) els.quizSetup.hidden = !show;
+  if (els.quizActive) els.quizActive.hidden = show;
+  if (els.btnConfigureQuiz) els.btnConfigureQuiz.hidden = show;
+  if (els.btnRestartQuiz) els.btnRestartQuiz.hidden = show;
+  if (els.btnResumeQuiz) els.btnResumeQuiz.hidden = !(show && state.hasActiveAttempt);
+  if (els.btnStartQuiz) {
+    els.btnStartQuiz.textContent = state.hasActiveAttempt ? "Apply & Start Quiz" : "Start Quiz";
+  }
+}
+
+function reopenSetup() {
+  if (!state.bank) return;
+  stopTimedTimer();
+  showSetupView(true);
+  renderSetupPanel();
+}
+
+function resumeQuiz() {
+  if (!state.bank || !state.hasActiveAttempt) return;
+  showSetupView(false);
+  if (state.mode === "timed" && !state.submitted) {
+    startTimedTimer();
+  }
+}
+
+function startAttempt(bank) {
+  if (!state.bankMeta || state.bank?.id !== bank.id) {
+    state.bankMeta = getBankMetadata(bank);
+  }
+  const matching = getFilteredQuestions(bank);
+  if (!matching.length) {
+    showSetupView(true);
+    updateSetupSummary();
+    return;
+  }
   stopTimedTimer();
   state.bank = bank;
   state.questions = prepareAttempt(bank);
@@ -1058,88 +1276,128 @@ function startAttempt(bank, resetFilters = true) {
   state.revealed = {};
   state.submitted = false;
   state.score = null;
-  if (resetFilters) {
-    state.selectedType = "all";
-    state.selectedTopic = "all";
-  }
+  state.quizStarted = true;
+  state.hasActiveAttempt = true;
   state.bookmarks = loadBookmarks(bank.id);
   state.activeId = state.questions[0]?.id ?? null;
   state.timedIndex = 0;
   state.timedSeconds = 20;
   els.title.textContent = bank.title;
+  showSetupView(false);
   renderPinnedReference(bank);
-  renderQuizFilters();
+  renderActiveConfigSummary();
   setView("quiz");
   renderQuiz();
 }
 
-function renderQuizFilters() {
-  if (!state.bank || !state.questions.length) {
+function renderSetupPanel() {
+  if (!state.bank) return;
+  const meta = state.bankMeta || getBankMetadata(state.bank);
+  state.bankMeta = meta;
+
+  document.querySelectorAll('input[name="mode"]').forEach((input) => {
+    input.checked = input.value === state.mode;
+  });
+
+  renderQuizFilters(meta);
+  syncTopicGroupingControls(meta);
+  syncShuffleControls(meta);
+  updateSetupSummary();
+}
+
+function syncTopicGroupingControls(meta) {
+  const hasMultipleTopics = meta.topicCounts.size > 1;
+  document.querySelectorAll('input[name="topic-grouping"]').forEach((input) => {
+    input.checked = input.value === state.topicGrouping;
+    input.disabled = !meta.hasTopics;
+  });
+  if (els.topicGroupingNote) {
+    if (!meta.hasTopics) {
+      els.topicGroupingNote.textContent = "This bank has no topic sections — questions appear in one continuous list.";
+      els.topicGroupingNote.hidden = false;
+    } else if (!hasMultipleTopics) {
+      els.topicGroupingNote.textContent = "This bank has a single topic section.";
+      els.topicGroupingNote.hidden = false;
+    } else {
+      els.topicGroupingNote.hidden = true;
+    }
+  }
+}
+
+function syncShuffleControls(meta) {
+  if (els.shuffleQuestions) els.shuffleQuestions.checked = state.shuffleQuestions;
+  if (els.shuffleChoices) els.shuffleChoices.checked = state.shuffleChoices;
+
+  const canShuffleTopics = meta.topicCounts.size > 1 && state.topicGrouping === "grouped";
+  if (els.shuffleTopics) {
+    els.shuffleTopics.checked = state.shuffleTopics;
+    els.shuffleTopics.disabled = !canShuffleTopics;
+  }
+  if (els.shuffleTopicsOption) {
+    els.shuffleTopicsOption.classList.toggle("is-disabled", !canShuffleTopics);
+  }
+  if (els.shuffleTopicsHint) {
+    if (!meta.hasTopics || meta.topicCounts.size <= 1) {
+      els.shuffleTopicsHint.textContent = "Requires multiple topics in this bank.";
+    } else if (state.topicGrouping !== "grouped") {
+      els.shuffleTopicsHint.textContent = "Applies only when Group by Topic is selected.";
+    } else {
+      els.shuffleTopicsHint.textContent = "Randomize the order of topic sections when Group by Topic is enabled.";
+    }
+  }
+}
+
+function renderCheckboxChip({ labelText, count, checked, datasetKey, datasetValue, onToggle }) {
+  const chip = document.createElement("label");
+  chip.className = `filter-chip ${checked ? "is-active" : ""}`;
+  chip.dataset[datasetKey] = datasetValue;
+
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.checked = checked;
+  input.addEventListener("change", () => {
+    onToggle(input.checked);
+    chip.classList.toggle("is-active", input.checked);
+  });
+
+  const label = document.createElement("span");
+  label.textContent = labelText;
+
+  const badge = document.createElement("span");
+  badge.className = "chip-count";
+  badge.textContent = String(count);
+
+  chip.append(input, label, badge);
+  return chip;
+}
+
+function renderQuizFilters(meta = state.bankMeta) {
+  if (!state.bank || !meta || !meta.uniqueQuestions.length) {
     if (els.quizFilterContainer) els.quizFilterContainer.hidden = true;
     return;
   }
 
-  const typeCounts = new Map();
-  state.questions.forEach((q) => {
-    const t = isCodeQuestion(q) ? "coding" : q.type;
-    typeCounts.set(t, (typeCounts.get(t) || 0) + 1);
-  });
-
-  const topicCounts = new Map();
-  state.questions.forEach((q) => {
-    const topic = q.topic || q.section;
-    if (topic && String(topic).trim()) {
-      const trimmed = String(topic).trim();
-      topicCounts.set(trimmed, (topicCounts.get(trimmed) || 0) + 1);
-    }
-  });
-
   els.quizFilterContainer.hidden = false;
 
   if (els.quizTypeFilters && els.quizTypeButtons) {
-    if (typeCounts.size) {
+    if (meta.typeCounts.size) {
       els.quizTypeFilters.hidden = false;
       els.quizTypeButtons.innerHTML = "";
-
-      const allBtn = document.createElement("button");
-      allBtn.type = "button";
-      allBtn.className = `filter-chip ${state.selectedType === "all" ? "is-active" : ""}`;
-      allBtn.dataset.type = "all";
-      allBtn.innerHTML = `All <span class="chip-count">${state.questions.length}</span>`;
-      allBtn.addEventListener("click", () => setTypeFilter("all"));
-      els.quizTypeButtons.append(allBtn);
-
-      const typeLabels = {
-        coding: "Coding",
-        mcq: "Multiple Choice",
-        tf: "True / False",
-        match: "Matching",
-        numeric: "Numeric",
-        writing: "Short Answer",
-        reading: "Reading",
-        multi: "Multi-Select",
-      };
-
-      const order = ["coding", "mcq", "tf", "numeric", "match", "multi", "writing", "reading"];
-      const sortedTypes = [...typeCounts.keys()].sort((a, b) => {
-        const ia = order.indexOf(a);
-        const ib = order.indexOf(b);
-        if (ia !== -1 && ib !== -1) return ia - ib;
-        if (ia !== -1) return -1;
-        if (ib !== -1) return 1;
-        return a.localeCompare(b);
-      });
-
-      sortedTypes.forEach((typeKey) => {
-        const count = typeCounts.get(typeKey);
-        const label = typeLabels[typeKey] || typeKey;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `filter-chip ${state.selectedType === typeKey ? "is-active" : ""}`;
-        btn.dataset.type = typeKey;
-        btn.innerHTML = `${label} <span class="chip-count">${count}</span>`;
-        btn.addEventListener("click", () => setTypeFilter(typeKey));
-        els.quizTypeButtons.append(btn);
+      meta.sortedTypes.forEach((typeKey) => {
+        const count = meta.typeCounts.get(typeKey);
+        const label = TYPE_LABELS[typeKey] || typeKey;
+        els.quizTypeButtons.append(renderCheckboxChip({
+          labelText: label,
+          count,
+          checked: state.selectedTypes.has(typeKey),
+          datasetKey: "type",
+          datasetValue: typeKey,
+          onToggle: (isChecked) => {
+            if (isChecked) state.selectedTypes.add(typeKey);
+            else state.selectedTypes.delete(typeKey);
+            updateSetupSummary();
+          },
+        }));
       });
     } else {
       els.quizTypeFilters.hidden = true;
@@ -1147,26 +1405,22 @@ function renderQuizFilters() {
   }
 
   if (els.quizTopicFilters && els.quizTopicButtons) {
-    if (topicCounts.size) {
+    if (meta.hasTopics) {
       els.quizTopicFilters.hidden = false;
       els.quizTopicButtons.innerHTML = "";
-
-      const allTopicBtn = document.createElement("button");
-      allTopicBtn.type = "button";
-      allTopicBtn.className = `filter-chip ${state.selectedTopic === "all" ? "is-active" : ""}`;
-      allTopicBtn.dataset.topic = "all";
-      allTopicBtn.innerHTML = `All Topics <span class="chip-count">${state.questions.length}</span>`;
-      allTopicBtn.addEventListener("click", () => setTopicFilter("all"));
-      els.quizTopicButtons.append(allTopicBtn);
-
-      topicCounts.forEach((count, topicName) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `filter-chip ${state.selectedTopic === topicName ? "is-active" : ""}`;
-        btn.dataset.topic = topicName;
-        btn.innerHTML = `${escapeHtml(topicName)} <span class="chip-count">${count}</span>`;
-        btn.addEventListener("click", () => setTopicFilter(topicName));
-        els.quizTopicButtons.append(btn);
+      meta.topicCounts.forEach((count, topicName) => {
+        els.quizTopicButtons.append(renderCheckboxChip({
+          labelText: topicName,
+          count,
+          checked: state.selectedTopics.has(topicName),
+          datasetKey: "topic",
+          datasetValue: topicName,
+          onToggle: (isChecked) => {
+            if (isChecked) state.selectedTopics.add(topicName);
+            else state.selectedTopics.delete(topicName);
+            updateSetupSummary();
+          },
+        }));
       });
     } else {
       els.quizTopicFilters.hidden = true;
@@ -1174,34 +1428,136 @@ function renderQuizFilters() {
   }
 }
 
-function setTypeFilter(typeKey) {
-  state.selectedType = state.selectedType === typeKey ? "all" : typeKey;
-  if (els.quizTypeButtons) {
-    els.quizTypeButtons.querySelectorAll(".filter-chip").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.type === state.selectedType);
+function selectAllTypes() {
+  if (!state.bankMeta) return;
+  state.selectedTypes = new Set(state.bankMeta.sortedTypes);
+  renderQuizFilters(state.bankMeta);
+  updateSetupSummary();
+}
+
+function clearAllTypes() {
+  state.selectedTypes.clear();
+  renderQuizFilters(state.bankMeta);
+  updateSetupSummary();
+}
+
+function selectAllTopics() {
+  if (!state.bankMeta) return;
+  state.selectedTopics = new Set(state.bankMeta.topicCounts.keys());
+  renderQuizFilters(state.bankMeta);
+  updateSetupSummary();
+}
+
+function clearAllTopics() {
+  state.selectedTopics.clear();
+  renderQuizFilters(state.bankMeta);
+  updateSetupSummary();
+}
+
+function formatSelectedTypesText(meta) {
+  if (!state.selectedTypes.size) return "None";
+  if (state.selectedTypes.size === meta.sortedTypes.length) {
+    return `All (${meta.sortedTypes.length})`;
+  }
+  return meta.sortedTypes
+    .filter((t) => state.selectedTypes.has(t))
+    .map((t) => TYPE_LABELS[t] || t)
+    .join(", ");
+}
+
+function formatSelectedTopicsText(meta) {
+  if (!meta.hasTopics) return "No topic sections";
+  const allTopics = [...meta.topicCounts.keys()];
+  if (!state.selectedTopics.size) return "None";
+  if (state.selectedTopics.size === allTopics.length) {
+    return `All (${allTopics.length})`;
+  }
+  const selected = allTopics.filter((t) => state.selectedTopics.has(t));
+  if (selected.length <= 3) return selected.join(", ");
+  return `${selected.slice(0, 2).join(", ")} +${selected.length - 2} more`;
+}
+
+function updateSetupSummary() {
+  if (!state.bank || !state.bankMeta) return;
+  const meta = state.bankMeta;
+  const total = meta.uniqueQuestions.length;
+  const matchingCount = getFilteredQuestions(state.bank).length;
+
+  if (els.setupMatchCount) {
+    els.setupMatchCount.textContent = `${matchingCount} of ${total} questions selected`;
+    els.setupMatchCount.classList.toggle("is-empty", matchingCount === 0);
+  }
+
+  if (els.setupSummaryDetails) {
+    els.setupSummaryDetails.innerHTML = "";
+    const pills = [
+      ["Types", formatSelectedTypesText(meta)],
+      ...(meta.hasTopics ? [["Topics", formatSelectedTopicsText(meta)]] : []),
+      ["Organization", meta.hasTopics ? (state.topicGrouping === "grouped" ? "Group by Topic" : "Mixed Topics") : "Single list"],
+      ["Shuffle Questions", state.shuffleQuestions ? "On" : "Off"],
+      ["Shuffle Choices", state.shuffleChoices ? "On" : "Off"],
+      ...(meta.topicCounts.size > 1 && state.topicGrouping === "grouped"
+        ? [["Shuffle Topics", state.shuffleTopics ? "On" : "Off"]]
+        : []),
+    ];
+    pills.forEach(([label, value]) => {
+      const pill = document.createElement("span");
+      pill.className = "summary-pill";
+      const strong = document.createElement("strong");
+      strong.textContent = `${label}:`;
+      pill.append(strong, document.createTextNode(` ${value}`));
+      els.setupSummaryDetails.append(pill);
     });
   }
-  if (state.mode === "timed") {
-    state.timedIndex = 0;
-    renderQuiz();
-  } else {
-    applyVisibility();
+
+  if (els.setupWarning) {
+    if (matchingCount === 0) {
+      els.setupWarning.hidden = false;
+      if (!state.selectedTypes.size && meta.hasTopics && !state.selectedTopics.size) {
+        els.setupWarning.textContent = "Select at least one question type and one topic to start the quiz.";
+      } else if (!state.selectedTypes.size) {
+        els.setupWarning.textContent = "Select at least one question type to start the quiz.";
+      } else if (meta.hasTopics && !state.selectedTopics.size) {
+        els.setupWarning.textContent = "Select at least one topic to start the quiz.";
+      } else {
+        els.setupWarning.textContent = "No questions match the combined type and topic filters.";
+      }
+    } else {
+      els.setupWarning.hidden = true;
+    }
+  }
+
+  if (els.btnStartQuiz) {
+    els.btnStartQuiz.disabled = matchingCount === 0;
   }
 }
 
-function setTopicFilter(topicKey) {
-  state.selectedTopic = state.selectedTopic === topicKey ? "all" : topicKey;
-  if (els.quizTopicButtons) {
-    els.quizTopicButtons.querySelectorAll(".filter-chip").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.topic === state.selectedTopic);
-    });
-  }
-  if (state.mode === "timed") {
-    state.timedIndex = 0;
-    renderQuiz();
-  } else {
-    applyVisibility();
-  }
+function renderActiveConfigSummary() {
+  if (!els.activeConfigSummary || !state.bank || !state.bankMeta) return;
+  const meta = state.bankMeta;
+  els.activeConfigSummary.innerHTML = "";
+  const modeLabel = state.mode.charAt(0).toUpperCase() + state.mode.slice(1);
+  const shuffles = [];
+  if (state.shuffleQuestions) shuffles.push("Questions");
+  if (state.shuffleChoices) shuffles.push("Choices");
+  if (meta.topicCounts.size > 1 && state.topicGrouping === "grouped" && state.shuffleTopics) shuffles.push("Topics");
+
+  const pills = [
+    ["Mode", modeLabel],
+    ["Types", formatSelectedTypesText(meta)],
+    ...(meta.hasTopics ? [["Topics", formatSelectedTopicsText(meta)]] : []),
+    ...(meta.hasTopics ? [["Organization", state.topicGrouping === "grouped" ? "Group by Topic" : "Mixed Topics"]] : []),
+    ["Shuffle", shuffles.length ? shuffles.join(", ") : "Off"],
+  ];
+
+  pills.forEach(([label, value]) => {
+    const pill = document.createElement("span");
+    pill.className = "config-pill";
+    const strong = document.createElement("strong");
+    strong.textContent = `${label}:`;
+    pill.append(strong, document.createTextNode(` ${value}`));
+    els.activeConfigSummary.append(pill);
+  });
 }
 
 function getProgress(bankId) {
@@ -1313,24 +1669,8 @@ function questionIsLocked(question) {
   return state.submitted || Boolean(state.revealed[question.id] && state.mode === "practice");
 }
 
-function matchesTypeFilter(question) {
-  if (!state.selectedType || state.selectedType === "all") return true;
-  if (state.selectedType === "coding") {
-    return isCodeQuestion(question);
-  }
-  return question.type === state.selectedType;
-}
-
-function matchesTopicFilter(question) {
-  if (!state.selectedTopic || state.selectedTopic === "all") return true;
-  const topic = (question.topic || question.section || "").trim();
-  return topic === state.selectedTopic;
-}
-
 function matchesQuestionFilter(question) {
   if (state.bookmarksOnly && !state.bookmarks.has(question.id)) return false;
-  if (!matchesTypeFilter(question)) return false;
-  if (!matchesTopicFilter(question)) return false;
   return true;
 }
 
@@ -1408,10 +1748,10 @@ function refreshJumpNav() {
   const activeIndex = visibleJumpIds.indexOf(state.activeId);
   els.emptyFilter.hidden = visibleItems > 0;
   if (visibleItems === 0) {
-    if (state.bookmarksOnly && state.selectedType === "all" && state.selectedTopic === "all") {
+    if (state.bookmarksOnly) {
       els.emptyFilter.textContent = "No bookmarked questions yet. Star a question to save it here.";
     } else {
-      els.emptyFilter.textContent = "No questions match the selected filter. Try choosing a different type, topic, or resetting filters.";
+      els.emptyFilter.textContent = "No questions match the selected filters.";
     }
   }
   if (els.jumpPrev) els.jumpPrev.disabled = activeIndex <= 0;
@@ -1457,15 +1797,21 @@ function applyVisibility() {
     card.classList.toggle("is-hidden", !show);
   });
   const visible = visibleQuestions();
-  const visibleSections = new Set(
-    visible
-      .map(({ question }) => question.section)
-      .filter(Boolean)
-  );
+  const visibleTopicCounts = new Map();
+  visible.forEach(({ question }) => {
+    if (question._displayTopic) {
+      visibleTopicCounts.set(question._displayTopic, (visibleTopicCounts.get(question._displayTopic) || 0) + 1);
+    }
+  });
   if (els.list) {
-    els.list.querySelectorAll(".question-section").forEach((h) => {
-      const sec = h.dataset.section || h.textContent.trim();
-      h.classList.toggle("is-hidden", !visibleSections.has(sec));
+    els.list.querySelectorAll(".question-section").forEach((heading) => {
+      const topic = heading.dataset.topic;
+      const count = visibleTopicCounts.get(topic) || 0;
+      heading.classList.toggle("is-hidden", count === 0);
+      const countEl = heading.querySelector(".topic-section-count");
+      if (countEl && count > 0) {
+        countEl.textContent = `${count} ${count === 1 ? "question" : "questions"}`;
+      }
     });
   }
   const visibleIds = visible.map(({ question }) => question.id);
@@ -1487,18 +1833,34 @@ function renderQuiz() {
   const questions = state.mode === "timed"
     ? (visible[state.timedIndex] ? [visible[state.timedIndex].question] : [])
     : state.questions;
-  let previousSection = null;
+
+  const topicTotals = new Map();
+  if (state.topicGrouping === "grouped") {
+    questions.forEach((q) => {
+      if (q._displayTopic) {
+        topicTotals.set(q._displayTopic, (topicTotals.get(q._displayTopic) || 0) + 1);
+      }
+    });
+  }
+
+  let previousTopic = null;
   questions.forEach((question, index) => {
     const actualIndex = state.mode === "timed"
       ? (visible[state.timedIndex] ? visible[state.timedIndex].index : state.timedIndex)
       : index;
-    if (question.section && question.section !== previousSection) {
+    if (state.topicGrouping === "grouped" && question._displayTopic && question._displayTopic !== previousTopic) {
       const heading = document.createElement("h2");
       heading.className = "question-section";
-      heading.textContent = question.section;
-      heading.dataset.section = question.section;
+      heading.dataset.topic = question._displayTopic;
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = question._displayTopic;
+      const countSpan = document.createElement("span");
+      countSpan.className = "topic-section-count";
+      const topicCount = topicTotals.get(question._displayTopic) || 0;
+      countSpan.textContent = `${topicCount} ${topicCount === 1 ? "question" : "questions"}`;
+      heading.append(titleSpan, countSpan);
       els.list.append(heading);
-      previousSection = question.section;
+      previousTopic = question._displayTopic;
     }
     const article = document.createElement("article");
     article.className = "card question-card";
@@ -1641,7 +2003,7 @@ function choiceClass(question, originalIndex, locked, result) {
     if (answer === value && result && !result.correct) return "choice incorrect";
   }
   if (question.type === "multi") {
-    const expected = new Set(question.answer);
+    const expected = new Set(Array.isArray(question.answer) ? question.answer : [question.answer]);
     const selected = new Set(answer ?? []);
     if (expected.has(originalIndex)) return "choice correct";
     if (selected.has(originalIndex) && !expected.has(originalIndex)) return "choice incorrect";
@@ -1949,29 +2311,63 @@ function observeQuestions() {
 function bindControls() {
   els.shuffleQuestions.checked = state.shuffleQuestions;
   els.shuffleChoices.checked = state.shuffleChoices;
+  if (els.shuffleTopics) els.shuffleTopics.checked = state.shuffleTopics;
   els.bookmarksOnly.checked = state.bookmarksOnly;
   document.querySelectorAll('input[name="mode"]').forEach((input) => {
     input.checked = input.value === state.mode;
     input.addEventListener("change", () => {
       state.mode = input.value;
       persist(STORAGE_KEYS.mode, state.mode);
-      if (state.bank) startAttempt(state.bank, false);
+    });
+  });
+  document.querySelectorAll('input[name="topic-grouping"]').forEach((input) => {
+    input.checked = input.value === state.topicGrouping;
+    input.addEventListener("change", () => {
+      state.topicGrouping = input.value === "mixed" ? "mixed" : "grouped";
+      persist(STORAGE_KEYS.topicGrouping, state.topicGrouping);
+      if (state.bankMeta) {
+        syncShuffleControls(state.bankMeta);
+        updateSetupSummary();
+      }
     });
   });
   els.shuffleQuestions.addEventListener("change", () => {
     state.shuffleQuestions = els.shuffleQuestions.checked;
     persist(STORAGE_KEYS.shuffleQuestions, state.shuffleQuestions ? "1" : "0");
-    if (state.bank) startAttempt(state.bank, false);
+    updateSetupSummary();
   });
   els.shuffleChoices.addEventListener("change", () => {
     state.shuffleChoices = els.shuffleChoices.checked;
     persist(STORAGE_KEYS.shuffleChoices, state.shuffleChoices ? "1" : "0");
-    if (state.bank) startAttempt(state.bank, false);
+    updateSetupSummary();
   });
+  if (els.shuffleTopics) {
+    els.shuffleTopics.addEventListener("change", () => {
+      state.shuffleTopics = els.shuffleTopics.checked;
+      persist(STORAGE_KEYS.shuffleTopics, state.shuffleTopics ? "1" : "0");
+      updateSetupSummary();
+    });
+  }
+  if (els.btnTypesAll) els.btnTypesAll.addEventListener("click", selectAllTypes);
+  if (els.btnTypesClear) els.btnTypesClear.addEventListener("click", clearAllTypes);
+  if (els.btnTopicsAll) els.btnTopicsAll.addEventListener("click", selectAllTopics);
+  if (els.btnTopicsClear) els.btnTopicsClear.addEventListener("click", clearAllTopics);
+  if (els.btnStartQuiz) {
+    els.btnStartQuiz.addEventListener("click", () => {
+      if (state.bank) startAttempt(state.bank);
+    });
+  }
+  if (els.btnConfigureQuiz) els.btnConfigureQuiz.addEventListener("click", reopenSetup);
+  if (els.btnResumeQuiz) els.btnResumeQuiz.addEventListener("click", resumeQuiz);
+  if (els.btnRestartQuiz) {
+    els.btnRestartQuiz.addEventListener("click", () => {
+      if (state.bank) startAttempt(state.bank);
+    });
+  }
   els.bookmarksOnly.addEventListener("change", () => {
     state.bookmarksOnly = els.bookmarksOnly.checked;
     persist(STORAGE_KEYS.bookmarksOnly, state.bookmarksOnly ? "1" : "0");
-    if (state.bank) applyVisibility();
+    if (state.bank && state.quizStarted) applyVisibility();
   });
   if (els.jumpPrev) {
     els.jumpPrev.addEventListener("click", () => moveActiveQuestion(-1));
@@ -1980,9 +2376,13 @@ function bindControls() {
     els.jumpNext.addEventListener("click", () => moveActiveQuestion(1));
   }
   els.btnBack.addEventListener("click", () => {
+    stopTimedTimer();
     state.bank = null;
-    state.selectedType = "all";
-    state.selectedTopic = "all";
+    state.bankMeta = null;
+    state.quizStarted = false;
+    state.hasActiveAttempt = false;
+    state.selectedTypes.clear();
+    state.selectedTopics.clear();
     renderHome();
   });
   els.btnSubmit.addEventListener("click", submitTest);
