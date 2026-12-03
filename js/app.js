@@ -14,6 +14,7 @@ const STORAGE_KEYS = {
   session: "qb-session",
   authoredQuizzes: "qb-authored-quizzes",
   activity: "qb-activity",
+  flashcardLimit: "qb-flashcard-limit",
 };
 
 const TYPE_LABELS = {
@@ -122,6 +123,26 @@ const els = {
   btnExport: document.getElementById("btn-export-html"),
   btnConfigureQuiz: document.getElementById("btn-configure-quiz"),
   btnRestartQuiz: document.getElementById("btn-restart-quiz"),
+  btnOpenFlashcards: document.getElementById("btn-open-flashcards"),
+  btnStartFlashcards: document.getElementById("btn-start-flashcards"),
+  flashcardsView: document.getElementById("flashcards-view"),
+  btnBackToQuiz: document.getElementById("btn-back-to-quiz"),
+  flashcardProgress: document.getElementById("flashcard-progress"),
+  flashcardQuestion: document.getElementById("flashcard-question"),
+  flashcardAnswer: document.getElementById("flashcard-answer"),
+  flashcardTimer: document.getElementById("flashcard-timer"),
+  flashcardLimit: document.getElementById("flashcard-limit"),
+  flashcardLimitControl: document.getElementById("flashcard-limit-control"),
+  btnFlashcardPrevious: document.getElementById("btn-flashcard-previous"),
+  btnFlashcardShowAnswer: document.getElementById("btn-flashcard-show-answer"),
+  btnFlashcardNext: document.getElementById("btn-flashcard-next"),
+  btnFlashcardShuffle: document.getElementById("btn-flashcard-shuffle"),
+  btnFlashcardRestart: document.getElementById("btn-flashcard-restart"),
+  questionSearch: document.getElementById("question-search"),
+  questionSearchResults: document.getElementById("question-search-results"),
+  btnFinishPractice: document.getElementById("btn-finish-practice"),
+  attemptHistory: document.getElementById("attempt-history"),
+  attemptHistoryList: document.getElementById("attempt-history-list"),
   quizSetup: document.getElementById("quiz-setup"),
   setupBankDesc: document.getElementById("setup-bank-desc"),
   btnResumeQuiz: document.getElementById("btn-resume-quiz"),
@@ -176,6 +197,19 @@ const state = {
   timedIndex: 0,
   timedSeconds: 20,
   timerId: null,
+  attemptStartedAt: null,
+  currentAttemptId: null,
+  questionAttempts: {},
+  retryingQuestionId: null,
+  searchTargetId: null,
+  flashcardMode: "untimed",
+  flashcardLimit: Math.min(300, Math.max(5, Number(readStored(STORAGE_KEYS.flashcardLimit, "15")) || 15)),
+  flashcards: [],
+  flashcardIndex: 0,
+  flashcardRevealed: false,
+  flashcardTimerId: null,
+  flashcardSeconds: 15,
+  flashcardActive: false,
   user: null,
   authMode: "login",
   authoredQuizzes: [],
@@ -718,6 +752,218 @@ function matchValue(value) {
   return typeof value === "object" && value !== null ? value.text ?? "" : value;
 }
 
+function contentText(value) {
+  if (value === null || value === undefined) return "";
+  if (Array.isArray(value)) return value.map(contentText).filter(Boolean).join(" ");
+  if (typeof value === "object") return contentText(value.text ?? value.value ?? "");
+  return String(value);
+}
+
+function answerIndexes(value) {
+  const values = Array.isArray(value) ? value : [value];
+  return values
+    .filter((item) => typeof item === "number" || (typeof item === "string" && /^\d+$/.test(item)))
+    .map(Number)
+    .filter(Number.isInteger);
+}
+
+function questionAnswerTexts(question) {
+  if (question.type === "mcq" || question.type === "multi") {
+    const raw = question.acceptedAnswers ?? question.answer;
+    if (Array.isArray(raw) && !raw.every((item) => typeof item === "number" || (typeof item === "string" && /^\d+$/.test(item)))) {
+      return raw.map(contentText).filter(Boolean);
+    }
+    if (typeof raw === "string" && !/^\d+$/.test(raw)) return [raw];
+    return answerIndexes(raw).map((index) => contentText(question.choices?.[index])).filter(Boolean);
+  }
+  if (question.type === "tf") return [question.answer === true ? "True" : question.answer === false ? "False" : contentText(question.answer)];
+  if (question.type === "match" && Array.isArray(question.pairs)) {
+    return question.pairs.map((pair) => `${contentText(pair.left)} → ${contentText(pair.right)}`);
+  }
+  if (isCodeQuestion(question)) return acceptedCodeAnswers(question).map(contentText).filter(Boolean);
+  if (question.type === "writing") return [contentText(question.modelAnswer ?? question.answer)].filter(Boolean);
+  if (question.type === "numeric") {
+    return [question.answerText, ...(question.acceptedAnswers ?? []), question.answer].map(contentText).filter(Boolean);
+  }
+  return [question.answerText, question.modelAnswer, question.answer].map(contentText).filter(Boolean);
+}
+
+function questionSearchFields(question) {
+  const fields = [
+    ...[question.prompt, question.text, question.passage]
+      .map((content) => ({ label: "Question", text: contentText(content) }))
+      .filter((field) => field.text),
+    ...((question.choices ?? []).map((choice) => ({ label: "Choice", text: contentText(choice) }))),
+    ...((question.options ?? []).map((choice) => ({ label: "Choice", text: contentText(choice) }))),
+    ...((question.pairs ?? []).flatMap((pair) => [
+      { label: "Choice", text: contentText(pair.left) },
+      { label: "Choice", text: contentText(pair.right) },
+    ])),
+    ...questionAnswerTexts(question).map((text) => ({ label: "Correct answer", text })),
+  ];
+  return fields.filter((field) => field.text);
+}
+
+function highlightSearchMatch(text, term) {
+  const escaped = escapeHtml(text);
+  const expression = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig");
+  return escaped.replace(expression, (match) => `<mark>${match}</mark>`);
+}
+
+function renderQuestionSearchResults() {
+  const results = els.questionSearchResults;
+  if (!results) return;
+  const term = els.questionSearch?.value.trim() || "";
+  results.innerHTML = "";
+  results.hidden = !term || !state.bankMeta;
+  if (!term || !state.bankMeta) return;
+
+  const normalizedTerm = term.toLocaleLowerCase();
+  const matches = state.bankMeta.uniqueQuestions
+    .map((question) => ({ question, field: questionSearchFields(question).find((item) => item.text.toLocaleLowerCase().includes(normalizedTerm)) }))
+    .filter(({ field }) => field);
+  if (!matches.length) {
+    const empty = document.createElement("p");
+    empty.className = "question-search-empty";
+    empty.textContent = "No questions found.";
+    results.append(empty);
+    return;
+  }
+
+  matches.forEach(({ question, field }) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "question-search-result";
+    button.setAttribute("role", "option");
+    const topic = rawQuestionTopic(question);
+    const number = state.bankMeta.uniqueQuestions.findIndex((item) => item.id === question.id) + 1;
+    button.innerHTML = `<span class="question-search-result-title">Question ${number}${topic ? ` · ${escapeHtml(topic)}` : ""}</span><span class="question-search-result-match">${escapeHtml(field.label)}: ${highlightSearchMatch(field.text, term)}</span>`;
+    button.addEventListener("click", () => navigateToSearchedQuestion(question.id));
+    results.append(button);
+  });
+}
+
+function navigateToSearchedQuestion(id) {
+  if (state.bookmarksOnly) {
+    state.bookmarksOnly = false;
+    els.bookmarksOnly.checked = false;
+    persist(STORAGE_KEYS.bookmarksOnly, "0");
+  }
+  state.searchTargetId = id;
+  const activeIndex = state.questions.findIndex((question) => question.id === id);
+  if (activeIndex >= 0) {
+    if (state.mode === "timed") state.timedIndex = visibleQuestions().findIndex(({ question }) => question.id === id);
+    state.activeId = id;
+  }
+  renderQuiz();
+  requestAnimationFrame(() => document.getElementById(`question-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+}
+
+function flashcardAnswer(question) {
+  if (question.type === "mcq" || question.type === "multi") {
+    const answers = questionAnswerTexts(question);
+    return answers.join("\n") || "No correct answer available.";
+  }
+  if (question.type === "tf") return questionAnswerTexts(question)[0] || "No correct answer available.";
+  if (question.type === "match") return questionAnswerTexts(question).join("\n") || "No correct answer available.";
+  return questionAnswerTexts(question).join("\n") || contentText(question.explanation) || "No correct answer available.";
+}
+
+function stopFlashcardTimer() {
+  if (state.flashcardTimerId !== null) {
+    window.clearInterval(state.flashcardTimerId);
+    state.flashcardTimerId = null;
+  }
+}
+
+function startFlashcardTimer() {
+  stopFlashcardTimer();
+  state.flashcardSeconds = state.flashcardLimit;
+  if (els.flashcardTimer) {
+    els.flashcardTimer.textContent = `Time left: ${state.flashcardSeconds}s`;
+    els.flashcardTimer.classList.toggle("timer-warning", state.flashcardSeconds <= 5);
+  }
+  state.flashcardTimerId = window.setInterval(() => {
+    state.flashcardSeconds -= 1;
+    els.flashcardTimer.textContent = `Time left: ${state.flashcardSeconds}s`;
+    els.flashcardTimer.classList.toggle("timer-warning", state.flashcardSeconds <= 5);
+    if (state.flashcardSeconds <= 0) {
+      state.flashcardRevealed = true;
+      stopFlashcardTimer();
+      renderFlashcard();
+    }
+  }, 1000);
+}
+
+function renderFlashcard() {
+  const question = state.flashcards[state.flashcardIndex];
+  const total = state.flashcards.length;
+  els.flashcardProgress.textContent = total ? `Card ${state.flashcardIndex + 1} of ${total}` : "No questions in this quiz.";
+  els.flashcardQuestion.innerHTML = "";
+  els.flashcardAnswer.innerHTML = "";
+  els.flashcardAnswer.hidden = true;
+  els.btnFlashcardShowAnswer.disabled = !question || state.flashcardRevealed;
+  els.btnFlashcardPrevious.disabled = !question || state.flashcardIndex === 0;
+  els.btnFlashcardNext.disabled = !question || state.flashcardIndex >= total - 1;
+  if (!question) {
+    stopFlashcardTimer();
+    return;
+  }
+
+  const prompt = document.createElement("div");
+  prompt.className = "flashcard-prompt";
+  appendContent(prompt, question.prompt ?? question.text ?? "Question");
+  if (hasArabic(contentText(question.prompt ?? question.text))) {
+    prompt.dir = "rtl";
+    prompt.classList.add("dir-rtl");
+  }
+  els.flashcardQuestion.append(prompt);
+  appendImages(els.flashcardQuestion, question.image ?? question.images);
+  if (state.flashcardRevealed) {
+    els.flashcardAnswer.textContent = flashcardAnswer(question);
+    els.flashcardAnswer.hidden = false;
+  }
+
+  const timed = state.flashcardMode === "timed";
+  els.flashcardLimitControl.hidden = !timed;
+  els.flashcardTimer.hidden = !timed || state.flashcardRevealed;
+  if (timed && !state.flashcardRevealed) startFlashcardTimer();
+  else stopFlashcardTimer();
+}
+
+function startFlashcards() {
+  if (!state.bank || !state.bankMeta) return;
+  stopTimedTimer();
+  stopFlashcardTimer();
+  state.flashcards = state.bankMeta.uniqueQuestions;
+  state.flashcardIndex = 0;
+  state.flashcardRevealed = false;
+  state.flashcardActive = true;
+  els.quizSetup.hidden = true;
+  els.quizActive.hidden = true;
+  els.flashcardsView.hidden = false;
+  els.btnConfigureQuiz.hidden = true;
+  els.btnRestartQuiz.hidden = true;
+  els.btnOpenFlashcards.hidden = true;
+  els.flashcardLimit.value = String(state.flashcardLimit);
+  document.querySelectorAll('input[name="flashcard-mode"]').forEach((input) => {
+    input.checked = input.value === state.flashcardMode;
+  });
+  renderFlashcard();
+}
+
+function returnToQuiz() {
+  if (!state.bank) return;
+  state.flashcardActive = false;
+  stopFlashcardTimer();
+  if (state.quizStarted) {
+    showSetupView(false);
+    if (state.mode === "timed" && !state.submitted) startTimedTimer();
+  } else {
+    showSetupView(true);
+  }
+}
+
 function questionTypeKey(question) {
   return isCodeQuestion(question) ? "coding" : question.type;
 }
@@ -1210,6 +1456,8 @@ function moderateQuiz(id, status) {
 
 function openBankSetup(bank) {
   stopTimedTimer();
+  stopFlashcardTimer();
+  state.flashcardActive = false;
   const meta = getBankMetadata(bank);
   state.bank = bank;
   state.bankMeta = meta;
@@ -1220,6 +1468,11 @@ function openBankSetup(bank) {
   state.revealed = {};
   state.submitted = false;
   state.score = null;
+  state.currentAttemptId = null;
+  state.attemptStartedAt = null;
+  state.questionAttempts = {};
+  state.retryingQuestionId = null;
+  state.searchTargetId = null;
   state.quizStarted = false;
   state.hasActiveAttempt = false;
   state.bookmarks = loadBookmarks(bank.id);
@@ -1236,8 +1489,10 @@ function openBankSetup(bank) {
 function showSetupView(show) {
   if (els.quizSetup) els.quizSetup.hidden = !show;
   if (els.quizActive) els.quizActive.hidden = show;
+  if (els.flashcardsView) els.flashcardsView.hidden = true;
   if (els.btnConfigureQuiz) els.btnConfigureQuiz.hidden = show;
   if (els.btnRestartQuiz) els.btnRestartQuiz.hidden = show;
+  if (els.btnOpenFlashcards) els.btnOpenFlashcards.hidden = show;
   if (els.btnResumeQuiz) els.btnResumeQuiz.hidden = !(show && state.hasActiveAttempt);
   if (els.btnStartQuiz) {
     els.btnStartQuiz.textContent = state.hasActiveAttempt ? "Apply & Start Quiz" : "Start Quiz";
@@ -1270,12 +1525,18 @@ function startAttempt(bank) {
     return;
   }
   stopTimedTimer();
+  stopFlashcardTimer();
   state.bank = bank;
   state.questions = prepareAttempt(bank);
   state.answers = {};
   state.revealed = {};
   state.submitted = false;
   state.score = null;
+  state.attemptStartedAt = Date.now();
+  state.currentAttemptId = null;
+  state.questionAttempts = {};
+  state.retryingQuestionId = null;
+  state.searchTargetId = null;
   state.quizStarted = true;
   state.hasActiveAttempt = true;
   state.bookmarks = loadBookmarks(bank.id);
@@ -1571,16 +1832,99 @@ function getProgress(bankId) {
 }
 
 function saveProgress() {
-  if (!state.bank || !state.score || state.score.total === 0) return;
+  if (!state.bank || !state.score) return;
   const attempts = getProgress(state.bank.id);
-  attempts.push({
+  const previous = attempts.at(-1);
+  const percent = state.score.total ? Math.round((state.score.correct / state.score.total) * 100) : 0;
+  const record = {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    attemptNumber: Math.max(attempts.length, ...attempts.map((attempt) => Number(attempt.attemptNumber) || 0)) + 1,
+    quizName: state.bank.title,
     date: new Date().toISOString(),
     correct: state.score.correct,
+    incorrect: state.score.total - state.score.correct,
     total: state.score.total,
-    percent: Math.round((state.score.correct / state.score.total) * 100),
+    totalQuestions: state.questions.length,
+    points: state.score.correct,
+    percent,
+    timeTakenSeconds: Math.max(0, Math.floor((Date.now() - (state.attemptStartedAt || Date.now())) / 1000)),
+    questionAttempts: { ...state.questionAttempts },
     mode: state.mode,
+  };
+  record.performance = previous
+    ? percent > previous.percent ? "improved" : percent < previous.percent ? "decreased" : "same"
+    : "first";
+  attempts.push(record);
+  state.currentAttemptId = record.id;
+  persist(`${STORAGE_KEYS.progress}:${state.bank.id}`, JSON.stringify(attempts));
+  return record;
+}
+
+function updateCurrentAttemptProgress() {
+  if (!state.bank || !state.score || !state.currentAttemptId) return;
+  const attempts = getProgress(state.bank.id);
+  const record = attempts.find((attempt) => attempt.id === state.currentAttemptId);
+  if (!record) return;
+  record.correct = state.score.correct;
+  record.incorrect = state.score.total - state.score.correct;
+  record.total = state.score.total;
+  record.totalQuestions = state.questions.length;
+  record.points = state.score.correct;
+  record.percent = state.score.total ? Math.round((state.score.correct / state.score.total) * 100) : 0;
+  record.questionAttempts = { ...state.questionAttempts };
+  const index = attempts.indexOf(record);
+  const previous = attempts[index - 1];
+  record.performance = previous
+    ? record.percent > previous.percent ? "improved" : record.percent < previous.percent ? "decreased" : "same"
+    : "first";
+  persist(`${STORAGE_KEYS.progress}:${state.bank.id}`, JSON.stringify(attempts));
+}
+
+function formatDuration(seconds) {
+  const total = Math.max(0, Math.floor(Number(seconds) || 0));
+  const minutes = Math.floor(total / 60);
+  return `${minutes}:${String(total % 60).padStart(2, "0")}`;
+}
+
+function renderAttemptHistory() {
+  if (!state.bank || !els.attemptHistory || !els.attemptHistoryList) return;
+  const attempts = getProgress(state.bank.id);
+  els.attemptHistory.hidden = attempts.length === 0;
+  els.attemptHistoryList.innerHTML = "";
+  [...attempts].reverse().forEach((attempt, index, latestFirst) => {
+    const item = document.createElement("article");
+    item.className = "attempt-history-item";
+    const title = document.createElement("strong");
+    title.textContent = `Attempt ${attempt.attemptNumber || attempts.length - index} · ${attempt.quizName || state.bank.title}`;
+    const details = document.createElement("p");
+    const total = Number(attempt.total) || 0;
+    const correct = Number(attempt.correct) || 0;
+    const totalQuestions = Number(attempt.totalQuestions) || total;
+    const incorrect = Number.isFinite(Number(attempt.incorrect)) ? Number(attempt.incorrect) : Math.max(0, total - correct);
+    const date = new Date(attempt.date);
+    const dateText = Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString();
+    details.textContent = `${dateText} · ${totalQuestions} questions · ${correct} correct · ${incorrect} incorrect · ${attempt.points ?? correct}/${total} points (${attempt.percent}%) · ${formatDuration(attempt.timeTakenSeconds)} · ${attempt.mode || "quiz"}`;
+    item.append(title, details);
+
+    const previous = latestFirst[index + 1];
+    if (previous) {
+      const comparison = document.createElement("p");
+      const difference = Number(attempt.percent) - Number(previous.percent);
+      comparison.className = "attempt-comparison";
+      comparison.textContent = difference > 0
+        ? `Improved by ${difference} percentage point${difference === 1 ? "" : "s"} compared with the previous attempt.`
+        : difference < 0
+          ? `Decreased by ${Math.abs(difference)} percentage point${difference === -1 ? "" : "s"} compared with the previous attempt.`
+          : "Performance stayed the same as the previous attempt.";
+      item.append(comparison);
+    } else {
+      const comparison = document.createElement("p");
+      comparison.className = "attempt-comparison";
+      comparison.textContent = "First recorded attempt.";
+      item.append(comparison);
+    }
+    els.attemptHistoryList.append(item);
   });
-  persist(`${STORAGE_KEYS.progress}:${state.bank.id}`, JSON.stringify(attempts.slice(-50)));
 }
 
 function userAnswer(question) {
@@ -1666,7 +2010,12 @@ function computeScore() {
 }
 
 function questionIsLocked(question) {
+  if (state.retryingQuestionId === question.id) return Boolean(state.revealed[question.id]);
   return state.submitted || Boolean(state.revealed[question.id] && state.mode === "practice");
+}
+
+function questionInputsLocked(question, locked) {
+  return locked || (state.submitted && state.retryingQuestionId !== question.id);
 }
 
 function matchesQuestionFilter(question) {
@@ -1697,8 +2046,7 @@ function updateProgress() {
     if (state.score.total > 0) {
       const attempts = getProgress(state.bank.id);
       const best = Math.max(...attempts.map((attempt) => attempt.percent), Math.round((state.score.correct / state.score.total) * 100));
-      const previous = attempts.at(-1);
-      els.scoreBanner.textContent += ` · Best: ${best}%${previous ? ` · Previous: ${previous.percent}%` : ""}`;
+      els.scoreBanner.textContent += ` · Best: ${best}%`;
     }
   } else {
     els.scoreBanner.hidden = true;
@@ -1711,7 +2059,7 @@ function jumpClass(question) {
   if (isAnswered(question)) classes.push("is-answered");
   if (state.bookmarks.has(question.id)) classes.push("is-bookmarked");
   const locked = questionIsLocked(question);
-  if (locked || state.submitted) {
+  if ((locked || state.submitted) && state.retryingQuestionId !== question.id) {
     const result = gradeQuestion(question);
     if (question.type === "writing") {
       /* no correct/incorrect */
@@ -1826,8 +2174,10 @@ function renderQuiz() {
   updateProgress();
   els.btnSubmit.hidden = state.mode !== "test" || state.submitted;
   els.btnNextTimed.hidden = state.mode !== "timed" || state.submitted;
+  els.btnFinishPractice.hidden = state.mode !== "practice" || state.submitted;
   els.timer.hidden = state.mode !== "timed" || state.submitted;
   els.jumpNav.hidden = state.mode === "timed";
+  renderQuestionSearchResults();
   els.list.innerHTML = "";
   const visible = visibleQuestions();
   const questions = state.mode === "timed"
@@ -1872,26 +2222,51 @@ function renderQuiz() {
     renderQuestionCard(article, question, actualIndex);
     els.list.append(article);
   });
+  if (state.searchTargetId && !state.questions.some((question) => question.id === state.searchTargetId)) {
+    const rawQuestion = state.bankMeta?.uniqueQuestions.find((question) => question.id === state.searchTargetId);
+    if (rawQuestion) {
+      const notice = document.createElement("p");
+      notice.className = "search-preview-note";
+      notice.textContent = "This question is outside the selected quiz filters. It is shown as a preview and is not included in this attempt's score.";
+      els.list.append(notice);
+      const preview = document.createElement("article");
+      preview.className = "card question-card search-preview";
+      preview.id = `question-${rawQuestion.id}`;
+      preview.dataset.id = rawQuestion.id;
+      renderQuestionCard(preview, prepareQuestion(rawQuestion, false), -1);
+      els.list.append(preview);
+    }
+  }
   applyVisibility();
   observeQuestions();
   if (state.mode === "timed" && !state.submitted) {
     els.btnNextTimed.textContent = state.timedIndex >= visible.length - 1 ? "Finish" : "Next question";
     startTimedTimer();
   }
+  renderAttemptHistory();
 }
 
 
 
 function renderQuestionCard(article, question, index) {
   article.innerHTML = "";
+  const questionIndex = state.questions.findIndex((item) => item.id === question.id);
+  const isPreview = questionIndex < 0;
   const locked = questionIsLocked(question);
-  const result = locked || state.submitted ? gradeQuestion(question) : null;
+  const result = !isPreview && (locked || state.submitted) && state.retryingQuestionId !== question.id ? gradeQuestion(question) : null;
 
   const top = document.createElement("div");
   top.className = "question-top";
   const kicker = document.createElement("p");
   kicker.className = "question-kicker";
-  kicker.textContent = `Question ${index + 1}`;
+  kicker.textContent = questionIndex >= 0 ? `Question ${questionIndex + 1}` : "Search result";
+  const attempts = state.questionAttempts[question.id] || 0;
+  if (attempts) {
+    const attemptCount = document.createElement("span");
+    attemptCount.className = "question-attempt-count";
+    attemptCount.textContent = `${attempts} attempt${attempts === 1 ? "" : "s"}`;
+    kicker.append(" · ", attemptCount);
+  }
   const bookmark = document.createElement("button");
   bookmark.type = "button";
   bookmark.className = "bookmark-btn";
@@ -1939,14 +2314,23 @@ function renderQuestionCard(article, question, index) {
 
   const actions = document.createElement("div");
   actions.className = "card-actions";
-  if (state.mode === "practice" && !state.submitted && question.type !== "reading") {
+  if (((state.mode === "practice" && !state.submitted && !locked) || state.retryingQuestionId === question.id) && question.type !== "reading") {
     const check = document.createElement("button");
     check.type = "button";
     check.className = "btn btn-secondary";
-    check.textContent = "Check";
+    check.textContent = state.retryingQuestionId === question.id ? "Submit retry" : "Check";
     check.disabled = locked;
     check.addEventListener("click", () => checkQuestion(question, index));
     actions.append(check);
+  }
+
+  if (result && result.scored && result.answered && !result.correct && (state.revealed[question.id] || state.submitted) && questionIndex >= 0 && state.retryingQuestionId !== question.id) {
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "btn btn-ghost";
+    retry.textContent = "Retry Question";
+    retry.addEventListener("click", () => retryQuestion(question));
+    actions.append(retry);
   }
 
   const feedback = document.createElement("p");
@@ -1988,7 +2372,7 @@ function feedbackMessage(question, result) {
 }
 
 function choiceClass(question, originalIndex, locked, result) {
-  if (!locked && !state.submitted) return "choice";
+  if (!locked && (!state.submitted || state.retryingQuestionId === question.id)) return "choice";
   const answer = userAnswer(question);
   if (question.type === "mcq") {
     const isExpected = Array.isArray(question.answer)
@@ -2024,7 +2408,7 @@ function renderSingleChoice(host, question, locked, result) {
         type: "radio",
         label,
         checked: userAnswer(question) === originalIndex,
-        disabled: locked || state.submitted,
+        disabled: questionInputsLocked(question, locked),
         className: choiceClass(question, originalIndex, locked, result),
         onChange: () => setUserAnswer(question, originalIndex),
       }));
@@ -2036,7 +2420,7 @@ function renderSingleChoice(host, question, locked, result) {
         type: "radio",
         label: option.label,
         checked: userAnswer(question) === option.value,
-        disabled: locked || state.submitted,
+        disabled: questionInputsLocked(question, locked),
         className: choiceClass(question, option.value, locked, result),
         onChange: () => setUserAnswer(question, option.value),
       }));
@@ -2058,7 +2442,7 @@ function renderMulti(host, question, locked, result) {
       type: "checkbox",
       label,
       checked: selected.has(originalIndex),
-      disabled: locked || state.submitted,
+      disabled: questionInputsLocked(question, locked),
       className: choiceClass(question, originalIndex, locked, result),
       onChange: (event) => {
         const next = new Set(userAnswer(question) ?? []);
@@ -2109,7 +2493,7 @@ function renderMatch(host, question, locked) {
       left.classList.add("dir-rtl");
     }
     const select = document.createElement("select");
-    select.disabled = locked || state.submitted;
+    select.disabled = questionInputsLocked(question, locked);
     const blank = document.createElement("option");
     blank.value = "";
     blank.textContent = "Select a match";
@@ -2121,7 +2505,7 @@ function renderMatch(host, question, locked) {
       select.append(opt);
     });
     select.value = current[leftIndex] === "" || current[leftIndex] === undefined ? "" : String(current[leftIndex]);
-    if (locked || state.submitted) {
+    if ((locked || state.submitted) && current[leftIndex] !== "" && current[leftIndex] !== undefined) {
       const selectedIndex = Number(current[leftIndex]);
       const opt = question.rightOptions?.find((o) => o.originalIndex === selectedIndex);
       const selectedText = matchValue(opt ? opt.text : (question.pairs[selectedIndex] ? question.pairs[selectedIndex].right : undefined));
@@ -2149,7 +2533,7 @@ function renderWriting(host, question, locked) {
   hint.textContent = "Writing is not auto-scored. Compare your text with the model answer after Check or Submit.";
   const area = document.createElement("textarea");
   area.value = userAnswer(question) ?? "";
-  area.disabled = locked || state.submitted;
+  area.disabled = questionInputsLocked(question, locked);
   area.addEventListener("input", () => setUserAnswer(question, area.value));
   host.append(hint, area);
 
@@ -2178,7 +2562,7 @@ function renderNumeric(host, question, locked, result) {
   input.className = "numeric-answer";
   input.value = userAnswer(question) ?? "";
   input.placeholder = "Enter your answer...";
-  input.disabled = locked || state.submitted;
+  input.disabled = questionInputsLocked(question, locked);
   input.addEventListener("input", () => setUserAnswer(question, input.value));
   host.append(hint, input);
 
@@ -2203,7 +2587,7 @@ function renderCode(host, question, locked, result) {
   area.setAttribute("autocapitalize", "off");
   area.setAttribute("autocorrect", "off");
   area.spellcheck = false;
-  area.disabled = locked || state.submitted;
+  area.disabled = questionInputsLocked(question, locked);
   area.addEventListener("input", () => setUserAnswer(question, area.value));
   host.append(hint, area);
 
@@ -2229,6 +2613,7 @@ function toggleBookmark(id) {
 
 function checkQuestion(question, index) {
   const article = document.getElementById(`question-${question.id}`);
+  if (!article) return;
   if (question.type !== "writing") {
     const result = gradeQuestion(question);
     if (!result.answered) {
@@ -2239,15 +2624,51 @@ function checkQuestion(question, index) {
       return;
     }
   }
+  const isRetry = state.retryingQuestionId === question.id;
+  state.questionAttempts[question.id] = (state.questionAttempts[question.id] || 0) + 1;
   state.revealed[question.id] = true;
-  renderQuestionCard(article, question, index);
-  refreshJumpNav();
+  if (isRetry) {
+    state.retryingQuestionId = null;
+    state.score = computeScore();
+    updateCurrentAttemptProgress();
+    renderQuiz();
+  } else {
+    renderQuestionCard(article, question, index);
+    refreshJumpNav();
+  }
+}
+
+function retryQuestion(question) {
+  state.answers[question.id] = undefined;
+  delete state.revealed[question.id];
+  state.retryingQuestionId = question.id;
+  renderQuiz();
+  requestAnimationFrame(() => document.getElementById(`question-${question.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+}
+
+function finishPractice() {
+  if (state.mode !== "practice" || state.submitted) return;
+  state.questions.forEach((question) => {
+    if (isScoredType(question.type) && gradeQuestion(question).answered && !state.questionAttempts[question.id]) {
+      state.questionAttempts[question.id] = 1;
+    }
+  });
+  state.submitted = true;
+  state.score = computeScore();
+  saveProgress();
+  renderQuiz();
 }
 
 function submitTest() {
+  if (state.submitted) return;
   stopTimedTimer();
   state.submitted = true;
   state.score = computeScore();
+  state.questions.forEach((question) => {
+    if (isScoredType(question.type) && gradeQuestion(question).answered) {
+      state.questionAttempts[question.id] = (state.questionAttempts[question.id] || 0) + 1;
+    }
+  });
   saveProgress();
   renderQuiz();
 }
@@ -2313,6 +2734,7 @@ function bindControls() {
   els.shuffleChoices.checked = state.shuffleChoices;
   if (els.shuffleTopics) els.shuffleTopics.checked = state.shuffleTopics;
   els.bookmarksOnly.checked = state.bookmarksOnly;
+  els.flashcardLimit.value = String(state.flashcardLimit);
   document.querySelectorAll('input[name="mode"]').forEach((input) => {
     input.checked = input.value === state.mode;
     input.addEventListener("change", () => {
@@ -2357,6 +2779,64 @@ function bindControls() {
       if (state.bank) startAttempt(state.bank);
     });
   }
+  if (els.btnStartFlashcards) els.btnStartFlashcards.addEventListener("click", startFlashcards);
+  if (els.btnOpenFlashcards) els.btnOpenFlashcards.addEventListener("click", startFlashcards);
+  if (els.btnBackToQuiz) els.btnBackToQuiz.addEventListener("click", returnToQuiz);
+  if (els.btnFlashcardShowAnswer) {
+    els.btnFlashcardShowAnswer.addEventListener("click", () => {
+      state.flashcardRevealed = true;
+      stopFlashcardTimer();
+      renderFlashcard();
+    });
+  }
+  if (els.btnFlashcardPrevious) {
+    els.btnFlashcardPrevious.addEventListener("click", () => {
+      if (state.flashcardIndex <= 0) return;
+      state.flashcardIndex -= 1;
+      state.flashcardRevealed = false;
+      renderFlashcard();
+    });
+  }
+  if (els.btnFlashcardNext) {
+    els.btnFlashcardNext.addEventListener("click", () => {
+      if (state.flashcardIndex >= state.flashcards.length - 1) return;
+      state.flashcardIndex += 1;
+      state.flashcardRevealed = false;
+      renderFlashcard();
+    });
+  }
+  if (els.btnFlashcardShuffle) {
+    els.btnFlashcardShuffle.addEventListener("click", () => {
+      state.flashcards = shuffle(state.flashcards);
+      state.flashcardIndex = 0;
+      state.flashcardRevealed = false;
+      renderFlashcard();
+    });
+  }
+  if (els.btnFlashcardRestart) {
+    els.btnFlashcardRestart.addEventListener("click", () => {
+      state.flashcardIndex = 0;
+      state.flashcardRevealed = false;
+      renderFlashcard();
+    });
+  }
+  if (els.flashcardLimit) {
+    els.flashcardLimit.addEventListener("change", () => {
+      const requested = Number(els.flashcardLimit.value);
+      state.flashcardLimit = Number.isFinite(requested) ? Math.min(300, Math.max(5, Math.floor(requested))) : 15;
+      els.flashcardLimit.value = String(state.flashcardLimit);
+      persist(STORAGE_KEYS.flashcardLimit, String(state.flashcardLimit));
+      if (state.flashcardActive && state.flashcardMode === "timed" && !state.flashcardRevealed) renderFlashcard();
+    });
+  }
+  document.querySelectorAll('input[name="flashcard-mode"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      if (!input.checked) return;
+      state.flashcardMode = input.value === "timed" ? "timed" : "untimed";
+      state.flashcardRevealed = false;
+      if (state.flashcardActive) renderFlashcard();
+    });
+  });
   if (els.btnConfigureQuiz) els.btnConfigureQuiz.addEventListener("click", reopenSetup);
   if (els.btnResumeQuiz) els.btnResumeQuiz.addEventListener("click", resumeQuiz);
   if (els.btnRestartQuiz) {
@@ -2377,6 +2857,8 @@ function bindControls() {
   }
   els.btnBack.addEventListener("click", () => {
     stopTimedTimer();
+    stopFlashcardTimer();
+    state.flashcardActive = false;
     state.bank = null;
     state.bankMeta = null;
     state.quizStarted = false;
@@ -2386,6 +2868,7 @@ function bindControls() {
     renderHome();
   });
   els.btnSubmit.addEventListener("click", submitTest);
+  if (els.btnFinishPractice) els.btnFinishPractice.addEventListener("click", finishPractice);
   els.btnNextTimed.addEventListener("click", nextTimedQuestion);
   els.manageFolders.addEventListener("click", () => {
     els.folderManager.hidden = false;
@@ -2413,6 +2896,12 @@ function bindControls() {
     state.searchTerm = els.search.value;
     renderHome();
   });
+  if (els.questionSearch) {
+    els.questionSearch.addEventListener("input", () => {
+      state.searchTargetId = null;
+      renderQuestionSearchResults();
+    });
+  }
   els.createQuiz.addEventListener("click", () => {
     if (!state.user) {
       openAuth("login");

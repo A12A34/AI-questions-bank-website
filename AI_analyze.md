@@ -23,14 +23,15 @@ questions_in_txt/       ← Older source text files used to generate some JSON b
 ### How It Works
 
 1. **Home view**: On load, `app.js` fetches `data/banks.json`, merges any quizzes created in the browser, and groups them into subject folders.
-2. **Search**: The home search box filters by title, subject, grade level, and difficulty.
+2. **Search**: The home search box filters quizzes by title, subject, grade level, and difficulty. An in-quiz search also finds prompts, choices, and correct answers across the full bank, including questions outside the active filters.
 3. **Quiz view**: Opening a bank fetches its JSON file, prepares the questions (optionally shuffling questions, choices, or topic sections), and renders them as interactive cards.
 4. **Two modes**:
    - **Practice** — per-question "Check" button reveals the answer immediately.
    - **Test** — answers stay hidden until "Submit", then the set is scored at once.
-5. **Topics**: Questions with a `topic` (or `section`) field can be grouped, filtered, and shuffled by topic.
-6. **Offline export**: "Download Interactive HTML" builds a self-contained `.html` file with the questions and quiz logic inlined.
-7. **Local extras**: Folders, bookmarks, shuffle settings, attempt history, feedback, accounts, and browser-authored quizzes are stored in `localStorage`.
+5. **Flashcards**: A separate practice view presents prompts without choices, with untimed or timed reveal, navigation, shuffle, and restart controls.
+6. **Topics**: Questions with a `topic` (or `section`) field can be grouped, filtered, and shuffled by topic.
+7. **Offline export**: "Download Interactive HTML" builds a self-contained `.html` file with the questions and quiz logic inlined.
+8. **Local extras**: Folders, bookmarks, shuffle settings, attempt history, feedback, accounts, and browser-authored quizzes are stored in `localStorage`.
 
 ---
 
@@ -157,9 +158,13 @@ Optional question fields used by the app include `topic` or `section`, `explanat
 - Shuffle questions and/or choices. Preferences persist in `localStorage`.
 - Practice mode checks one question at a time and shows the explanation.
 - Test mode hides answers until submit, then scores the set.
+- Incorrect questions can be retried with their latest answer reflected in the score and without adding another quiz attempt.
+- Completed attempts persist per bank with score, percentage, duration, attempt number, and performance comparison. Practice has an explicit finish action.
+- Search results are case-insensitive, highlight matches, and can navigate to a question outside the active type/topic filters.
+- Flashcards use all questions in the selected bank and do not affect quiz attempts or scores.
 - `IntersectionObserver` highlights the question currently in view.
 - Writing and reading items are left out of the numeric grade.
-- After submit, the latest score is appended to a per-bank attempt history (last 50 attempts). In-progress answers are still lost on refresh.
+- Completed quiz scores are appended to a per-bank history without a fixed attempt limit. In-progress answers are still lost on refresh.
 
 ### Accounts, authoring, and feedback
 - Sign-in state, users, feedback, and browser-created quizzes live in `localStorage`.

@@ -153,6 +153,7 @@
             <button type="button" id="btn-export-html" class="btn btn-secondary">Download Interactive HTML</button>
             <button type="button" id="btn-configure-quiz" class="btn btn-secondary" hidden>Filters &amp; Settings</button>
             <button type="button" id="btn-restart-quiz" class="btn btn-ghost" hidden>↺ Restart</button>
+            <button type="button" id="btn-open-flashcards" class="btn btn-secondary" hidden>Flashcards</button>
             <h1 id="quiz-title" class="quiz-title"></h1>
           </div>
         </div>
@@ -272,6 +273,7 @@
 
             <div class="setup-actions">
               <button type="button" id="btn-start-quiz" class="btn btn-primary">Start Quiz</button>
+              <button type="button" id="btn-start-flashcards" class="btn btn-secondary">Flashcard Practice</button>
             </div>
           </div>
         </section>
@@ -283,6 +285,11 @@
             <p id="timer" class="timer" hidden></p>
           </div>
           <div id="active-config-summary" class="active-config-summary"></div>
+          <section class="quiz-search-panel" aria-labelledby="question-search-label">
+            <label id="question-search-label" for="question-search">Search questions in this quiz</label>
+            <input id="question-search" type="search" placeholder="Search questions, choices, or correct answers" autocomplete="off" />
+            <div id="question-search-results" class="question-search-results" role="listbox" aria-label="Matching questions" aria-live="polite" hidden></div>
+          </section>
 
           <div class="quiz-layout">
             <nav id="jump-nav" class="jump-nav" aria-label="Jump to question">
@@ -314,11 +321,48 @@
 
               <div class="quiz-actions">
                 <button type="button" id="btn-next-timed" class="btn btn-primary" hidden>Next question</button>
+                <button type="button" id="btn-finish-practice" class="btn btn-primary" hidden>Finish Practice</button>
                 <button type="button" id="btn-submit" class="btn btn-primary" hidden>Submit</button>
               </div>
+              <section id="attempt-history" class="attempt-history" aria-labelledby="attempt-history-title" hidden>
+                <h2 id="attempt-history-title">Attempt History</h2>
+                <div id="attempt-history-list" class="attempt-history-list"></div>
+              </section>
             </div>
           </div>
         </div>
+
+        <section id="flashcards-view" class="flashcards-view" hidden aria-labelledby="flashcards-title">
+          <div class="flashcards-header">
+            <div>
+              <h2 id="flashcards-title">Flashcard Practice</h2>
+              <p id="flashcard-progress" class="manager-note"></p>
+            </div>
+            <button type="button" id="btn-back-to-quiz" class="btn btn-ghost">Back to quiz</button>
+          </div>
+          <div class="flashcard-settings">
+            <fieldset class="segmented">
+              <legend class="sr-only">Flashcard timing</legend>
+              <label><input type="radio" name="flashcard-mode" value="untimed" checked /> Untimed</label>
+              <label><input type="radio" name="flashcard-mode" value="timed" /> Timed</label>
+            </fieldset>
+            <label id="flashcard-limit-control" class="flashcard-limit">Seconds per card
+              <input id="flashcard-limit" type="number" min="5" max="300" step="1" value="15" />
+            </label>
+            <p id="flashcard-timer" class="timer" role="timer" hidden></p>
+          </div>
+          <article class="card flashcard-card">
+            <div id="flashcard-question" class="flashcard-question"></div>
+            <div id="flashcard-answer" class="flashcard-answer" hidden></div>
+          </article>
+          <div class="flashcard-actions">
+            <button type="button" id="btn-flashcard-previous" class="btn btn-ghost">Previous</button>
+            <button type="button" id="btn-flashcard-show-answer" class="btn btn-secondary">Show Answer</button>
+            <button type="button" id="btn-flashcard-next" class="btn btn-primary">Next</button>
+            <button type="button" id="btn-flashcard-shuffle" class="btn btn-secondary">Shuffle Cards</button>
+            <button type="button" id="btn-flashcard-restart" class="btn btn-ghost">Restart Session</button>
+          </div>
+        </section>
       </main>
     </div>
     <dialog id="auth-dialog" class="auth-dialog" aria-labelledby="auth-title">
@@ -344,6 +388,6 @@
         </div>
       </form>
     </dialog>
-    <script src="./js/app.js?v=7" type="module"></script>
+    <script src="./js/app.js?v=8" type="module"></script>
   </body>
 </html>
