@@ -1073,9 +1073,10 @@ function prepareQuestion(question, shuffleChoices) {
   }
 
   if (prepared.type === "tf") {
+    const labels = Array.isArray(prepared.choices) ? prepared.choices : ["True", "False"];
     const options = [
-      { value: true, label: "True" },
-      { value: false, label: "False" },
+      { value: true, label: labels[0] ?? "True" },
+      { value: false, label: labels[1] ?? "False" },
     ];
     prepared.displayChoices = shuffleChoices ? shuffle(options) : options;
   }

@@ -1689,7 +1689,7 @@ function getOfflineClientScript() {
         });
 
         const span = document.createElement("span");
-        span.textContent = val ? "True" : "False";
+        span.textContent = q.choices?.[val ? 0 : 1] ?? (val ? "True" : "False");
 
         lbl.append(input, span);
         item.append(lbl);

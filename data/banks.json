@@ -247,6 +247,14 @@
       "subject": "history",
       "gradeLevel": "High School",
       "difficulty": "Intermediate"
+    },
+    {
+      "id": "project-reform-modernization",
+      "title": "نشاط الدرس الخامس: مشروع الإصلاح والتحديث",
+      "file": "project-reform-modernization.json",
+      "subject": "history",
+      "gradeLevel": "High School",
+      "difficulty": "Intermediate"
     }
   ]
 }
