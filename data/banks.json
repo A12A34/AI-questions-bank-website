@@ -81,6 +81,14 @@
       "difficulty": "Intermediate"
     },
     {
+      "id": "arabic-test-3",
+      "title": "arabic test 3",
+      "file": "arabic-test-3.json",
+      "subject": "Arabic",
+      "gradeLevel": "High School",
+      "difficulty": "Intermediate"
+    },
+    {
       "id": "arabic-love-bahrain-150",
       "title": "150 سؤالًا في قصيدة «أغنيات عشق البحرين»",
       "file": "arabic-love-bahrain-150.json",
