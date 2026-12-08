@@ -1595,6 +1595,22 @@ select.incorrect,
   background: var(--err-bg);
 }
 
+.match-feedback {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.match-feedback.correct {
+  color: var(--ok);
+}
+
+.match-feedback.incorrect {
+  color: var(--err);
+  background: var(--err-bg);
+}
+
 .writing-hint {
   margin: 0 0 0.5rem;
   color: var(--muted);

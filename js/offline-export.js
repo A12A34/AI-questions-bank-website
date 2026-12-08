@@ -1430,18 +1430,38 @@ function getOfflineClientScript() {
       } else if (item.type === "tf") {
         item.tfOptions = state.shuffleChoices ? shuffle([true, false]) : [true, false];
       } else if (item.type === "match") {
+        const basePairs = (item.pairs || []).map((p) => ({ ...p }));
         let rights;
         if (Array.isArray(item.options)) {
           rights = item.options.map((opt, i) => ({ index: i, text: opt }));
         } else {
-          rights = (item.pairs || []).map((p, idx) => ({ index: idx, text: p.right }));
+          rights = basePairs.map((p, idx) => ({ index: idx, text: p.right }));
           if (Array.isArray(item.distractors)) {
             item.distractors.forEach((d, di) => {
-              rights.push({ index: (item.pairs || []).length + di, text: d });
+              rights.push({ index: basePairs.length + di, text: d });
             });
           }
         }
-        item.shuffledRights = state.shuffleChoices ? shuffle(rights) : rights;
+        if (state.shuffleChoices) {
+          item.pairs = shuffle(basePairs);
+          let shuffledRights = shuffle(rights);
+          if (item.pairs.length > 1 && shuffledRights.length > 1) {
+            for (let attempt = 0; attempt < 10; attempt += 1) {
+              const hasSamePosition = item.pairs.some((p, i) => {
+                const r = shuffledRights[i];
+                const valA = r ? (typeof r.text === "object" ? r.text.text : r.text) : undefined;
+                const valB = typeof p.right === "object" ? p.right.text : p.right;
+                return valA !== undefined && valA === valB;
+              });
+              if (!hasSamePosition) break;
+              shuffledRights = shuffle(rights);
+            }
+          }
+          item.shuffledRights = shuffledRights;
+        } else {
+          item.pairs = basePairs;
+          item.shuffledRights = rights;
+        }
       }
       prepared.push(item);
     });
@@ -1768,15 +1788,31 @@ function getOfflineClientScript() {
 
         select.value = userMatches[pairIdx] !== undefined ? String(userMatches[pairIdx]) : "";
 
+        let feedbackEl = null;
         if (locked || state.submitted) {
-          const selIdx = Number(userMatches[pairIdx]);
-          const opt = (q.shuffledRights || []).find((o) => o.index === selIdx);
-          const selRight = opt ? opt.text : (pairs[selIdx] ? pairs[selIdx].right : undefined);
-          const valA = typeof selRight === "object" ? selRight.text : selRight;
+          const hasAnswer = userMatches[pairIdx] !== "" && userMatches[pairIdx] !== undefined;
           const valB = typeof pair.right === "object" ? pair.right.text : pair.right;
-          const isOk = (valA !== undefined && valA === valB)
-            || (Array.isArray(pair.acceptedMatches) && pair.acceptedMatches.includes(valA));
+          let isOk = false;
+          if (hasAnswer) {
+            const selIdx = Number(userMatches[pairIdx]);
+            const opt = (q.shuffledRights || []).find((o) => o.index === selIdx);
+            const selRight = opt ? opt.text : (pairs[selIdx] ? pairs[selIdx].right : undefined);
+            const valA = typeof selRight === "object" ? selRight.text : selRight;
+            isOk = (valA !== undefined && valA === valB)
+              || (Array.isArray(pair.acceptedMatches) && pair.acceptedMatches.includes(valA));
+          }
           select.style.borderColor = isOk ? "var(--ok)" : "var(--err)";
+          feedbackEl = document.createElement("div");
+          feedbackEl.style.gridColumn = "1 / -1";
+          feedbackEl.style.fontSize = "0.9rem";
+          feedbackEl.style.padding = "0.25rem 0.5rem";
+          feedbackEl.style.borderRadius = "6px";
+          feedbackEl.style.color = isOk ? "var(--ok)" : "var(--err)";
+          if (!isOk) feedbackEl.style.background = "var(--err-bg, rgba(220, 38, 38, 0.08))";
+          const expectedLabel = valB !== undefined ? String(valB) : "";
+          feedbackEl.textContent = isOk
+            ? "✓ Correct: " + expectedLabel
+            : (hasAnswer ? "✗ Incorrect" : "✗ Not answered") + " — Correct match: " + expectedLabel;
         }
 
         select.addEventListener("change", () => {
@@ -1788,6 +1824,7 @@ function getOfflineClientScript() {
         });
 
         row.append(left, select);
+        if (feedbackEl) row.append(feedbackEl);
         wrap.append(row);
       });
       card.append(wrap);

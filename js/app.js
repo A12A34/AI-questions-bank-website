@@ -303,9 +303,17 @@ function saveJson(key, value) {
 }
 
 async function hashPassword(password) {
-  const data = new TextEncoder().encode(password);
-  const digest = await crypto.subtle.digest("SHA-256", data);
-  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  if (globalThis.crypto?.subtle) {
+    const data = new TextEncoder().encode(password);
+    const digest = await crypto.subtle.digest("SHA-256", data);
+    return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  }
+  let hash = 2166136261;
+  for (let i = 0; i < password.length; i += 1) {
+    hash ^= password.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
 }
 
 async function loadAccountState() {
@@ -1058,6 +1066,22 @@ function shufflePreservingQuestionGroups(questions) {
   return shuffle(groups).flat();
 }
 
+function shuffleMatchColumns(pairs, rights) {
+  const shuffledPairs = shuffle(pairs);
+  let shuffledRights = shuffle(rights);
+  if (shuffledPairs.length > 1 && shuffledRights.length > 1) {
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      const hasSamePosition = shuffledPairs.some((pair, i) => {
+        const rightOpt = shuffledRights[i];
+        return rightOpt && matchValue(rightOpt.text) === matchValue(pair.right);
+      });
+      if (!hasSamePosition) break;
+      shuffledRights = shuffle(rights);
+    }
+  }
+  return { pairs: shuffledPairs, rightOptions: shuffledRights };
+}
+
 function prepareQuestion(question, shuffleChoices) {
   const prepared = {
     ...question,
@@ -1082,18 +1106,26 @@ function prepareQuestion(question, shuffleChoices) {
   }
 
   if (prepared.type === "match") {
+    const basePairs = (prepared.pairs || []).map((pair) => ({ ...pair }));
     let rights;
     if (Array.isArray(prepared.options)) {
       rights = prepared.options.map((opt, i) => ({ originalIndex: i, text: opt }));
     } else {
-      rights = (prepared.pairs || []).map((pair, i) => ({ originalIndex: i, text: pair.right }));
+      rights = basePairs.map((pair, i) => ({ originalIndex: i, text: pair.right }));
       if (Array.isArray(prepared.distractors)) {
         prepared.distractors.forEach((d, di) => {
-          rights.push({ originalIndex: (prepared.pairs || []).length + di, text: d });
+          rights.push({ originalIndex: basePairs.length + di, text: d });
         });
       }
     }
-    prepared.rightOptions = shuffleChoices ? shuffle(rights) : rights;
+    if (shuffleChoices) {
+      const shuffled = shuffleMatchColumns(basePairs, rights);
+      prepared.pairs = shuffled.pairs;
+      prepared.rightOptions = shuffled.rightOptions;
+    } else {
+      prepared.pairs = basePairs;
+      prepared.rightOptions = rights;
+    }
   }
 
   return prepared;
@@ -2506,15 +2538,28 @@ function renderMatch(host, question, locked) {
       select.append(opt);
     });
     select.value = current[leftIndex] === "" || current[leftIndex] === undefined ? "" : String(current[leftIndex]);
-    if ((locked || state.submitted) && current[leftIndex] !== "" && current[leftIndex] !== undefined) {
-      const selectedIndex = Number(current[leftIndex]);
-      const opt = question.rightOptions?.find((o) => o.originalIndex === selectedIndex);
-      const selectedText = matchValue(opt ? opt.text : (question.pairs[selectedIndex] ? question.pairs[selectedIndex].right : undefined));
+    const showFeedback = (locked || state.submitted) && state.retryingQuestionId !== question.id;
+    let feedbackEl = null;
+    if (showFeedback) {
+      const hasAnswer = current[leftIndex] !== "" && current[leftIndex] !== undefined;
       const expectedText = matchValue(pair.right);
-      const ok = (selectedText !== undefined && selectedText === expectedText)
-        || (Array.isArray(pair.acceptedMatches) && pair.acceptedMatches.includes(selectedText));
+      let ok = false;
+      if (hasAnswer) {
+        const selectedIndex = Number(current[leftIndex]);
+        const opt = question.rightOptions?.find((o) => o.originalIndex === selectedIndex);
+        const selectedText = matchValue(opt ? opt.text : (question.pairs[selectedIndex] ? question.pairs[selectedIndex].right : undefined));
+        ok = (selectedText !== undefined && selectedText === expectedText)
+          || (Array.isArray(pair.acceptedMatches) && pair.acceptedMatches.includes(selectedText));
+      }
       select.classList.add(ok ? "correct" : "incorrect");
       row.classList.add(ok ? "correct" : "incorrect");
+
+      feedbackEl = document.createElement("div");
+      feedbackEl.className = `match-feedback ${ok ? "correct" : "incorrect"}`;
+      const expectedLabel = typeof pair.right === "object" ? pair.right.text ?? "" : String(pair.right ?? "");
+      feedbackEl.textContent = ok
+        ? `✓ Correct: ${expectedLabel}`
+        : `${hasAnswer ? "✗ Incorrect" : "✗ Not answered"} — Correct match: ${expectedLabel}`;
     }
     select.addEventListener("change", () => {
       const next = [...(userAnswer(question) ?? question.pairs.map(() => ""))];
@@ -2522,6 +2567,7 @@ function renderMatch(host, question, locked) {
       setUserAnswer(question, next);
     });
     row.append(left, select);
+    if (feedbackEl) row.append(feedbackEl);
     wrap.append(row);
   });
 
@@ -2642,6 +2688,11 @@ function checkQuestion(question, index) {
 function retryQuestion(question) {
   state.answers[question.id] = undefined;
   delete state.revealed[question.id];
+  if (question.type === "match" && state.shuffleChoices && Array.isArray(question.pairs) && Array.isArray(question.rightOptions)) {
+    const shuffled = shuffleMatchColumns(question.pairs, question.rightOptions);
+    question.pairs = shuffled.pairs;
+    question.rightOptions = shuffled.rightOptions;
+  }
   state.retryingQuestionId = question.id;
   renderQuiz();
   requestAnimationFrame(() => document.getElementById(`question-${question.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -2935,7 +2986,11 @@ function bindControls() {
 
 async function init() {
   state.folders = loadFolderConfig();
-  await loadAccountState();
+  try {
+    await loadAccountState();
+  } catch (error) {
+    console.error("Could not load account state:", error);
+  }
   bindControls();
   try {
     await loadBanks();
