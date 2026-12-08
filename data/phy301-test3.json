@@ -391,7 +391,7 @@
       "type": "numeric",
       "topic": "Nuclear Reactions & Q-Value",
       "prompt": "Find Q for $^2\\text{H} + ^3\\text{H} \\rightarrow ^4\\text{He} + \\text{n}$ in MeV. Given: $m(^2\\text{H}) = 2.014102\\text{ u}$, $m(^3\\text{H}) = 3.016049\\text{ u}$, $m(^4\\text{He}) = 4.002603\\text{ u}$, $m(\\text{n}) = 1.008665\\text{ u}$, $1\\text{ u} = 931.5\\text{ MeV}$.",
-      "hint": "Enter a numeric value in MeV (e.g. 17.59).",
+      "hint": "Enter a numeric value in MeV.",
       "answer": "17.59",
       "acceptedAnswers": [
         "17.59",
@@ -406,7 +406,7 @@
       "type": "numeric",
       "topic": "Mass–Energy Equivalence (E = mc²)",
       "prompt": "The Sun radiates $3.8 \\times 10^{26}\\text{ W}$. Find the mass it loses each second, in units of $10^9\\text{ kg}$. ($c = 3.0 \\times 10^8\\text{ m/s}$)",
-      "hint": "Enter a numeric value in units of 10^9 kg (e.g. 4.22).",
+      "hint": "Enter a numeric value in units of 10^9 kg.",
       "answer": "4.22",
       "acceptedAnswers": [
         "4.22"
@@ -419,7 +419,7 @@
       "type": "numeric",
       "topic": "Binding Energy per Nucleon",
       "prompt": "Find the binding energy per nucleon of $^{56}\\text{Fe}$ in MeV. Given: $m(^{56}\\text{Fe}) = 55.934937\\text{ u}$, $m(^1\\text{H}) = 1.007825\\text{ u}$, $m_n = 1.008665\\text{ u}$, $1\\text{ u} = 931.5\\text{ MeV}$.",
-      "hint": "Enter a numeric value in MeV (e.g. 8.79).",
+      "hint": "Enter a numeric value in MeV.",
       "answer": "8.79",
       "acceptedAnswers": [
         "8.79",
@@ -434,7 +434,7 @@
       "type": "numeric",
       "topic": "Nuclear Radius",
       "prompt": "Find the radius of the $^{238}\\text{U}$ nucleus in fm. ($R = R_0 A^{1/3}$, $R_0 = 1.2\\text{ fm}$)",
-      "hint": "Enter a numeric value in fm (e.g. 7.44).",
+      "hint": "Enter a numeric value in fm.",
       "answer": "7.44",
       "acceptedAnswers": [
         "7.44",
@@ -449,7 +449,7 @@
       "type": "numeric",
       "topic": "Nuclear Fission Energy Release",
       "prompt": "Find the energy released by complete fission of $1.0\\text{ kg}$ of $^{235}\\text{U}$, in units of $10^{13}\\text{ J}$. ($200\\text{ MeV}$ per fission, $N_A = 6.022 \\times 10^{23}$, $1\\text{ MeV} = 1.60 \\times 10^{-13}\\text{ J}$)",
-      "hint": "Enter a numeric value in units of 10^13 J (e.g. 8.20).",
+      "hint": "Enter a numeric value in units of 10^13 J.",
       "answer": "8.20",
       "acceptedAnswers": [
         "8.20",
@@ -463,6 +463,10 @@
       "type": "writing",
       "topic": "Beta Decay & The Neutrino",
       "prompt": "The graphs show the observed energy spectra of $\\alpha$ particles and of $\\beta^-$ electrons from $^{14}\\text{C}$. Suppose $\\beta$ decay produced only an electron and the daughter nucleus. Describe what the electron energy spectrum would look like, and explain which conservation laws would be broken. How does the neutrino solve the problem?",
+      "image": {
+        "src": "./images/image.png",
+        "alt": "Observed energy spectra of alpha particles and beta-minus electrons from C-14"
+      },
       "modelAnswer": "Expected Spectrum: In a two-body decay (electron + daughter nucleus only), the electron energy spectrum would be a single sharp vertical line (monoenergetic peak) at the maximum kinetic energy ($Q = 0.156\\text{ MeV}$), matching the $\\alpha$-decay spectrum.\n\nBroken Conservation Laws: Because the observed spectrum is continuous from $0$ to $Q$, conservation of energy and conservation of linear/angular momentum would appear violated.\n\nHow the Neutrino Solves It: Pauli proposed a third emitted particle—the electron antineutrino ($\\bar{\\nu}_e$)—which carries away the missing kinetic energy and momentum, sharing the total $Q$-value with the electron so that energy and momentum are always conserved.",
       "explanation": "Two-body kinematics uniquely fixes the kinetic energy of both products; a continuous distribution requires a three-body final state where the antineutrino absorbs the variable remaining energy and momentum."
     }

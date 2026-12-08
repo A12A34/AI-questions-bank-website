@@ -576,6 +576,37 @@ function getOfflineStyles() {
       background: var(--surface);
     }
 
+    .math-block {
+      display: block;
+      text-align: center;
+      margin: 0.45rem 0;
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 1.05em;
+    }
+
+    .math-inline {
+      font-family: "Times New Roman", Georgia, serif;
+    }
+
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.15em;
+      font-size: 0.9em;
+      line-height: 1.1;
+    }
+
+    .math-num {
+      padding: 0 0.2em 0.08em;
+      border-bottom: 1px solid currentColor;
+    }
+
+    .math-den {
+      padding: 0.08em 0.2em 0;
+    }
+
     @media (max-width: 1050px) {
       .quiz-layout {
         grid-template-columns: 140px minmax(0, 1fr);
@@ -1243,6 +1274,93 @@ function getOfflineClientScript() {
     });
 
     panel.hidden = content.childElementCount === 0;
+    renderOfflineMath(content);
+  }
+
+  let mathBatchToken = 0;
+
+  function latexToHtml(expr) {
+    let s = escapeHtml(String(expr ?? "").trim());
+    const symbols = {
+      "\\\\alpha": "α", "\\\\beta": "β", "\\\\gamma": "γ", "\\\\Delta": "Δ",
+      "\\\\lambda": "λ", "\\\\tau": "τ", "\\\\hbar": "ℏ", "\\\\nu": "ν",
+      "\\\\rightarrow": "→", "\\\\times": "×", "\\\\approx": "≈", "\\\\cdot": "·",
+      "\\\\pm": "±", "\\\\leq": "≤", "\\\\geq": "≥", "\\\\neq": "≠",
+      "\\\\infty": "∞", "\\\\degree": "°", "\\\\ln": "ln",
+      "\\\\left\\(": "(", "\\\\right\\)": ")",
+      "\\\\left\\[": "[", "\\\\right\\]": "]", "\\\\,": " ", "\\\\ ": " "
+    };
+    s = s.replace(/\\\\bar\\{\\\\nu\\}/g, "ν&#772;");
+    for (const [pat, rep] of Object.entries(symbols)) {
+      s = s.replace(new RegExp(pat, "g"), rep);
+    }
+    s = s.replace(/\\\\text\\{([^{}]*)\\}/g, "$1");
+    s = s.replace(/\\{\\}/g, "");
+    for (let i = 0; i < 3; i += 1) {
+      s = s.replace(/\\\\frac\\{([^{}]+)\\}\\{([^{}]+)\\}/g, '<span class="math-frac"><span class="math-num">$1</span><span class="math-den">$2</span></span>');
+    }
+    s = s.replace(/\\^\\{([^}]+)\\}/g, "<sup>$1</sup>");
+    s = s.replace(/_\\{([^}]+)\\}/g, "<sub>$1</sub>");
+    s = s.replace(/\\^([A-Za-z0-9+\\-])/g, "<sup>$1</sup>");
+    s = s.replace(/_([A-Za-z0-9+\\-])/g, "<sub>$1</sub>");
+    return s;
+  }
+
+  function renderOfflineMathInTextNode(node) {
+    const text = node.nodeValue;
+    if (!text || (!text.includes("$") && !text.includes("\\\\(") && !text.includes("\\\\["))) return;
+    const re = /(\\\\\\[[\\s\\S]+?\\\\\\]|\\$\\$[\\s\\S]+?\\$\\$|\\\\\\([\\s\\S]+?\\\\\\)|\\$[^$\\n]+?\\$)/g;
+    if (!re.test(text)) return;
+    re.lastIndex = 0;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    let match;
+    while ((match = re.exec(text)) !== null) {
+      if (match.index > last) frag.append(document.createTextNode(text.slice(last, match.index)));
+      const token = match[0];
+      const isDisplay = token.startsWith("\\\\[") || token.startsWith("$$");
+      const inner = token.slice(2, token.endsWith("$$") || token.endsWith("\\\\]") || token.endsWith("\\\\)") ? -2 : -1);
+      const cleanInner = token.startsWith("$") && !token.startsWith("$$") ? token.slice(1, -1) : inner;
+      const el = document.createElement("span");
+      el.className = isDisplay ? "math-block" : "math-inline";
+      el.innerHTML = latexToHtml(cleanInner);
+      frag.append(el);
+      last = re.lastIndex;
+    }
+    if (last < text.length) frag.append(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+
+  function renderOfflineMath(host) {
+    if (!host) return;
+    const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let current;
+    while ((current = walker.nextNode())) {
+      const parent = current.parentNode;
+      if (parent && parent.nodeName !== "SCRIPT" && parent.nodeName !== "STYLE" && parent.nodeName !== "TEXTAREA" && parent.nodeName !== "SELECT" && parent.nodeName !== "OPTION") {
+        nodes.push(current);
+      }
+    }
+    nodes.forEach(renderOfflineMathInTextNode);
+  }
+
+  function scheduleOfflineMathBatch(elements) {
+    mathBatchToken += 1;
+    const token = mathBatchToken;
+    if (!elements.length) return;
+    let cursor = 0;
+    const CHUNK_SIZE = 10;
+    function step() {
+      if (token !== mathBatchToken) return;
+      const end = Math.min(cursor + CHUNK_SIZE, elements.length);
+      for (let i = cursor; i < end; i += 1) {
+        if (elements[i].isConnected) renderOfflineMath(elements[i]);
+      }
+      cursor = end;
+      if (cursor < elements.length) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   }
 
   function parseBankData() {
@@ -1468,6 +1586,51 @@ function getOfflineClientScript() {
     return prepared;
   }
 
+  const SUPERSCRIPT_DIGITS = {
+    "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+    "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
+    "⁺": "+", "⁻": "-"
+  };
+
+  function parseNumericAnswer(value) {
+    let s = String(value ?? "").trim();
+    if (!s) return NaN;
+    s = s.replace(/[\\u2212\\u2013\\u2014]/g, "-");
+    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, (run) => "^" + [...run].map((ch) => SUPERSCRIPT_DIGITS[ch] ?? "").join(""));
+    s = s.replace(/(\\d),(?=\\d{3}(?:\\D|$))/g, "$1");
+
+    const sciMatch = s.match(/^([+-]?(?:\\d+\\.?\\d*|\\.\\d+))\\s*(?:[×x*]|\\u00d7)\\s*10\\s*\\^\\s*([+-]?\\d+)(?:\\s|$|[a-zA-Z%°])/i);
+    if (sciMatch) {
+      const val = Number(sciMatch[1] + "e" + sciMatch[2]);
+      return Number.isFinite(val) ? val : NaN;
+    }
+
+    const powMatch = s.match(/^([+-]?)10\\s*\\^\\s*([+-]?\\d+)(?:\\s|$|[a-zA-Z%°])/i);
+    if (powMatch) {
+      const val = Number((powMatch[1] === "-" ? "-1" : "1") + "e" + powMatch[2]);
+      return Number.isFinite(val) ? val : NaN;
+    }
+
+    const numMatch = s.match(/^([+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?)(?:\\s|$|[a-zA-Z%°])/i);
+    if (numMatch) {
+      const val = Number(numMatch[1]);
+      return Number.isFinite(val) ? val : NaN;
+    }
+
+    const fallback = Number(s);
+    return Number.isFinite(fallback) ? fallback : NaN;
+  }
+
+  function numericValuesMatch(num, target) {
+    if (!Number.isFinite(num) || !Number.isFinite(target)) return false;
+    if (target === 0) return Math.abs(num) < 1e-9;
+    const absTarget = Math.abs(target);
+    if (absTarget < 0.01 || absTarget >= 1000) {
+      return Math.abs(num - target) / absTarget <= 1e-3 + 1e-12;
+    }
+    return Math.abs(num - target) <= 1e-3 + 1e-9;
+  }
+
   function gradeQuestion(q) {
     const ans = state.answers.get(q.id);
     if (q.type === "reading") return { answered: false, correct: null };
@@ -1479,11 +1642,8 @@ function getOfflineClientScript() {
       const accepted = (q.acceptedAnswers ?? [q.answer]).map(String);
       const textMatch = accepted.some((a) => a.trim().toLowerCase() === raw.toLowerCase());
       if (textMatch) return { answered: true, correct: true };
-      const num = parseFloat(raw);
-      const numMatch = !isNaN(num) && accepted.some((a) => {
-        const target = parseFloat(a);
-        return !isNaN(target) && Math.abs(num - target) < 1e-3;
-      });
+      const num = parseNumericAnswer(raw);
+      const numMatch = Number.isFinite(num) && accepted.some((a) => numericValuesMatch(num, parseNumericAnswer(a)));
       return { answered: true, correct: numMatch };
     }
     if (q.type === "code" || q.type === "code-writing") {
@@ -1530,44 +1690,72 @@ function getOfflineClientScript() {
     return state.submitted || (state.mode === "practice" && state.revealed.has(q.id));
   }
 
+  let jumpButtons = new Map();
+  let lastActiveId = null;
+
+  function jumpButtonClass(q) {
+    const classes = ["jump-btn"];
+    if (state.activeId === q.id) classes.push("is-active");
+    if (gradeQuestion(q).answered) classes.push("is-answered");
+    if (state.bookmarks.has(q.id)) classes.push("is-bookmarked");
+    if (isQuestionLocked(q) || state.submitted) {
+      const result = gradeQuestion(q);
+      if (isScoredQuestion(q)) {
+        if (result.correct) classes.push("is-correct");
+        else if (result.answered || state.submitted) classes.push("is-incorrect");
+      }
+    }
+    return classes.join(" ");
+  }
+
+  function updateJumpButton(q) {
+    const btn = jumpButtons.get(q.id);
+    if (btn) btn.className = jumpButtonClass(q);
+  }
+
+  function refreshActiveJumpButtons() {
+    [lastActiveId, state.activeId].forEach((id) => {
+      if (!id) return;
+      const q = state.questions.find((item) => item.id === id);
+      if (q) updateJumpButton(q);
+    });
+    const visibleQuestions = state.questions.filter(matchesQuestionFilter);
+    const activeVisibleIdx = visibleQuestions.findIndex((q) => q.id === state.activeId);
+    if (els.jumpPrev) els.jumpPrev.disabled = activeVisibleIdx <= 0;
+    if (els.jumpNext) els.jumpNext.disabled = activeVisibleIdx === -1 || activeVisibleIdx >= visibleQuestions.length - 1;
+    lastActiveId = state.activeId;
+  }
+
   function renderJumpNav() {
     els.jumpGrid.innerHTML = "";
+    jumpButtons = new Map();
     const visibleQuestions = state.questions.filter(matchesQuestionFilter);
+    const frag = document.createDocumentFragment();
 
-    visibleQuestions.forEach((q, visibleIdx) => {
-      const originalIdx = state.questions.findIndex((item) => item.id === q.id);
+    visibleQuestions.forEach((q) => {
+      const originalIdx = state.questions.indexOf(q);
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "jump-btn";
+      btn.className = jumpButtonClass(q);
       btn.textContent = String(originalIdx + 1);
       btn.title = "Question " + (originalIdx + 1);
-
-      if (state.activeId === q.id) btn.classList.add("is-active");
-      if (gradeQuestion(q).answered) btn.classList.add("is-answered");
-      if (state.bookmarks.has(q.id)) btn.classList.add("is-bookmarked");
-
-      if (isQuestionLocked(q) || state.submitted) {
-        const result = gradeQuestion(q);
-        if (isScoredQuestion(q)) {
-          if (result.correct) btn.classList.add("is-correct");
-          else if (result.answered || state.submitted) btn.classList.add("is-incorrect");
-        }
-      }
-
       btn.addEventListener("click", () => jumpToQuestion(q.id));
-      els.jumpGrid.append(btn);
+      jumpButtons.set(q.id, btn);
+      frag.append(btn);
     });
+    els.jumpGrid.append(frag);
 
     const activeVisibleIdx = visibleQuestions.findIndex((q) => q.id === state.activeId);
     if (els.jumpPrev) els.jumpPrev.disabled = activeVisibleIdx <= 0;
     if (els.jumpNext) els.jumpNext.disabled = activeVisibleIdx === -1 || activeVisibleIdx >= visibleQuestions.length - 1;
+    lastActiveId = state.activeId;
   }
 
   function jumpToQuestion(id) {
     const card = document.getElementById("question-" + id);
     if (!card) return;
     state.activeId = id;
-    renderJumpNav();
+    refreshActiveJumpButtons();
     card.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -1607,9 +1795,14 @@ function getOfflineClientScript() {
     bookmark.setAttribute("aria-pressed", isMarked ? "true" : "false");
     bookmark.textContent = isMarked ? "★ Bookmarked" : "☆ Bookmark";
     bookmark.addEventListener("click", () => {
-      if (state.bookmarks.has(q.id)) state.bookmarks.delete(q.id);
-      else state.bookmarks.add(q.id);
-      render();
+      const nextMarked = !state.bookmarks.has(q.id);
+      if (nextMarked) state.bookmarks.add(q.id);
+      else state.bookmarks.delete(q.id);
+      bookmark.setAttribute("aria-pressed", nextMarked ? "true" : "false");
+      bookmark.textContent = nextMarked ? "★ Bookmarked" : "☆ Bookmark";
+      updateJumpButton(q);
+      if (state.bookmarksOnly) applyVisibility();
+      updateProgress();
     });
 
     top.append(kicker, bookmark);
@@ -1667,7 +1860,7 @@ function getOfflineClientScript() {
         input.disabled = locked || state.submitted;
         input.addEventListener("change", () => {
           state.answers.set(q.id, origIdx);
-          renderJumpNav();
+          updateJumpButton(q);
           updateProgress();
         });
 
@@ -1704,7 +1897,7 @@ function getOfflineClientScript() {
         input.disabled = locked || state.submitted;
         input.addEventListener("change", () => {
           state.answers.set(q.id, val);
-          renderJumpNav();
+          updateJumpButton(q);
           updateProgress();
         });
 
@@ -1742,7 +1935,7 @@ function getOfflineClientScript() {
           if (input.checked) next.add(origIdx);
           else next.delete(origIdx);
           state.answers.set(q.id, [...next]);
-          renderJumpNav();
+          updateJumpButton(q);
           updateProgress();
         });
 
@@ -1819,7 +2012,7 @@ function getOfflineClientScript() {
           const next = [...(state.answers.get(q.id) || pairs.map(() => ""))];
           next[pairIdx] = select.value === "" ? "" : Number(select.value);
           state.answers.set(q.id, next);
-          renderJumpNav();
+          updateJumpButton(q);
           updateProgress();
         });
 
@@ -1831,19 +2024,19 @@ function getOfflineClientScript() {
     } else if (q.type === "numeric") {
       const hint = document.createElement("p");
       hint.className = "writing-hint";
-      hint.textContent = q.hint ?? "Enter a numeric value (e.g. 121.6).";
+      hint.textContent = q.hint || "Enter a numeric value.";
       const input = document.createElement("input");
       input.type = "text";
       input.className = "numeric-answer";
       input.value = currentAns || "";
-      input.placeholder = "Enter your answer...";
+      input.placeholder = "Enter your answer";
       input.disabled = locked || state.submitted;
       if (locked || state.submitted) {
         input.classList.add(result && result.correct ? "correct" : "incorrect");
       }
       input.addEventListener("input", () => {
         state.answers.set(q.id, input.value);
-        renderJumpNav();
+        updateJumpButton(q);
         updateProgress();
       });
       card.append(hint, input);
@@ -1870,7 +2063,7 @@ function getOfflineClientScript() {
       area.disabled = locked || state.submitted;
       area.addEventListener("input", () => {
         state.answers.set(q.id, area.value);
-        renderJumpNav();
+        updateJumpButton(q);
         updateProgress();
       });
       card.append(area);
@@ -1932,7 +2125,11 @@ function getOfflineClientScript() {
           return;
         }
         state.revealed.add(q.id);
-        render();
+        const newCard = renderQuestionCard(q, idx);
+        card.replaceWith(newCard);
+        renderOfflineMath(newCard);
+        updateJumpButton(q);
+        updateProgress();
       });
       actions.append(checkBtn);
     }
@@ -2253,7 +2450,7 @@ function getOfflineClientScript() {
       const id = visible.target.dataset.id;
       if (id && id !== state.activeId) {
         state.activeId = id;
-        renderJumpNav();
+        refreshActiveJumpButtons();
       }
     }, { rootMargin: "-20% 0px -55% 0px", threshold: [0.15, 0.4, 0.7] });
 
@@ -2276,6 +2473,7 @@ function getOfflineClientScript() {
     }
 
     const frag = document.createDocumentFragment();
+    const mathTargets = [];
     let prevTopic = null;
 
     state.questions.forEach((q, idx) => {
@@ -2293,12 +2491,15 @@ function getOfflineClientScript() {
         frag.append(secHeading);
         prevTopic = q._displayTopic;
       }
-      frag.append(renderQuestionCard(q, idx));
+      const card = renderQuestionCard(q, idx);
+      frag.append(card);
+      if (!card.classList.contains("is-hidden")) mathTargets.push(card);
     });
 
     els.questionList.replaceChildren(frag);
     applyVisibility();
     observeQuestions();
+    scheduleOfflineMathBatch(mathTargets);
   }
 
   function startQuizAttempt() {
@@ -2685,12 +2886,100 @@ export function buildOfflineQuizHtml(bank) {
 </html>`;
 }
 
+async function resolveImageAsDataUrl(src, cache) {
+  if (!src || typeof src !== "string") return src;
+  const trimmed = src.trim();
+  if (!trimmed || /^data:image\//i.test(trimmed) || /^https?:\/\//i.test(trimmed)) return trimmed;
+  if (cache.has(trimmed)) return cache.get(trimmed);
+  try {
+    const response = await fetch(trimmed);
+    if (!response.ok) return trimmed;
+    const blob = await response.blob();
+    const dataUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : trimmed);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
+    cache.set(trimmed, dataUrl);
+    return dataUrl;
+  } catch {
+    return trimmed;
+  }
+}
+
+async function inlineImageField(value, cache) {
+  if (!value) return value;
+  if (Array.isArray(value)) {
+    return Promise.all(value.map((item) => inlineImageField(item, cache)));
+  }
+  if (typeof value === "string") {
+    return resolveImageAsDataUrl(value, cache);
+  }
+  if (typeof value === "object" && value.src) {
+    return { ...value, src: await resolveImageAsDataUrl(value.src, cache) };
+  }
+  return value;
+}
+
+async function inlineBankImages(bank) {
+  if (!bank || typeof bank !== "object") return bank;
+  const clone = JSON.parse(JSON.stringify(bank));
+  const cache = new Map();
+
+  if (clone.pinnedReferences) {
+    if (clone.pinnedReferences.image) {
+      clone.pinnedReferences.image = await inlineImageField(clone.pinnedReferences.image, cache);
+    }
+    if (clone.pinnedReferences.images) {
+      clone.pinnedReferences.images = await inlineImageField(clone.pinnedReferences.images, cache);
+    }
+  }
+
+  if (Array.isArray(clone.questions)) {
+    for (const q of clone.questions) {
+      if (!q || typeof q !== "object") continue;
+      if (q.image) q.image = await inlineImageField(q.image, cache);
+      if (q.images) q.images = await inlineImageField(q.images, cache);
+      if (q.explanationImages) q.explanationImages = await inlineImageField(q.explanationImages, cache);
+      if (q.modelAnswerImages) q.modelAnswerImages = await inlineImageField(q.modelAnswerImages, cache);
+      if (q.answerImages) q.answerImages = await inlineImageField(q.answerImages, cache);
+      if (Array.isArray(q.choices)) {
+        q.choices = await Promise.all(q.choices.map(async (c) => {
+          if (c && typeof c === "object") {
+            const next = { ...c };
+            if (next.image) next.image = await inlineImageField(next.image, cache);
+            if (next.images) next.images = await inlineImageField(next.images, cache);
+            return next;
+          }
+          return c;
+        }));
+      }
+      if (Array.isArray(q.pairs)) {
+        q.pairs = await Promise.all(q.pairs.map(async (p) => {
+          if (!p || typeof p !== "object") return p;
+          const next = { ...p };
+          if (next.left && typeof next.left === "object" && next.left.image) {
+            next.left = { ...next.left, image: await inlineImageField(next.left.image, cache) };
+          }
+          if (next.right && typeof next.right === "object" && next.right.image) {
+            next.right = { ...next.right, image: await inlineImageField(next.right.image, cache) };
+          }
+          return next;
+        }));
+      }
+    }
+  }
+  return clone;
+}
+
 /**
  * Builds the offline quiz HTML and triggers a browser download.
  * @param {object} bank - Question bank object
  */
-export function downloadOfflineQuizHtml(bank) {
-  const html = buildOfflineQuizHtml(bank);
+export async function downloadOfflineQuizHtml(bank) {
+  const preparedBank = await inlineBankImages(bank);
+  const html = buildOfflineQuizHtml(preparedBank);
   const blob = new Blob([html], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const safeTitle = (bank?.title || "question-bank")

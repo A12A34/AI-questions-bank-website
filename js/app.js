@@ -677,6 +677,8 @@ function appendImages(host, value, className = "question-images") {
   host.append(wrap);
 }
 
+let mathBatchToken = 0;
+
 function renderMath(host) {
   if (!host || typeof window.renderMathInElement !== "function") return;
   try {
@@ -692,6 +694,26 @@ function renderMath(host) {
   } catch {
     // Ignore math rendering errors so the rest of the UI stays responsive.
   }
+}
+
+function scheduleMathBatch(elements) {
+  mathBatchToken += 1;
+  const token = mathBatchToken;
+  if (!elements.length || typeof window.renderMathInElement !== "function") return;
+  let cursor = 0;
+  const CHUNK_SIZE = 8;
+  function step() {
+    if (token !== mathBatchToken) return;
+    const end = Math.min(cursor + CHUNK_SIZE, elements.length);
+    for (let i = cursor; i < end; i += 1) {
+      if (elements[i].isConnected) renderMath(elements[i]);
+    }
+    cursor = end;
+    if (cursor < elements.length) {
+      requestAnimationFrame(step);
+    }
+  }
+  requestAnimationFrame(step);
 }
 
 function renderPinnedReference(bank) {
@@ -1407,9 +1429,9 @@ function deleteFolder(name) {
   renderHome();
 }
 
-function exportCurrentBank() {
+async function exportCurrentBank() {
   if (!state.bank) return;
-  downloadOfflineQuizHtml(state.bank);
+  await downloadOfflineQuizHtml(state.bank);
 }
 
 async function openBank(meta) {
@@ -2015,12 +2037,58 @@ function userAnswer(question) {
 
 function setUserAnswer(question, value) {
   state.answers[question.id] = value;
-  updateJumpNav();
+  const button = jumpButtons.get(question.id);
+  if (button) button.className = jumpClass(question);
   updateProgress();
 }
 
 function isAnswered(question) {
   return gradeQuestion(question).answered;
+}
+
+const SUPERSCRIPT_DIGITS = {
+  "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+  "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
+  "⁺": "+", "⁻": "-",
+};
+
+function parseNumericAnswer(value) {
+  let s = String(value ?? "").trim();
+  if (!s) return NaN;
+  s = s.replace(/[\u2212\u2013\u2014]/g, "-");
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, (run) => "^" + [...run].map((ch) => SUPERSCRIPT_DIGITS[ch] ?? "").join(""));
+  s = s.replace(/(\d),(?=\d{3}(?:\D|$))/g, "$1");
+
+  const sciMatch = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))\s*(?:[×x*]|\u00d7)\s*10\s*\^\s*([+-]?\d+)(?:\s|$|[a-zA-Z%°])/i);
+  if (sciMatch) {
+    const val = Number(`${sciMatch[1]}e${sciMatch[2]}`);
+    return Number.isFinite(val) ? val : NaN;
+  }
+
+  const powMatch = s.match(/^([+-]?)10\s*\^\s*([+-]?\d+)(?:\s|$|[a-zA-Z%°])/i);
+  if (powMatch) {
+    const val = Number(`${powMatch[1] === "-" ? "-1" : "1"}e${powMatch[2]}`);
+    return Number.isFinite(val) ? val : NaN;
+  }
+
+  const numMatch = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(?:\s|$|[a-zA-Z%°])/i);
+  if (numMatch) {
+    const val = Number(numMatch[1]);
+    return Number.isFinite(val) ? val : NaN;
+  }
+
+  const fallback = Number(s);
+  return Number.isFinite(fallback) ? fallback : NaN;
+}
+
+function numericValuesMatch(num, target) {
+  if (!Number.isFinite(num) || !Number.isFinite(target)) return false;
+  if (target === 0) return Math.abs(num) < 1e-9;
+  const absTarget = Math.abs(target);
+  if (absTarget < 0.01 || absTarget >= 1000) {
+    return Math.abs(num - target) / absTarget <= 1e-3 + 1e-12;
+  }
+  return Math.abs(num - target) <= 1e-3 + 1e-9;
 }
 
 function gradeQuestion(question) {
@@ -2046,11 +2114,8 @@ function gradeQuestion(question) {
     const accepted = (question.acceptedAnswers ?? [question.answer]).map(String);
     const textMatch = accepted.some((a) => a.trim().toLowerCase() === raw.toLowerCase());
     if (textMatch) return { scored: true, correct: true, answered: true };
-    const num = parseFloat(raw);
-    const numMatch = !isNaN(num) && accepted.some((a) => {
-      const target = parseFloat(a);
-      return !isNaN(target) && Math.abs(num - target) < 1e-3;
-    });
+    const num = parseNumericAnswer(raw);
+    const numMatch = Number.isFinite(num) && accepted.some((a) => numericValuesMatch(num, parseNumericAnswer(a)));
     return { scored: true, correct: numMatch, answered: true };
   }
   if (answer === undefined || answer === null || (Array.isArray(answer) && answer.some((item) => item === null || item === undefined || item === ""))) {
@@ -2275,6 +2340,8 @@ function renderQuiz() {
     });
   }
 
+  const fragment = document.createDocumentFragment();
+  const mathTargets = [];
   let previousTopic = null;
   questions.forEach((question, index) => {
     const actualIndex = state.mode === "timed"
@@ -2291,18 +2358,20 @@ function renderQuiz() {
       const topicCount = topicTotals.get(question._displayTopic) || 0;
       countSpan.textContent = `${topicCount} ${topicCount === 1 ? "question" : "questions"}`;
       heading.append(titleSpan, countSpan);
-      els.list.append(heading);
+      fragment.append(heading);
       previousTopic = question._displayTopic;
     }
     const article = document.createElement("article");
     article.className = "card question-card";
     article.id = `question-${question.id}`;
     article.dataset.id = question.id;
-    if (!matchesQuestionFilter(question)) {
+    const isHidden = !matchesQuestionFilter(question);
+    if (isHidden) {
       article.classList.add("is-hidden");
     }
-    renderQuestionCard(article, question, actualIndex);
-    els.list.append(article);
+    renderQuestionCard(article, question, actualIndex, { skipMath: true });
+    fragment.append(article);
+    if (!isHidden) mathTargets.push(article);
   });
   if (state.searchTargetId && !state.questions.some((question) => question.id === state.searchTargetId)) {
     const rawQuestion = state.bankMeta?.uniqueQuestions.find((question) => question.id === state.searchTargetId);
@@ -2310,17 +2379,20 @@ function renderQuiz() {
       const notice = document.createElement("p");
       notice.className = "search-preview-note";
       notice.textContent = "This question is outside the selected quiz filters. It is shown as a preview and is not included in this attempt's score.";
-      els.list.append(notice);
+      fragment.append(notice);
       const preview = document.createElement("article");
       preview.className = "card question-card search-preview";
       preview.id = `question-${rawQuestion.id}`;
       preview.dataset.id = rawQuestion.id;
-      renderQuestionCard(preview, prepareQuestion(rawQuestion, false), -1);
-      els.list.append(preview);
+      renderQuestionCard(preview, prepareQuestion(rawQuestion, false), -1, { skipMath: true });
+      fragment.append(preview);
+      mathTargets.push(preview);
     }
   }
+  els.list.append(fragment);
   applyVisibility();
   observeQuestions();
+  scheduleMathBatch(mathTargets);
   if (state.mode === "timed" && !state.submitted) {
     els.btnNextTimed.textContent = state.timedIndex >= visible.length - 1 ? "Finish" : "Next question";
     startTimedTimer();
@@ -2330,9 +2402,9 @@ function renderQuiz() {
 
 
 
-function renderQuestionCard(article, question, index) {
+function renderQuestionCard(article, question, index, options = {}) {
   article.innerHTML = "";
-  const questionIndex = state.questions.findIndex((item) => item.id === question.id);
+  const questionIndex = index >= 0 ? index : state.questions.findIndex((item) => item.id === question.id);
   const isPreview = questionIndex < 0;
   const locked = questionIsLocked(question);
   const result = !isPreview && (locked || state.submitted) && state.retryingQuestionId !== question.id ? gradeQuestion(question) : null;
@@ -2426,7 +2498,7 @@ function renderQuestionCard(article, question, index) {
   }
   actions.append(feedback);
   article.append(actions);
-  renderMath(article);
+  if (!options.skipMath) renderMath(article);
 }
 
 function renderReading(host, question) {
@@ -2653,12 +2725,12 @@ function renderWriting(host, question, locked) {
 function renderNumeric(host, question, locked, result) {
   const hint = document.createElement("p");
   hint.className = "writing-hint";
-  hint.textContent = question.hint ?? "Enter a numeric value (e.g. 121.6).";
+  hint.textContent = question.hint || "Enter a numeric value.";
   const input = document.createElement("input");
   input.type = "text";
   input.className = "numeric-answer";
   input.value = userAnswer(question) ?? "";
-  input.placeholder = "Enter your answer...";
+  input.placeholder = "Enter your answer";
   input.disabled = questionInputsLocked(question, locked);
   input.addEventListener("input", () => setUserAnswer(question, input.value));
   host.append(hint, input);
@@ -2697,14 +2769,24 @@ function renderCode(host, question, locked, result) {
 }
 
 function toggleBookmark(id) {
-  if (state.bookmarks.has(id)) state.bookmarks.delete(id);
-  else state.bookmarks.add(id);
+  const marked = !state.bookmarks.has(id);
+  if (marked) state.bookmarks.add(id);
+  else state.bookmarks.delete(id);
   saveBookmarks();
-  const question = state.questions.find((item) => item.id === id);
-  const index = state.questions.findIndex((item) => item.id === id);
   const article = document.getElementById(`question-${id}`);
-  if (question && article) renderQuestionCard(article, question, index);
-  applyVisibility();
+  const bookmarkBtn = article?.querySelector(".bookmark-btn");
+  if (bookmarkBtn) {
+    bookmarkBtn.setAttribute("aria-pressed", marked ? "true" : "false");
+    bookmarkBtn.textContent = marked ? "★ Bookmarked" : "☆ Bookmark";
+  }
+  const question = state.questions.find((item) => item.id === id);
+  const jumpBtn = jumpButtons.get(id);
+  if (jumpBtn && question) {
+    jumpBtn.className = jumpClass(question);
+    const index = state.questions.indexOf(question);
+    jumpBtn.title = marked ? `Question ${index + 1} (bookmarked)` : `Question ${index + 1}`;
+  }
+  if (state.bookmarksOnly) applyVisibility();
   updateProgress();
 }
 
