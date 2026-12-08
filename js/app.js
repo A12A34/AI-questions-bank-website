@@ -33,7 +33,7 @@ const TYPE_LABELS = {
 const TYPE_ORDER = ["mcq", "coding", "tf", "multi", "numeric", "match", "fill", "writing", "essay", "reading"];
 
 const ARABIC_RE = /[\u0600-\u06FF]/;
-const SUBJECT_FOLDERS = ["ML", "DL", "IoT", "Arabic", "Islamic Studies", "Math", "Biology", "GRD", "phyisics", "chemistry", "history"];
+const SUBJECT_FOLDERS = ["Machine Learning", "Deep Learning", "Internet of Things", "Arabic", "Islamic Studies", "Mathematics", "Biology", "Software Engineering", "Physics", "Chemistry", "History"];
 const DEFAULT_FOLDER_PERMISSION = "public";
 const FEEDBACK_CATEGORIES = {
   bug: "Bug or error",
@@ -230,6 +230,23 @@ function readStored(key, fallback) {
   }
 }
 
+const SUBJECT_ALIASES = {
+  ML: "Machine Learning",
+  DL: "Deep Learning",
+  IoT: "Internet of Things",
+  Math: "Mathematics",
+  GRD: "Software Engineering",
+  phyisics: "Physics",
+  physics: "Physics",
+  chemistry: "Chemistry",
+  history: "History",
+};
+
+function normalizeSubjectName(name) {
+  const trimmed = String(name || "").trim();
+  return SUBJECT_ALIASES[trimmed] || trimmed;
+}
+
 function loadFolderConfig() {
   const defaults = SUBJECT_FOLDERS.map((name) => ({ name, permission: DEFAULT_FOLDER_PERMISSION }));
   try {
@@ -238,11 +255,25 @@ function loadFolderConfig() {
     const saved = JSON.parse(raw);
     const folders = Array.isArray(saved) ? saved : saved.folders;
     if (!Array.isArray(folders)) return defaults;
-    const valid = folders.filter((folder) => folder && typeof folder.name === "string" && folder.name.trim());
-    if (!valid.some((folder) => folder.name === "history")) {
-      valid.push({ name: "history", permission: DEFAULT_FOLDER_PERMISSION });
+    const seen = new Set();
+    const valid = [];
+    for (const folder of folders) {
+      if (!folder || typeof folder.name !== "string" || !folder.name.trim()) continue;
+      const name = normalizeSubjectName(folder.name);
+      if (seen.has(name)) continue;
+      seen.add(name);
+      valid.push({ ...folder, name });
     }
-    state.folderAssignments = saved.assignments && typeof saved.assignments === "object" ? saved.assignments : {};
+    for (const name of SUBJECT_FOLDERS) {
+      if (!seen.has(name)) {
+        seen.add(name);
+        valid.push({ name, permission: DEFAULT_FOLDER_PERMISSION });
+      }
+    }
+    const rawAssignments = saved.assignments && typeof saved.assignments === "object" ? saved.assignments : {};
+    state.folderAssignments = Object.fromEntries(
+      Object.entries(rawAssignments).map(([id, name]) => [id, normalizeSubjectName(name)])
+    );
     return valid.length ? valid : defaults;
   } catch {
     return defaults;
@@ -261,9 +292,9 @@ function visibleFolders() {
 }
 
 function folderForBank(bank) {
-  const assignedName = state.folderAssignments[bank.id] || bank.subject;
+  const assignedName = normalizeSubjectName(state.folderAssignments[bank.id] || bank.subject);
   const configured = state.folders.find((folder) => folder.name === assignedName);
-  return configured ? configured.name : "GRD";
+  return configured ? configured.name : (assignedName || "Software Engineering");
 }
 
 function folderNames() {
@@ -646,6 +677,23 @@ function appendImages(host, value, className = "question-images") {
   host.append(wrap);
 }
 
+function renderMath(host) {
+  if (!host || typeof window.renderMathInElement !== "function") return;
+  try {
+    window.renderMathInElement(host, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\[", right: "\\]", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\\(", right: "\\)", display: false },
+      ],
+      throwOnError: false,
+    });
+  } catch {
+    // Ignore math rendering errors so the rest of the UI stays responsive.
+  }
+}
+
 function renderPinnedReference(bank) {
   const reference = bank?.pinnedReferences;
   if (!els.pinnedReference || !els.pinnedReferenceContent) return;
@@ -689,6 +737,7 @@ function renderPinnedReference(bank) {
   });
 
   els.pinnedReference.hidden = !els.pinnedReferenceContent.childElementCount;
+  renderMath(els.pinnedReferenceContent);
 }
 
 function appendContent(host, value, imageClass = "question-images") {
@@ -2377,6 +2426,7 @@ function renderQuestionCard(article, question, index) {
   }
   actions.append(feedback);
   article.append(actions);
+  renderMath(article);
 }
 
 function renderReading(host, question) {

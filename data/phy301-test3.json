@@ -1,0 +1,470 @@
+{
+  "id": "phy301-test3",
+  "title": "PHY301 Test 3",
+  "description": "Nuclear physics, radioactive decay, binding energy, fission, fusion, and conservation laws (33 questions).",
+  "pinnedReferences": {
+    "text": "Important Formulas to Memorise\n\nNuclear structure\nMass number:\n\\[A = Z + N\\]\n\nNuclear radius:\n\\[R = R_0 A^{1/3}\\]\n\nMass defect:\n\\[\\Delta m = Z m({}^{1}\\text{H}) + N m_n - m(\\text{atom})\\]\n\nBinding energy:\n\\[E_b = \\Delta m \\times 931.5\\text{ MeV}\\]\n\nBinding energy per nucleon:\n\\[\\frac{E_b}{A}\\]\n\nNeutron separation energy:\n\\[S_n = [m(A-1) + m_n - m(A)] \\times 931.5\\]\n\nRadioactive decay\nDecay law:\n\\[N = N_0 e^{-\\lambda t}\\]\n\nHalf-life:\n\\[T_{1/2} = \\frac{0.693}{\\lambda}\\]\n\nDecay constant:\n\\[\\lambda = \\frac{0.693}{T_{1/2}}\\]\n\nActivity:\n\\[R = \\lambda N\\]\n\nMean lifetime:\n\\[\\tau = \\frac{1}{\\lambda} = 1.44 T_{1/2}\\]\n\nRemaining nuclei after n half-lives:\n\\[N = N_0 \\left(\\frac{1}{2}\\right)^n\\]\n\nNumber of half-lives:\n\\[n = \\frac{t}{T_{1/2}}\\]\n\nAge using activity:\n\\[t = \\frac{T_{1/2}}{0.693} \\ln\\left(\\frac{R_0}{R}\\right)\\]\n\nNuclear transformations\nGamma photon energy:\n\\[E = hf\\]\n\nGamma wavelength:\n\\[\\lambda(\\text{nm}) = \\frac{1240}{E(\\text{eV})}\\]\n\nQ value:\n\\[Q = (m_{\\text{initial}} - m_{\\text{final}})c^2\\]\n\nThreshold kinetic energy:\n\\[K_{\\text{th}} = -Q\\left(1 + \\frac{m_a}{m_X}\\right)\\]\n\nMass-energy equivalence:\n\\[E = mc^2\\]\n\nMass lost per second by a star:\n\\[\\frac{\\Delta m}{\\Delta t} = \\frac{P}{c^2}\\]\n\nImportant Constants and Values\n• 1 u = \\(1.66054 \\times 10^{-27}\\) kg = 931.5 MeV/c²\n• Proton mass (hydrogen atom): 1.007825 u\n• Neutron mass: 1.008665 u\n• Helium-4 atomic mass: 4.002603 u\n• Electron mass: 0.000549 u = 0.511 MeV/c²\n• Avogadro's number: \\(6.022 \\times 10^{23}\\text{ mol}^{-1}\\)\n• Speed of light: \\(3.00 \\times 10^8\\text{ m/s}\\)\n• Planck's constant: \\(6.626 \\times 10^{-34}\\text{ J s}\\)\n• Reduced Planck's constant: \\(1.055 \\times 10^{-34}\\text{ J s}\\)\n• \\(\\hbar c = 197.3\\text{ MeV fm}\\)\n• \\(ke^2 = 1.44\\text{ MeV fm}\\)\n• Nuclear magneton: \\(5.051 \\times 10^{-27}\\text{ J/T}\\)\n• 1 MeV = \\(1.602 \\times 10^{-13}\\) J\n• 1 fm = \\(10^{-15}\\) m\n• 1 year = \\(3.156 \\times 10^7\\) seconds\n• 1 Bq = 1 decay/s\n• 1 Ci = \\(3.7 \\times 10^{10}\\) Bq"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Nuclear Magic Numbers",
+      "prompt": "Which of these is a magic number?",
+      "choices": [
+        "40",
+        "20",
+        "30",
+        "100"
+      ],
+      "answer": 1,
+      "explanation": "The nuclear magic numbers representing completely filled proton or neutron shells are $2, 8, 20, 28, 50, 82,$ and $126$."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Atomic Structure & Notation",
+      "prompt": "The atomic number $Z$ is the number of:",
+      "choices": [
+        "Electrons and neutrons",
+        "Nucleons",
+        "Neutrons",
+        "Protons"
+      ],
+      "answer": 3,
+      "explanation": "The atomic number $Z$ defines an element by the number of protons in its nucleus."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Properties of Ionizing Radiation",
+      "prompt": "Which radiation is stopped by a sheet of paper?",
+      "choices": [
+        "$\\beta$",
+        "$\\alpha$",
+        "None",
+        "$\\gamma$"
+      ],
+      "answer": 1,
+      "explanation": "Alpha ($\\alpha$) particles are relatively massive and carry a $+2e$ charge, causing them to lose energy rapidly through ionization; a single sheet of paper stops them."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Half-Life Calculations",
+      "prompt": "A sample has a half-life of 2 hours. What fraction remains after 4 hours?",
+      "choices": [
+        "0",
+        "$1/4$",
+        "$1/8$",
+        "$1/2$"
+      ],
+      "answer": 1,
+      "explanation": "Two half-lives pass in 4 hours ($n = \\frac{4}{2} = 2$). The remaining fraction is $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Stellar Nuclear Fusion",
+      "prompt": "The Sun produces its energy by:",
+      "choices": [
+        "Chemical reactions",
+        "Nuclear fusion of hydrogen into helium",
+        "Burning coal",
+        "Nuclear fission of uranium"
+      ],
+      "answer": 1,
+      "explanation": "Deep in the Sun's core, high temperatures and pressures fuse hydrogen nuclei ($^1\\text{H}$) into helium ($^4\\text{He}$) via the proton–proton chain, releasing vast energy."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Definition of Half-Life",
+      "prompt": "The half-life is the time for:",
+      "choices": [
+        "One nucleus to decay",
+        "The mass to double",
+        "All the nuclei to decay",
+        "Half of the nuclei to decay"
+      ],
+      "answer": 3,
+      "explanation": "By definition, half-life ($T_{1/2}$) is the time required for $50\\%$ of the radioactive nuclei in a sample to decay."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Nature of Alpha Radiation",
+      "prompt": "An $\\alpha$ particle is a:",
+      "choices": [
+        "Photon",
+        "Helium-4 nucleus",
+        "Fast electron",
+        "Neutron"
+      ],
+      "answer": 1,
+      "explanation": "An alpha particle ($^4_2\\text{He}$) consists of 2 protons and 2 neutrons bound together, which is identical to a helium-4 nucleus."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Alpha Decay Conservation Laws",
+      "prompt": "In $\\alpha$ decay, the mass number $A$:",
+      "choices": [
+        "Decreases by 4",
+        "Increases by 1",
+        "Decreases by 2",
+        "Does not change"
+      ],
+      "answer": 0,
+      "explanation": "Emitting an alpha particle ($^4_2\\text{He}$) removes 4 nucleons (2 protons + 2 neutrons) from the parent nucleus, reducing $A$ by 4."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Isotopes & Atomic Structure",
+      "prompt": "Isotopes of an element have the same number of:",
+      "choices": [
+        "Protons",
+        "Neutrons",
+        "Mass number",
+        "Nucleons"
+      ],
+      "answer": 0,
+      "explanation": "Isotopes belong to the same chemical element, so they share the same proton count ($Z$) while differing in neutron count ($N$) and mass number ($A$)."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Units of Radioactivity",
+      "prompt": "The activity of a radioactive sample is measured in:",
+      "choices": [
+        "Becquerel ($\\text{Bq}$)",
+        "Joule ($\\text{J}$)",
+        "Newton ($\\text{N}$)",
+        "Tesla ($\\text{T}$)"
+      ],
+      "answer": 0,
+      "explanation": "The SI unit for radioactive decay rate (activity) is the becquerel ($1\\text{ Bq} = 1\\text{ decay/second}$)."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Beta-Minus Decay Mechanism",
+      "prompt": "In $\\beta^-$ decay:",
+      "choices": [
+        "A neutron changes into a proton",
+        "$A$ decreases by 4",
+        "An $\\alpha$ particle is emitted",
+        "A proton changes into a neutron"
+      ],
+      "answer": 0,
+      "explanation": "In $\\beta^-$ decay, a neutron converts into a proton while emitting an electron and an antineutrino ($n \\rightarrow p + e^- + \\bar{\\nu}_e$)."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Mass Defect & Binding Energy",
+      "prompt": "The mass of a nucleus is __ the total mass of its separate protons and neutrons.",
+      "choices": [
+        "Double",
+        "Equal to",
+        "Greater than",
+        "Less than"
+      ],
+      "answer": 3,
+      "explanation": "The missing mass (mass defect $\\Delta m$) is converted into nuclear binding energy ($E = \\Delta m c^2$) when nucleons bind together, making the intact nucleus lighter than its separate parts."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Radioactive Decay Equations",
+      "prompt": "Complete the following nuclear equation: $^{226}_{88}\\text{Ra} \\rightarrow ^{222}_{86}\\text{Rn} + \\text{____}$",
+      "choices": [
+        "$\\gamma$",
+        "$^1_0\\text{n}$",
+        "$^4_2\\text{He}$",
+        "$^0_{-1}\\text{e}$"
+      ],
+      "answer": 2,
+      "explanation": "Conserving mass number ($226 - 222 = 4$) and atomic number ($88 - 86 = 2$) identifies the emitted particle as an alpha particle ($^4_2\\text{He}$)."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Nuclear Binding Energy Curve",
+      "prompt": "Which nucleus is the most tightly bound (highest binding energy per nucleon)?",
+      "choices": [
+        "$^{56}\\text{Fe}$",
+        "$^{238}\\text{U}$",
+        "$^4\\text{He}$",
+        "$^2\\text{H}$"
+      ],
+      "answer": 0,
+      "explanation": "Iron-56 ($^{56}\\text{Fe}$) sits at the peak of the binding energy per nucleon curve ($\\approx 8.79\\text{ MeV}$ per nucleon), making it one of the most stable nuclei."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Fundamental Nuclear Forces",
+      "prompt": "The force that holds the nucleus together is the:",
+      "choices": [
+        "Gravitational force",
+        "Strong nuclear force",
+        "Magnetic force",
+        "Electric force"
+      ],
+      "answer": 1,
+      "explanation": "The short-range strong nuclear force overcomes the electrostatic repulsion between positively charged protons to bind nucleons together."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Properties of Ionizing Radiation",
+      "prompt": "Which radiation has no charge?",
+      "choices": [
+        "$\\alpha$",
+        "$\\beta^-$",
+        "$\\beta^+$",
+        "$\\gamma$"
+      ],
+      "answer": 3,
+      "explanation": "Gamma rays are high-energy electromagnetic photons with zero mass and zero electric charge."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Nuclear Fission",
+      "prompt": "In nuclear fission:",
+      "choices": [
+        "A heavy nucleus splits into two smaller nuclei",
+        "Two light nuclei join together",
+        "Only $\\gamma$ rays are emitted",
+        "An electron is captured"
+      ],
+      "answer": 0,
+      "explanation": "Fission occurs when a heavy unstable nucleus splits into two lighter daughter nuclei, releasing energy and free neutrons."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Nuclear Reactors",
+      "prompt": "In a nuclear reactor, the control rods:",
+      "choices": [
+        "Absorb neutrons to control the chain reaction",
+        "Produce the fuel",
+        "Slow down the neutrons",
+        "Carry heat away"
+      ],
+      "answer": 0,
+      "explanation": "Control rods absorb excess neutrons to regulate the fission chain reaction rate."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Nuclear Composition",
+      "prompt": "How many neutrons are in $^{14}_6\\text{C}$?",
+      "choices": [
+        "14",
+        "6",
+        "20",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "Neutron count is $N = A - Z = 14 - 6 = 8$."
+    },
+    {
+      "id": "q20",
+      "type": "tf",
+      "topic": "Nuclear Magic Numbers (Doubly Magic)",
+      "prompt": "$^{40}\\text{Ca}$ and $^{208}\\text{Pb}$ are both doubly magic nuclei.",
+      "answer": true,
+      "explanation": "$^{40}_{20}\\text{Ca}$ has 20 protons and 20 neutrons, and $^{208}_{82}\\text{Pb}$ has 82 protons and 126 neutrons. Since 20, 82, and 126 are all magic numbers, both nuclei are doubly magic."
+    },
+    {
+      "id": "q21",
+      "type": "tf",
+      "topic": "Beta Decay Conservation Laws",
+      "prompt": "In beta decay, the $A$ value of a nucleus changes by $-2$.",
+      "answer": false,
+      "explanation": "A neutron turns into a proton (or vice versa), leaving the total nucleon count $A$ unchanged ($\\Delta A = 0$)."
+    },
+    {
+      "id": "q22",
+      "type": "tf",
+      "topic": "Fundamental Forces & Neutrinos",
+      "prompt": "The neutrino interacts through the strong force.",
+      "answer": false,
+      "explanation": "Neutrinos are leptons that interact only via the weak nuclear force and gravity, never the strong force."
+    },
+    {
+      "id": "q23",
+      "type": "tf",
+      "topic": "Nuclear Gamma Emission",
+      "prompt": "Each nuclide emits its own characteristic set of $\\gamma$-ray energies.",
+      "answer": true,
+      "explanation": "Nuclei have discrete, quantized energy states unique to each nuclide, producing a characteristic $\\gamma$-ray emission spectrum."
+    },
+    {
+      "id": "q24",
+      "type": "tf",
+      "topic": "Nuclear Density",
+      "prompt": "Adding more nucleons to a nucleus makes it denser.",
+      "answer": false,
+      "explanation": "Nuclear volume scales linearly with mass number ($V \\propto R^3 \\propto A$), so nuclear density ($\\rho = \\frac{\\text{mass}}{\\text{volume}} \\propto \\frac{A}{A}$) remains nearly constant ($\\approx 2.3 \\times 10^{17}\\text{ kg/m}^3$) regardless of size."
+    },
+    {
+      "id": "q25",
+      "type": "match",
+      "topic": "Nuclear Binding Energy & Reactions",
+      "prompt": "Match each process with the correct option.",
+      "pairs": [
+        {
+          "left": "Fissile material used in nuclear reactors",
+          "right": "²³⁵U"
+        },
+        {
+          "left": "Atom with highest binding energy per nucleon",
+          "right": "⁵⁶Fe"
+        },
+        {
+          "left": "Proton–proton chain ($4\\,^1\\text{H} \\rightarrow ^4\\text{He}$)",
+          "right": "Fusion Reaction"
+        }
+      ],
+      "explanation": "$^{235}\\text{U}$ undergoes induced fission in reactors, $^{56}\\text{Fe}$ has the maximum binding energy per nucleon, and converting $4\\,^1\\text{H}$ into $^4\\text{He}$ is stellar fusion."
+    },
+    {
+      "id": "q26",
+      "type": "match",
+      "topic": "Decay Modes & Atomic Number (ΔZ)",
+      "prompt": "Match the decay mode with changes in atomic number ($\\Delta Z$).",
+      "pairs": [
+        {
+          "left": "Beta-minus ($\\beta^-$)",
+          "right": "ΔZ = +1"
+        },
+        {
+          "left": "Alpha ($\\alpha$)",
+          "right": "ΔZ = -2"
+        },
+        {
+          "left": "Beta-plus ($\\beta^+$)",
+          "right": "ΔZ = -1"
+        },
+        {
+          "left": "Gamma ($\\gamma$)",
+          "right": "ΔZ = 0"
+        }
+      ],
+      "explanation": "$\\beta^-$ gains a proton ($+1$), $\\alpha$ loses 2 protons ($-2$), $\\beta^+$ loses a proton ($-1$), and $\\gamma$ keeps the same proton count ($0$)."
+    },
+    {
+      "id": "q27",
+      "type": "match",
+      "topic": "Modes of Radioactive Decay",
+      "prompt": "Match each nucleus with how it decays.",
+      "pairs": [
+        {
+          "left": "$^{14}\\text{C}$ (too many neutrons)",
+          "right": "β⁻ decay"
+        },
+        {
+          "left": "$^{60}\\text{Ni}^*$ (excited state)",
+          "right": "γ decay"
+        },
+        {
+          "left": "$^{226}\\text{Ra}$ (too heavy)",
+          "right": "α decay"
+        },
+        {
+          "left": "$^{11}\\text{C}$ (too few neutrons)",
+          "right": "β⁺ decay"
+        }
+      ],
+      "distractors": [
+        "fission"
+      ],
+      "explanation": "Excess neutrons undergo $\\beta^-$ decay; excess protons undergo $\\beta^+$ decay; heavy nuclei emit $\\alpha$ particles; excited states emit $\\gamma$ rays."
+    },
+    {
+      "id": "q28",
+      "type": "numeric",
+      "topic": "Nuclear Reactions & Q-Value",
+      "prompt": "Find Q for $^2\\text{H} + ^3\\text{H} \\rightarrow ^4\\text{He} + \\text{n}$ in MeV. Given: $m(^2\\text{H}) = 2.014102\\text{ u}$, $m(^3\\text{H}) = 3.016049\\text{ u}$, $m(^4\\text{He}) = 4.002603\\text{ u}$, $m(\\text{n}) = 1.008665\\text{ u}$, $1\\text{ u} = 931.5\\text{ MeV}$.",
+      "hint": "Enter a numeric value in MeV (e.g. 17.59).",
+      "answer": "17.59",
+      "acceptedAnswers": [
+        "17.59",
+        "17.5895",
+        "17.5895145"
+      ],
+      "answerText": "17.59 MeV (or 17.5895 MeV)",
+      "explanation": "1. Reactants mass: $2.014102 + 3.016049 = 5.030151\\text{ u}$\n2. Products mass: $4.002603 + 1.008665 = 5.011268\\text{ u}$\n3. Mass defect: $\\Delta m = 5.030151 - 5.011268 = 0.018883\\text{ u}$\n4. Energy: $Q = 0.018883 \\times 931.5 = 17.5895\\text{ MeV} \\approx 17.59\\text{ MeV}$"
+    },
+    {
+      "id": "q29",
+      "type": "numeric",
+      "topic": "Mass–Energy Equivalence (E = mc²)",
+      "prompt": "The Sun radiates $3.8 \\times 10^{26}\\text{ W}$. Find the mass it loses each second, in units of $10^9\\text{ kg}$. ($c = 3.0 \\times 10^8\\text{ m/s}$)",
+      "hint": "Enter a numeric value in units of 10^9 kg (e.g. 4.22).",
+      "answer": "4.22",
+      "acceptedAnswers": [
+        "4.22"
+      ],
+      "answerText": "4.22",
+      "explanation": "1. $\\frac{\\Delta m}{\\Delta t} = \\frac{P}{c^2} = \\frac{3.8 \\times 10^{26}}{(3.0 \\times 10^8)^2} = \\frac{3.8 \\times 10^{26}}{9.0 \\times 10^{16}} \\approx 4.22 \\times 10^9\\text{ kg/s}$\n2. Expressed in units of $10^9\\text{ kg}$, the value is 4.22."
+    },
+    {
+      "id": "q30",
+      "type": "numeric",
+      "topic": "Binding Energy per Nucleon",
+      "prompt": "Find the binding energy per nucleon of $^{56}\\text{Fe}$ in MeV. Given: $m(^{56}\\text{Fe}) = 55.934937\\text{ u}$, $m(^1\\text{H}) = 1.007825\\text{ u}$, $m_n = 1.008665\\text{ u}$, $1\\text{ u} = 931.5\\text{ MeV}$.",
+      "hint": "Enter a numeric value in MeV (e.g. 8.79).",
+      "answer": "8.79",
+      "acceptedAnswers": [
+        "8.79",
+        "8.790",
+        "8.7904"
+      ],
+      "answerText": "8.79 MeV (or 8.790 MeV)",
+      "explanation": "1. Nucleon count for $^{56}_{26}\\text{Fe}$: $26\\text{ protons}$ and $30\\text{ neutrons}$.\n2. Total separate mass: $(26 \\times 1.007825) + (30 \\times 1.008665) = 56.4634\\text{ u}$\n3. Mass defect: $\\Delta m = 56.4634 - 55.934937 = 0.528463\\text{ u}$\n4. Total binding energy: $BE = 0.528463 \\times 931.5 = 492.2633\\text{ MeV}$\n5. Per nucleon: $\\frac{492.2633}{56} = 8.7904\\text{ MeV} \\approx 8.79\\text{ MeV}$"
+    },
+    {
+      "id": "q31",
+      "type": "numeric",
+      "topic": "Nuclear Radius",
+      "prompt": "Find the radius of the $^{238}\\text{U}$ nucleus in fm. ($R = R_0 A^{1/3}$, $R_0 = 1.2\\text{ fm}$)",
+      "hint": "Enter a numeric value in fm (e.g. 7.44).",
+      "answer": "7.44",
+      "acceptedAnswers": [
+        "7.44",
+        "7.4",
+        "7.4366"
+      ],
+      "answerText": "7.44 fm (or 7.4 fm)",
+      "explanation": "$$R = 1.2 \\times 238^{1/3} = 1.2 \\times 6.19715 = 7.4366\\text{ fm} \\approx 7.44\\text{ fm}$$"
+    },
+    {
+      "id": "q32",
+      "type": "numeric",
+      "topic": "Nuclear Fission Energy Release",
+      "prompt": "Find the energy released by complete fission of $1.0\\text{ kg}$ of $^{235}\\text{U}$, in units of $10^{13}\\text{ J}$. ($200\\text{ MeV}$ per fission, $N_A = 6.022 \\times 10^{23}$, $1\\text{ MeV} = 1.60 \\times 10^{-13}\\text{ J}$)",
+      "hint": "Enter a numeric value in units of 10^13 J (e.g. 8.20).",
+      "answer": "8.20",
+      "acceptedAnswers": [
+        "8.20",
+        "8.2"
+      ],
+      "answerText": "8.20",
+      "explanation": "1. Number of nuclei: $N = \\frac{1000\\text{ g}}{235\\text{ g/mol}} \\times 6.022 \\times 10^{23} \\approx 2.56255 \\times 10^{24}$\n2. Total energy in Joules: $E = (2.56255 \\times 10^{24}) \\times 200\\text{ MeV} \\times (1.60 \\times 10^{-13}\\text{ J/MeV}) = 8.20 \\times 10^{13}\\text{ J}$\n3. In units of $10^{13}\\text{ J}$, the value is 8.20."
+    },
+    {
+      "id": "q33",
+      "type": "writing",
+      "topic": "Beta Decay & The Neutrino",
+      "prompt": "The graphs show the observed energy spectra of $\\alpha$ particles and of $\\beta^-$ electrons from $^{14}\\text{C}$. Suppose $\\beta$ decay produced only an electron and the daughter nucleus. Describe what the electron energy spectrum would look like, and explain which conservation laws would be broken. How does the neutrino solve the problem?",
+      "modelAnswer": "Expected Spectrum: In a two-body decay (electron + daughter nucleus only), the electron energy spectrum would be a single sharp vertical line (monoenergetic peak) at the maximum kinetic energy ($Q = 0.156\\text{ MeV}$), matching the $\\alpha$-decay spectrum.\n\nBroken Conservation Laws: Because the observed spectrum is continuous from $0$ to $Q$, conservation of energy and conservation of linear/angular momentum would appear violated.\n\nHow the Neutrino Solves It: Pauli proposed a third emitted particle—the electron antineutrino ($\\bar{\\nu}_e$)—which carries away the missing kinetic energy and momentum, sharing the total $Q$-value with the electron so that energy and momentum are always conserved.",
+      "explanation": "Two-body kinematics uniquely fixes the kinetic energy of both products; a continuous distribution requires a three-body final state where the antineutrino absorbs the variable remaining energy and momentum."
+    }
+  ]
+}

@@ -12,7 +12,7 @@
       "id": "sample",
       "title": "Sample mixed bank",
       "file": "sample.json",
-      "subject": "Math",
+      "subject": "Mathematics",
       "gradeLevel": "Mixed",
       "difficulty": "Beginner"
     },
@@ -20,7 +20,7 @@
       "id": "iot-quiz",
       "title": "IoT Quiz (100 Questions)",
       "file": "iot-quiz.json",
-      "subject": "IoT",
+      "subject": "Internet of Things",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -28,7 +28,7 @@
       "id": "intro-dl",
       "title": "Introduction to Deep Learning",
       "file": "intro-dl.json",
-      "subject": "DL",
+      "subject": "Deep Learning",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -36,7 +36,7 @@
       "id": "physics-test1",
       "title": "Physics Test 1 (150 Questions)",
       "file": "physics-test1.json",
-      "subject": "phyisics",
+      "subject": "Physics",
       "gradeLevel": "High School",
       "difficulty": "Intermediate"
     },
@@ -116,7 +116,7 @@
       "id": "linear-regression",
       "title": "Linear Regression (100 Questions)",
       "file": "linear-regression.json",
-      "subject": "ML",
+      "subject": "Machine Learning",
       "gradeLevel": "University",
       "difficulty": "Advanced"
     },
@@ -124,7 +124,7 @@
       "id": "iot-ws4-ws5",
       "title": "IoT WS4 & WS5 (100 Questions)",
       "file": "iot-ws4-ws5.json",
-      "subject": "IoT",
+      "subject": "Internet of Things",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -132,7 +132,7 @@
       "id": "iot301-ws6-ws7",
       "title": "IoT301 – WS6 and WS7: 150 Practice Questions",
       "file": "iot301-ws6-ws7.json",
-      "subject": "IoT",
+      "subject": "Internet of Things",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -140,7 +140,7 @@
       "id": "iot301-ws6-ws7-mcq",
       "title": "IoT301 – WS6 and WS7 MCQ Practice Test (50 Questions)",
       "file": "iot301-ws6-ws7-mcq.json",
-      "subject": "IoT",
+      "subject": "Internet of Things",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -148,7 +148,7 @@
       "id": "iot301-ws9-pir-motion-sensor",
       "title": "IoT301 – WS9: PIR Motion Sensor (150 Questions)",
       "file": "iot301-ws9-pir-motion-sensor.json",
-      "subject": "IoT",
+      "subject": "Internet of Things",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -156,7 +156,7 @@
       "id": "code-practice-ws4-ws7",
       "title": "code practice for WS4-WS7",
       "file": "code-practice-ws4-ws7.json",
-      "subject": "IoT",
+      "subject": "Internet of Things",
       "gradeLevel": "University",
       "difficulty": "Beginner"
     },
@@ -164,7 +164,7 @@
       "id": "iris-perceptron-coding",
       "title": "Iris + Perceptron Coding (30 Questions)",
       "file": "iris-perceptron-coding.json",
-      "subject": "ML",
+      "subject": "Machine Learning",
       "gradeLevel": "University",
       "difficulty": "Advanced"
     },
@@ -172,7 +172,7 @@
       "id": "organic-chemistry",
       "title": "Organic Chemistry and Alkanes (100 Questions)",
       "file": "organic-chemistry.json",
-      "subject": "chemistry",
+      "subject": "Chemistry",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -180,7 +180,7 @@
       "id": "waterfall-methodology",
       "title": "Waterfall Project Management (100 Questions)",
       "file": "waterfall-methodology.json",
-      "subject": "GRD",
+      "subject": "Software Engineering",
       "gradeLevel": "University",
       "difficulty": "Beginner"
     },
@@ -188,7 +188,7 @@
       "id": "it-project-management",
       "title": "IT Project Management (50 MCQ Questions)",
       "file": "it-project-management.json",
-      "subject": "GRD",
+      "subject": "Software Engineering",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -196,7 +196,7 @@
       "id": "project-management-waterfall",
       "title": "Project Management & Waterfall - 100 Interactive MCQs",
       "file": "project-management-waterfall.json",
-      "subject": "GRD",
+      "subject": "Software Engineering",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -204,7 +204,7 @@
       "id": "chm301-organic-chemistry-hydrocarbons",
       "title": "CHM301: Organic Chemistry and Hydrocarbons (170 Questions)",
       "file": "chm301-organic-chemistry-hydrocarbons.json",
-      "subject": "chemistry",
+      "subject": "Chemistry",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -212,7 +212,7 @@
       "id": "hydrocarbons-lesson-100",
       "title": "Hydrocarbons Lesson: 100 MCQs",
       "file": "hydrocarbons-lesson-100.json",
-      "subject": "chemistry",
+      "subject": "Chemistry",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -220,7 +220,7 @@
       "id": "atomic-physics",
       "title": "Atomic Physics & Quantum Theory (33 Questions)",
       "file": "atomic-physics.json",
-      "subject": "physics",
+      "subject": "Physics",
       "gradeLevel": "Grade 12",
       "difficulty": "Intermediate"
     },
@@ -228,7 +228,7 @@
       "id": "test-2-practice-question-ai-generate",
       "title": "test 2 practice question AI generate",
       "file": "test-2-practice-question-ai-generate.json",
-      "subject": "physics",
+      "subject": "Physics",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -236,7 +236,7 @@
       "id": "rad-rapid-application-development",
       "title": "Rapid Application Development (RAD) - 100 MCQs",
       "file": "rad-rapid-application-development.json",
-      "subject": "GRD",
+      "subject": "Software Engineering",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -244,7 +244,7 @@
       "id": "ne-summative-test-activities-3-4",
       "title": "NE Summative test 2, activity 3,4",
       "file": "ne-summative-test-activities-3-4.json",
-      "subject": "history",
+      "subject": "History",
       "gradeLevel": "High School",
       "difficulty": "Intermediate"
     },
@@ -252,8 +252,16 @@
       "id": "project-reform-modernization",
       "title": "نشاط الدرس الخامس: مشروع الإصلاح والتحديث",
       "file": "project-reform-modernization.json",
-      "subject": "history",
+      "subject": "History",
       "gradeLevel": "High School",
+      "difficulty": "Intermediate"
+    },
+    {
+      "id": "phy301-test3",
+      "title": "PHY301 Test 3",
+      "file": "phy301-test3.json",
+      "subject": "Physics",
+      "gradeLevel": "University",
       "difficulty": "Intermediate"
     }
   ]
