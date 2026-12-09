@@ -680,20 +680,70 @@ function appendImages(host, value, className = "question-images") {
 let mathBatchToken = 0;
 
 function renderMath(host) {
-  if (!host || typeof window.renderMathInElement !== "function") return;
-  try {
-    window.renderMathInElement(host, {
-      delimiters: [
-        { left: "$$", right: "$$", display: true },
-        { left: "\\[", right: "\\]", display: true },
-        { left: "$", right: "$", display: false },
-        { left: "\\(", right: "\\)", display: false },
-      ],
-      throwOnError: false,
-    });
-  } catch {
-    // Ignore math rendering errors so the rest of the UI stays responsive.
+  if (!host) return;
+  if (typeof window.renderMathInElement === "function") {
+    try {
+      window.renderMathInElement(host, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+        ],
+        throwOnError: false,
+      });
+    } catch (error) {
+      console.warn("[quiz] Math rendering failed; plain scientific notation will still be formatted.", error);
+    }
   }
+  renderPlainScientificNotation(host);
+}
+
+function renderPlainScientificNotation(host) {
+  const pattern = /(\d+)\^(\d+)([A-Z][a-z]?)|(\d+)\^([A-Z][a-z]?)|(\d+|[A-Za-z])\^([+-]?\d+)|([A-Z][a-z]?)_(\d+)|([a-zA-Z])_(\d+)/g;
+  const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  let node;
+  while ((node = walker.nextNode())) nodes.push(node);
+
+  nodes.forEach((textNode) => {
+    if (textNode.parentElement?.closest("code, pre, script, style, textarea, select, option, .katex")) return;
+    const text = textNode.nodeValue;
+    if (!text || !pattern.test(text)) return;
+    pattern.lastIndex = 0;
+    const fragment = document.createDocumentFragment();
+    let offset = 0;
+    let match;
+    while ((match = pattern.exec(text))) {
+      fragment.append(document.createTextNode(text.slice(offset, match.index)));
+      const notation = document.createElement("span");
+      if (match[1]) {
+        const mass = document.createElement("sup");
+        mass.textContent = match[1];
+        const atomicNumber = document.createElement("sub");
+        atomicNumber.textContent = match[2];
+        notation.append(mass, atomicNumber, document.createTextNode(match[3]));
+      } else if (match[4]) {
+        const mass = document.createElement("sup");
+        mass.textContent = match[4];
+        notation.append(mass, document.createTextNode(match[5]));
+      } else if (match[6]) {
+        notation.append(document.createTextNode(match[6]));
+        const exponent = document.createElement("sup");
+        exponent.textContent = match[7].replace("-", "−");
+        notation.append(exponent);
+      } else {
+        notation.append(document.createTextNode(match[8] || match[10]));
+        const subscript = document.createElement("sub");
+        subscript.textContent = match[9] || match[11];
+        notation.append(subscript);
+      }
+      fragment.append(notation);
+      offset = pattern.lastIndex;
+    }
+    if (offset < text.length) fragment.append(document.createTextNode(text.slice(offset)));
+    textNode.parentNode.replaceChild(fragment, textNode);
+  });
 }
 
 function scheduleMathBatch(elements) {
@@ -1008,6 +1058,8 @@ function renderFlashcard() {
   els.flashcardTimer.hidden = !timed || state.flashcardRevealed;
   if (timed && !state.flashcardRevealed) startFlashcardTimer();
   else stopFlashcardTimer();
+  renderMath(els.flashcardQuestion);
+  if (!els.flashcardAnswer.hidden) renderMath(els.flashcardAnswer);
 }
 
 function startFlashcards() {
@@ -1431,7 +1483,12 @@ function deleteFolder(name) {
 
 async function exportCurrentBank() {
   if (!state.bank) return;
-  await downloadOfflineQuizHtml(state.bank);
+  try {
+    await downloadOfflineQuizHtml(state.bank);
+  } catch (error) {
+    window.alert(`Could not create an offline quiz: ${error.message}`);
+    console.error("[quiz] Offline export failed:", error);
+  }
 }
 
 async function openBank(meta) {

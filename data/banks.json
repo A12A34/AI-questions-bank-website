@@ -121,6 +121,14 @@
       "difficulty": "Advanced"
     },
     {
+      "id": "svm",
+      "title": "Support Vector Machines (SVM): 100 MCQs",
+      "file": "svm.json",
+      "subject": "Machine Learning",
+      "gradeLevel": "University",
+      "difficulty": "Intermediate"
+    },
+    {
       "id": "iot-ws4-ws5",
       "title": "IoT WS4 & WS5 (100 Questions)",
       "file": "iot-ws4-ws5.json",

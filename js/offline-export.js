@@ -69,6 +69,10 @@ function getOfflineStyles() {
       box-sizing: border-box;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     html {
       scroll-behavior: smooth;
     }
@@ -1066,6 +1070,86 @@ function getOfflineStyles() {
       z-index: 5;
     }
 
+    .quiz-search-panel, .attempt-history, .flashcard-settings {
+      margin: 1rem 0;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .quiz-search-panel label, .flashcard-limit {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .quiz-search-panel input, .flashcard-limit input {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      color: var(--text);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      font: inherit;
+    }
+
+    .question-search-results {
+      display: grid;
+      gap: 0.45rem;
+      max-height: 18rem;
+      overflow: auto;
+      margin-top: 0.6rem;
+    }
+
+    .question-search-result {
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      color: var(--text);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      cursor: pointer;
+    }
+
+    .question-search-result-title, .question-search-result-match {
+      display: block;
+    }
+
+    .question-search-result-match, .question-search-empty, .attempt-history-item p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .attempt-history-item {
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .attempt-history-item:first-child { border-top: 0; }
+    .attempt-history-item p { margin: 0.25rem 0 0; }
+    .timer { font-weight: 700; color: var(--accent); }
+    .timer-warning { color: var(--err); }
+    .flashcards-header, .flashcard-settings, .flashcard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .flashcards-header h2, .attempt-history h2 { margin: 0; }
+    .flashcard-settings { justify-content: flex-start; }
+    .flashcard-settings .segmented { margin: 0; }
+    .flashcard-limit { margin: 0; }
+    .flashcard-limit input { width: 6rem; margin-inline-start: 0.5rem; }
+    .flashcard-card { min-height: 16rem; padding: 1.5rem; }
+    .flashcard-question { font-size: 1.15rem; font-weight: 600; }
+    .flashcard-answer { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); white-space: pre-line; }
+    .flashcard-actions { justify-content: center; margin-top: 1rem; }
+
     .empty-filter {
       color: var(--muted);
       text-align: center;
@@ -1308,31 +1392,141 @@ function getOfflineClientScript() {
 
   function renderOfflineMathInTextNode(node) {
     const text = node.nodeValue;
-    if (!text || (!text.includes("$") && !text.includes("\\\\(") && !text.includes("\\\\["))) return;
+    if (!text) return;
+    const parent = node.parentElement;
+    if (parent?.closest("code, pre, script, style, textarea, select, option, .katex")) return;
+    const rawPattern = /(\\d+)\\^(\\d+)([A-Z][a-z]?)|(\\d+)\\^([A-Z][a-z]?)|(\\d+|[A-Za-z])\\^([+-]?\\d+)|([A-Z][a-z]?)_(\\d+)|([a-zA-Z])_(\\d+)/g;
+    const rawMatches = [...text.matchAll(rawPattern)];
+    const hasDelimiters = text.includes("$") || text.includes("\\\\(") || text.includes("\\\\[");
+    if (!hasDelimiters && !rawMatches.length) return;
     const re = /(\\\\\\[[\\s\\S]+?\\\\\\]|\\$\\$[\\s\\S]+?\\$\\$|\\\\\\([\\s\\S]+?\\\\\\)|\\$[^$\\n]+?\\$)/g;
-    if (!re.test(text)) return;
-    re.lastIndex = 0;
+    const mathMatches = hasDelimiters ? [...text.matchAll(re)] : [];
+    if (typeof window.renderMathInElement === "function" && hasDelimiters) {
+      try {
+        window.renderMathInElement(node.parentElement, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\\\[", right: "\\\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\\\(", right: "\\\\)", display: false },
+          ],
+          throwOnError: false,
+        });
+        if (parent?.isConnected) renderPlainScientificNotation(parent);
+        return;
+      } catch (error) {
+        console.warn("[offline-quiz] Math rendering failed; using plain-text fallback.", error);
+      }
+    }
     const frag = document.createDocumentFragment();
     let last = 0;
-    let match;
-    while ((match = re.exec(text)) !== null) {
-      if (match.index > last) frag.append(document.createTextNode(text.slice(last, match.index)));
-      const token = match[0];
-      const isDisplay = token.startsWith("\\\\[") || token.startsWith("$$");
-      const inner = token.slice(2, token.endsWith("$$") || token.endsWith("\\\\]") || token.endsWith("\\\\)") ? -2 : -1);
-      const cleanInner = token.startsWith("$") && !token.startsWith("$$") ? token.slice(1, -1) : inner;
+    const tokens = [...mathMatches.map((match) => ({ index: match.index, length: match[0].length, value: match[0], math: true })),
+      ...rawMatches.map((match) => ({ index: match.index, length: match[0].length, value: match[0], match, math: false }))]
+      .sort((a, b) => a.index - b.index);
+    tokens.forEach((token) => {
+      if (token.index < last) return;
+      if (token.index > last) frag.append(document.createTextNode(text.slice(last, token.index)));
+      if (!token.math) {
+        const match = token.match;
+        const span = document.createElement("span");
+        span.className = "math-inline";
+        if (match[1]) {
+          span.innerHTML = "<sup>" + match[1] + "</sup><sub>" + match[2] + "</sub>" + match[3];
+        } else if (match[4]) {
+          span.innerHTML = "<sup>" + match[4] + "</sup>" + match[5];
+        } else if (match[6]) {
+          span.textContent = match[6];
+          const exponent = document.createElement("sup");
+          exponent.textContent = match[7].replace("-", "−");
+          span.append(exponent);
+        } else if (match[8]) {
+          span.textContent = match[8];
+          const subscript = document.createElement("sub");
+          subscript.textContent = match[9];
+          span.append(subscript);
+        } else {
+          span.textContent = match[10];
+          const subscript = document.createElement("sub");
+          subscript.textContent = match[11];
+          span.append(subscript);
+        }
+        frag.append(span);
+        last = token.index + token.length;
+        return;
+      }
+      const match = token;
+      const value = match.value;
+      const isDisplay = value.startsWith("\\\\[") || value.startsWith("$$");
+      const inner = value.slice(2, value.endsWith("$$") || value.endsWith("\\\\]") || value.endsWith("\\\\)") ? -2 : -1);
+      const cleanInner = value.startsWith("$") && !value.startsWith("$$") ? value.slice(1, -1) : inner;
       const el = document.createElement("span");
       el.className = isDisplay ? "math-block" : "math-inline";
       el.innerHTML = latexToHtml(cleanInner);
       frag.append(el);
-      last = re.lastIndex;
-    }
+      last = token.index + token.length;
+    });
     if (last < text.length) frag.append(document.createTextNode(text.slice(last)));
     node.parentNode.replaceChild(frag, node);
   }
 
+  function renderPlainScientificNotation(host) {
+    const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    nodes.forEach((textNode) => {
+      if (textNode.parentElement?.closest("code, pre, script, style, textarea, select, option, .katex")) return;
+      const value = textNode.nodeValue;
+      const pattern = /(\\d+)\\^(\\d+)([A-Z][a-z]?)|(\\d+)\\^([A-Z][a-z]?)|(\\d+|[A-Za-z])\\^([+-]?\\d+)|([A-Z][a-z]?)_(\\d+)|([a-zA-Z])_(\\d+)/g;
+      if (!pattern.test(value)) return;
+      pattern.lastIndex = 0;
+      const fragment = document.createDocumentFragment();
+      let offset = 0;
+      let match;
+      while ((match = pattern.exec(value))) {
+        fragment.append(document.createTextNode(value.slice(offset, match.index)));
+        const span = document.createElement("span");
+        span.className = "math-inline";
+        if (match[1]) {
+          span.innerHTML = "<sup>" + match[1] + "</sup><sub>" + match[2] + "</sub>" + match[3];
+        } else if (match[4]) {
+          span.innerHTML = "<sup>" + match[4] + "</sup>" + match[5];
+        } else if (match[6]) {
+          span.append(document.createTextNode(match[6]));
+          const sup = document.createElement("sup");
+          sup.textContent = match[7].replace("-", "−");
+          span.append(sup);
+        } else if (match[8] || match[10]) {
+          span.append(document.createTextNode(match[8] || match[10]));
+          const sub = document.createElement("sub");
+          sub.textContent = match[9] || match[11];
+          span.append(sub);
+        }
+        fragment.append(span);
+        offset = pattern.lastIndex;
+      }
+      if (offset < value.length) fragment.append(document.createTextNode(value.slice(offset)));
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+  }
+
   function renderOfflineMath(host) {
     if (!host) return;
+    if (typeof window.renderMathInElement === "function") {
+      try {
+        window.renderMathInElement(host, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\\\[", right: "\\\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\\\(", right: "\\\\)", display: false },
+          ],
+          throwOnError: false,
+        });
+      } catch (error) {
+        console.warn("[offline-quiz] Math rendering failed; using plain-text fallback.", error);
+      }
+    }
     const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
     const nodes = [];
     let current;
@@ -1342,7 +1536,13 @@ function getOfflineClientScript() {
         nodes.push(current);
       }
     }
-    nodes.forEach(renderOfflineMathInTextNode);
+    nodes.forEach((textNode) => {
+      const text = textNode.nodeValue;
+      if (text && /(\\d+\\^\\d+[A-Z][a-z]?|\\d+\\^[A-Z][a-z]?|\\d+\\^[+-]?\\d+|[A-Za-z]\\^[+-]?\\d+|[A-Z][a-z]?_\\d+|[a-zA-Z]_\\d+)/.test(text)) {
+        renderOfflineMathInTextNode(textNode);
+      }
+    });
+    renderPlainScientificNotation(host);
   }
 
   function scheduleOfflineMathBatch(elements) {
@@ -1427,6 +1627,19 @@ function getOfflineClientScript() {
     submitted: false,
     score: null,
     activeId: null,
+    retryingQuestionId: null,
+    timedIndex: 0,
+    timedSeconds: 20,
+    timerId: null,
+    attemptStartedAt: null,
+    flashcardMode: "untimed",
+    flashcardLimit: 15,
+    flashcards: [],
+    flashcardIndex: 0,
+    flashcardRevealed: false,
+    flashcardTimerId: null,
+    flashcardSeconds: 15,
+    questionSearch: "",
   };
 
   const els = {};
@@ -1687,7 +1900,221 @@ function getOfflineClientScript() {
   }
 
   function isQuestionLocked(q) {
-    return state.submitted || (state.mode === "practice" && state.revealed.has(q.id));
+    return (state.submitted && state.retryingQuestionId !== q.id)
+      || (state.mode === "practice" && state.revealed.has(q.id) && state.retryingQuestionId !== q.id);
+  }
+
+  function safeStorageGet(key, fallback = null) {
+    try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+  }
+
+  function safeStorageSet(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* Storage may be unavailable for file URLs. */ }
+  }
+
+  function bankStorageKey(suffix) {
+    return "offline-quiz:" + encodeURIComponent(state.bank?.id || state.bank?.title || "quiz") + ":" + suffix;
+  }
+
+  function persistBookmarks() {
+    safeStorageSet(bankStorageKey("bookmarks"), JSON.stringify([...state.bookmarks]));
+  }
+
+  function stopQuizTimer() {
+    if (state.timerId !== null) {
+      window.clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function updateQuizTimer() {
+    if (!els.timer) return;
+    els.timer.textContent = "Time left: " + state.timedSeconds + "s";
+    els.timer.classList.toggle("timer-warning", state.timedSeconds <= 5);
+  }
+
+  function startQuizTimer() {
+    stopQuizTimer();
+    state.timedSeconds = 20;
+    updateQuizTimer();
+    state.timerId = window.setInterval(() => {
+      state.timedSeconds -= 1;
+      updateQuizTimer();
+      if (state.timedSeconds <= 0) nextTimedQuestion();
+    }, 1000);
+  }
+
+  function stopFlashcardTimer() {
+    if (state.flashcardTimerId !== null) {
+      window.clearInterval(state.flashcardTimerId);
+      state.flashcardTimerId = null;
+    }
+  }
+
+  function flashcardAnswer(q) {
+    if (q.type === "mcq" || q.type === "multi") {
+      const answers = Array.isArray(q.answer) ? q.answer : [q.answer];
+      return answers.map((index) => String(q.choices?.[Number(index)] ?? "")).filter(Boolean).join("\\n");
+    }
+    if (q.type === "tf") return q.answer ? "True" : "False";
+    if (q.type === "match") return (q.pairs || []).map((pair) => String(pair.left?.text ?? pair.left) + " → " + String(pair.right?.text ?? pair.right)).join("\\n");
+    return String(q.answerText ?? q.modelAnswer ?? q.answer ?? q.explanation ?? "No correct answer available.");
+  }
+
+  function startFlashcardTimer() {
+    stopFlashcardTimer();
+    state.flashcardSeconds = state.flashcardLimit;
+    els.flashcardTimer.textContent = "Time left: " + state.flashcardSeconds + "s";
+    els.flashcardTimer.classList.toggle("timer-warning", state.flashcardSeconds <= 5);
+    state.flashcardTimerId = window.setInterval(() => {
+      state.flashcardSeconds -= 1;
+      els.flashcardTimer.textContent = "Time left: " + state.flashcardSeconds + "s";
+      els.flashcardTimer.classList.toggle("timer-warning", state.flashcardSeconds <= 5);
+      if (state.flashcardSeconds <= 0) {
+        state.flashcardRevealed = true;
+        renderFlashcard();
+      }
+    }, 1000);
+  }
+
+  function renderFlashcard() {
+    const q = state.flashcards[state.flashcardIndex];
+    els.flashcardQuestion.replaceChildren();
+    els.flashcardAnswer.replaceChildren();
+    els.flashcardAnswer.hidden = true;
+    els.flashcardProgress.textContent = q ? "Card " + (state.flashcardIndex + 1) + " of " + state.flashcards.length : "No questions in this quiz.";
+    els.btnFlashcardShowAnswer.disabled = !q || state.flashcardRevealed;
+    els.btnFlashcardPrevious.disabled = !q || state.flashcardIndex === 0;
+    els.btnFlashcardNext.disabled = !q || state.flashcardIndex >= state.flashcards.length - 1;
+    if (!q) {
+      stopFlashcardTimer();
+      return;
+    }
+    const prompt = document.createElement("div");
+    prompt.className = "flashcard-prompt";
+    appendContent(prompt, q.prompt ?? q.text ?? "Question");
+    els.flashcardQuestion.append(prompt);
+    appendImages(els.flashcardQuestion, q.image ?? q.images);
+    if (state.flashcardRevealed) {
+      els.flashcardAnswer.textContent = flashcardAnswer(q);
+      els.flashcardAnswer.hidden = false;
+      renderOfflineMath(els.flashcardAnswer);
+    }
+    const timed = state.flashcardMode === "timed";
+    els.flashcardLimitControl.hidden = !timed;
+    els.flashcardTimer.hidden = !timed || state.flashcardRevealed;
+    if (timed && !state.flashcardRevealed) startFlashcardTimer();
+    else stopFlashcardTimer();
+    renderOfflineMath(els.flashcardQuestion);
+  }
+
+  function startFlashcards() {
+    stopQuizTimer();
+    state.flashcards = state.bankMeta.uniqueQuestions;
+    state.flashcardIndex = 0;
+    state.flashcardRevealed = false;
+    els.quizSetup.hidden = true;
+    els.quizActive.hidden = true;
+    els.flashcardsView.hidden = false;
+    els.btnConfigure.hidden = true;
+    els.btnRestart.hidden = true;
+    document.querySelectorAll('input[name="flashcard-mode"]').forEach((input) => {
+      input.checked = input.value === state.flashcardMode;
+    });
+    els.flashcardLimit.value = String(state.flashcardLimit);
+    renderFlashcard();
+  }
+
+  function returnFromFlashcards() {
+    stopFlashcardTimer();
+    els.flashcardsView.hidden = true;
+    if (state.quizStarted) {
+      els.quizActive.hidden = false;
+      els.btnConfigure.hidden = false;
+      els.btnRestart.hidden = false;
+      if (state.mode === "timed" && !state.submitted) startQuizTimer();
+    } else {
+      els.quizSetup.hidden = false;
+    }
+  }
+
+  function saveAttempt() {
+    const attempts = readAttempts();
+    const record = {
+      date: new Date().toISOString(),
+      mode: state.mode,
+      correct: state.score.correct,
+      total: state.score.total,
+      totalQuestions: state.questions.length,
+      percent: state.score.percent,
+      timeTakenSeconds: Math.max(0, Math.floor((Date.now() - state.attemptStartedAt) / 1000)),
+    };
+    attempts.push(record);
+    safeStorageSet(bankStorageKey("attempts"), JSON.stringify(attempts));
+    renderAttemptHistory();
+  }
+
+  function readAttempts() {
+    try {
+      const attempts = JSON.parse(safeStorageGet(bankStorageKey("attempts"), "[]"));
+      return Array.isArray(attempts) ? attempts : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function updateLatestAttempt() {
+    const attempts = readAttempts();
+    const latest = attempts.at(-1);
+    if (!latest) return;
+    latest.correct = state.score.correct;
+    latest.total = state.score.total;
+    latest.percent = state.score.percent;
+    safeStorageSet(bankStorageKey("attempts"), JSON.stringify(attempts));
+    renderAttemptHistory();
+  }
+
+  function renderAttemptHistory() {
+    const attempts = readAttempts();
+    els.attemptHistory.hidden = !attempts.length;
+    els.attemptHistoryList.replaceChildren();
+    [...attempts].reverse().forEach((attempt, index) => {
+      const item = document.createElement("article");
+      item.className = "attempt-history-item";
+      const title = document.createElement("strong");
+      title.textContent = "Attempt " + (attempts.length - index) + " · " + state.bank.title;
+      const details = document.createElement("p");
+      const date = new Date(attempt.date);
+      details.textContent = (Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString()) +
+        " · " + attempt.totalQuestions + " questions · " + attempt.correct + "/" + attempt.total +
+        " correct (" + attempt.percent + "%) · " + (attempt.mode || "quiz");
+      item.append(title, details);
+      els.attemptHistoryList.append(item);
+    });
+  }
+
+  function retryQuestion(q) {
+    state.answers.delete(q.id);
+    state.revealed.delete(q.id);
+    state.retryingQuestionId = q.id;
+    if (q.type === "match" && state.shuffleChoices && Array.isArray(q.pairs)) {
+      q.shuffledRights = shuffle(q.pairs.map((pair, index) => ({ index, text: pair.right })));
+    }
+    render();
+    requestAnimationFrame(() => document.getElementById("question-" + q.id)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }
+
+  function nextTimedQuestion() {
+    if (state.mode !== "timed" || state.submitted) return;
+    const visible = state.questions.filter(matchesQuestionFilter);
+    if (state.timedIndex >= visible.length - 1) {
+      submitTest();
+      return;
+    }
+    state.timedIndex += 1;
+    state.activeId = visible[state.timedIndex]?.id ?? null;
+    render();
+    document.getElementById("question-" + state.activeId)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   let jumpButtons = new Map();
@@ -1778,7 +2205,8 @@ function getOfflineClientScript() {
     }
 
     const locked = isQuestionLocked(q);
-    const result = (locked || state.submitted) ? gradeQuestion(q) : null;
+    const submitted = state.submitted && state.retryingQuestionId !== q.id;
+    const result = (locked || submitted) ? gradeQuestion(q) : null;
 
     // Header
     const top = document.createElement("div");
@@ -1798,6 +2226,7 @@ function getOfflineClientScript() {
       const nextMarked = !state.bookmarks.has(q.id);
       if (nextMarked) state.bookmarks.add(q.id);
       else state.bookmarks.delete(q.id);
+      persistBookmarks();
       bookmark.setAttribute("aria-pressed", nextMarked ? "true" : "false");
       bookmark.textContent = nextMarked ? "★ Bookmarked" : "☆ Bookmark";
       updateJumpButton(q);
@@ -1844,7 +2273,7 @@ function getOfflineClientScript() {
         const lbl = document.createElement("label");
         lbl.className = "choice";
 
-        if (locked || state.submitted) {
+        if (locked || submitted) {
           const isExpected = Array.isArray(q.answer)
             ? q.answer.includes(origIdx)
             : (q.acceptedAnswers ? q.acceptedAnswers.includes(origIdx) : origIdx === q.answer);
@@ -1857,7 +2286,7 @@ function getOfflineClientScript() {
         input.name = "answer-" + q.id;
         input.value = String(origIdx);
         input.checked = currentAns === origIdx;
-        input.disabled = locked || state.submitted;
+        input.disabled = locked || submitted;
         input.addEventListener("change", () => {
           state.answers.set(q.id, origIdx);
           updateJumpButton(q);
@@ -1884,7 +2313,7 @@ function getOfflineClientScript() {
         const lbl = document.createElement("label");
         lbl.className = "choice";
 
-        if (locked || state.submitted) {
+        if (locked || submitted) {
           if (val === q.answer) lbl.classList.add("correct");
           else if (currentAns === val && result && !result.correct) lbl.classList.add("incorrect");
         }
@@ -1894,7 +2323,7 @@ function getOfflineClientScript() {
         input.name = "answer-" + q.id;
         input.value = String(val);
         input.checked = currentAns === val;
-        input.disabled = locked || state.submitted;
+        input.disabled = locked || submitted;
         input.addEventListener("change", () => {
           state.answers.set(q.id, val);
           updateJumpButton(q);
@@ -1921,7 +2350,7 @@ function getOfflineClientScript() {
         const lbl = document.createElement("label");
         lbl.className = "choice";
 
-        if (locked || state.submitted) {
+        if (locked || submitted) {
           if (expSet.has(origIdx)) lbl.classList.add("correct");
           else if (selSet.has(origIdx)) lbl.classList.add("incorrect");
         }
@@ -1929,7 +2358,7 @@ function getOfflineClientScript() {
         const input = document.createElement("input");
         input.type = "checkbox";
         input.checked = selSet.has(origIdx);
-        input.disabled = locked || state.submitted;
+        input.disabled = locked || submitted;
         input.addEventListener("change", () => {
           const next = new Set(Array.isArray(state.answers.get(q.id)) ? state.answers.get(q.id) : []);
           if (input.checked) next.add(origIdx);
@@ -1969,7 +2398,7 @@ function getOfflineClientScript() {
         }
 
         const select = document.createElement("select");
-        select.disabled = locked || state.submitted;
+        select.disabled = locked || submitted;
         select.innerHTML = '<option value="">Select a match</option>';
 
         (q.shuffledRights || []).forEach((r) => {
@@ -1982,7 +2411,7 @@ function getOfflineClientScript() {
         select.value = userMatches[pairIdx] !== undefined ? String(userMatches[pairIdx]) : "";
 
         let feedbackEl = null;
-        if (locked || state.submitted) {
+        if (locked || submitted) {
           const hasAnswer = userMatches[pairIdx] !== "" && userMatches[pairIdx] !== undefined;
           const valB = typeof pair.right === "object" ? pair.right.text : pair.right;
           let isOk = false;
@@ -2030,8 +2459,8 @@ function getOfflineClientScript() {
       input.className = "numeric-answer";
       input.value = currentAns || "";
       input.placeholder = "Enter your answer";
-      input.disabled = locked || state.submitted;
-      if (locked || state.submitted) {
+      input.disabled = locked || submitted;
+      if (locked || submitted) {
         input.classList.add(result && result.correct ? "correct" : "incorrect");
       }
       input.addEventListener("input", () => {
@@ -2041,7 +2470,7 @@ function getOfflineClientScript() {
       });
       card.append(hint, input);
 
-      if (locked || state.submitted) {
+      if (locked || submitted) {
         const model = document.createElement("div");
         model.className = "model-answer";
         const heading = document.createElement("strong");
@@ -2060,7 +2489,7 @@ function getOfflineClientScript() {
         area.setAttribute("autocorrect", "off");
         area.spellcheck = false;
       }
-      area.disabled = locked || state.submitted;
+      area.disabled = locked || submitted;
       area.addEventListener("input", () => {
         state.answers.set(q.id, area.value);
         updateJumpButton(q);
@@ -2070,7 +2499,7 @@ function getOfflineClientScript() {
     }
 
     // Explanations & Model Answers
-    if (locked || state.submitted) {
+    if (locked || submitted) {
       if (q.explanation) {
         const exp = document.createElement("div");
         exp.className = "explanation";
@@ -2111,11 +2540,11 @@ function getOfflineClientScript() {
     const actions = document.createElement("div");
     actions.className = "card-actions";
 
-    if (state.mode === "practice" && !state.submitted && q.type !== "reading") {
+    if (((state.mode === "practice" && !state.submitted && !locked) || state.retryingQuestionId === q.id) && q.type !== "reading") {
       const checkBtn = document.createElement("button");
       checkBtn.type = "button";
       checkBtn.className = "btn btn-secondary";
-      checkBtn.textContent = "Check";
+      checkBtn.textContent = state.retryingQuestionId === q.id ? "Submit retry" : "Check";
       checkBtn.disabled = locked;
       checkBtn.addEventListener("click", () => {
         const g = gradeQuestion(q);
@@ -2125,6 +2554,16 @@ function getOfflineClientScript() {
           return;
         }
         state.revealed.add(q.id);
+        const isRetry = state.retryingQuestionId === q.id;
+        state.retryingQuestionId = null;
+        if (isRetry && state.submitted) {
+          const visible = state.questions.filter(matchesQuestionFilter);
+          const scored = (visible.length ? visible : state.questions).filter(isScoredQuestion);
+          const correct = scored.filter((question) => gradeQuestion(question).correct).length;
+          const total = scored.length;
+          state.score = { correct, total, percent: total ? Math.round((correct / total) * 100) : 0 };
+          updateLatestAttempt();
+        }
         const newCard = renderQuestionCard(q, idx);
         card.replaceWith(newCard);
         renderOfflineMath(newCard);
@@ -2134,11 +2573,20 @@ function getOfflineClientScript() {
       actions.append(checkBtn);
     }
 
+    if (result && result.answered && !result.correct && (state.revealed.has(q.id) || state.submitted) && state.retryingQuestionId !== q.id) {
+      const retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "btn btn-ghost";
+      retryBtn.textContent = "Retry Question";
+      retryBtn.addEventListener("click", () => retryQuestion(q));
+      actions.append(retryBtn);
+    }
+
     const fb = document.createElement("p");
     fb.className = "feedback";
-    if (locked || state.submitted) {
+    if (locked || submitted) {
       if (q.type === "writing") {
-        fb.textContent = state.submitted ? "Writing is self-graded." : "Model answer shown — grade this one yourself.";
+        fb.textContent = submitted ? "Writing is self-graded." : "Model answer shown — grade this one yourself.";
         fb.classList.add("warn");
       } else if (result) {
         fb.textContent = result.correct ? "Correct." : (state.submitted ? "Incorrect." : "Not quite — see correct answer above.");
@@ -2158,7 +2606,9 @@ function getOfflineClientScript() {
     const total = state.questions.length;
     const isFiltered = visible.length !== total;
     const answered = visible.filter((q) => gradeQuestion(q).answered).length;
-    const countStr = isFiltered ? (visible.length + " of " + total + " questions shown") : (total + " questions");
+    const countStr = state.mode === "timed"
+      ? "Question " + Math.min(state.timedIndex + 1, visible.length) + " of " + visible.length
+      : (isFiltered ? (visible.length + " of " + total + " questions shown") : (total + " questions"));
     els.progress.textContent = countStr + " · " + answered + " answered · " + state.bookmarks.size + " bookmarked";
 
     if (state.submitted && state.score) {
@@ -2169,6 +2619,77 @@ function getOfflineClientScript() {
     } else {
       els.score.hidden = true;
     }
+  }
+
+  function contentText(value) {
+    if (value === null || value === undefined) return "";
+    if (Array.isArray(value)) return value.map(contentText).filter(Boolean).join(" ");
+    if (typeof value === "object") return contentText(value.text ?? value.value ?? "");
+    return String(value);
+  }
+
+  function searchableFields(q) {
+    const fields = [
+      contentText(q.prompt ?? q.text ?? q.passage),
+      ...(q.choices || []).map(contentText),
+      ...(q.options || []).map(contentText),
+      ...(q.pairs || []).flatMap((pair) => [contentText(pair.left), contentText(pair.right)]),
+      contentText(q.answerText),
+      contentText(q.modelAnswer),
+      contentText(q.explanation),
+    ];
+    if ((q.type === "mcq" || q.type === "multi") && Array.isArray(q.choices)) {
+      const indexes = Array.isArray(q.answer) ? q.answer : [q.answer];
+      indexes.forEach((index) => {
+        if (Number.isInteger(Number(index))) fields.push(contentText(q.choices[Number(index)]));
+      });
+    } else if (q.answer !== undefined && typeof q.answer !== "number") {
+      fields.push(contentText(q.answer));
+    }
+    return fields.filter(Boolean);
+  }
+
+  function renderQuestionSearchResults() {
+    const term = els.questionSearch.value.trim().toLocaleLowerCase();
+    const results = els.questionSearchResults;
+    results.replaceChildren();
+    results.hidden = !term;
+    if (!term) return;
+    const matches = state.questions.filter((q) => searchableFields(q).some((field) => field.toLocaleLowerCase().includes(term)));
+    if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.className = "question-search-empty";
+      empty.textContent = "No questions found.";
+      results.append(empty);
+      return;
+    }
+    matches.forEach((q) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "question-search-result";
+      button.setAttribute("role", "option");
+      const title = document.createElement("span");
+      title.className = "question-search-result-title";
+      title.textContent = "Question " + (state.questions.indexOf(q) + 1) + (rawQuestionTopic(q) ? " · " + rawQuestionTopic(q) : "");
+      const match = document.createElement("span");
+      match.className = "question-search-result-match";
+      match.textContent = searchableFields(q).find((field) => field.toLocaleLowerCase().includes(term));
+      button.append(title, match);
+      button.addEventListener("click", () => {
+        state.bookmarksOnly = false;
+        els.bookmarksOnly.checked = false;
+        if (state.mode === "timed") {
+          const visible = state.questions.filter(matchesQuestionFilter);
+          state.timedIndex = visible.findIndex((item) => item.id === q.id);
+          state.activeId = q.id;
+          render();
+        } else {
+          jumpToQuestion(q.id);
+        }
+        document.getElementById("question-" + q.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      results.append(button);
+    });
   }
 
   function applyVisibility() {
@@ -2462,6 +2983,11 @@ function getOfflineClientScript() {
     renderActiveConfigSummary();
     updateProgress();
     els.btnSubmit.hidden = state.mode !== "test" || state.submitted;
+    els.btnNextTimed.hidden = state.mode !== "timed" || state.submitted;
+    els.btnFinishPractice.hidden = state.mode !== "practice" || state.submitted;
+    els.timer.hidden = state.mode !== "timed" || state.submitted;
+    document.getElementById("jump-nav").hidden = state.mode === "timed";
+    renderQuestionSearchResults();
 
     const topicTotals = new Map();
     if (state.topicGrouping === "grouped") {
@@ -2476,7 +3002,11 @@ function getOfflineClientScript() {
     const mathTargets = [];
     let prevTopic = null;
 
-    state.questions.forEach((q, idx) => {
+    const renderQuestions = state.mode === "timed"
+      ? [state.questions.filter(matchesQuestionFilter)[state.timedIndex]].filter(Boolean)
+      : state.questions;
+    renderQuestions.forEach((q) => {
+      const idx = state.questions.indexOf(q);
       if (state.topicGrouping === "grouped" && q._displayTopic && q._displayTopic !== prevTopic) {
         const secHeading = document.createElement("h2");
         secHeading.className = "question-section";
@@ -2500,6 +3030,11 @@ function getOfflineClientScript() {
     applyVisibility();
     observeQuestions();
     scheduleOfflineMathBatch(mathTargets);
+    renderAttemptHistory();
+    if (state.mode === "timed" && !state.submitted) {
+      els.btnNextTimed.textContent = state.timedIndex >= state.questions.filter(matchesQuestionFilter).length - 1 ? "Finish" : "Next question";
+      startQuizTimer();
+    }
   }
 
   function startQuizAttempt() {
@@ -2511,26 +3046,38 @@ function getOfflineClientScript() {
     state.questions = prepareQuestions();
     state.answers.clear();
     state.revealed.clear();
+    state.retryingQuestionId = null;
     state.submitted = false;
     state.score = null;
     state.quizStarted = true;
     state.hasActiveAttempt = true;
+    state.timedIndex = 0;
+    state.attemptStartedAt = Date.now();
+    els.flashcardsView.hidden = true;
     state.activeId = state.questions[0]?.id || null;
     showSetupView(false);
     render();
   }
 
   function submitTest() {
+    if (state.submitted) return;
+    stopQuizTimer();
     state.submitted = true;
     const visible = state.questions.filter(matchesQuestionFilter);
     const target = visible.length ? visible : state.questions;
     const scored = target.filter(isScoredQuestion);
     const correct = scored.filter((q) => gradeQuestion(q).correct).length;
     const total = scored.length;
-    const percent = total > 0 ? Math.round((correct / total) * 100) : 100;
+    const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
     state.score = { correct, total, percent };
+    saveAttempt();
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function finishPractice() {
+    if (state.mode !== "practice" || state.submitted) return;
+    submitTest();
   }
 
   function init() {
@@ -2539,6 +3086,20 @@ function getOfflineClientScript() {
       state.bankMeta = getBankMetadata(state.bank);
       state.selectedTypes = new Set(state.bankMeta.sortedTypes);
       state.selectedTopics = new Set(state.bankMeta.topicCounts.keys());
+      const savedMode = safeStorageGet(bankStorageKey("mode"), "practice");
+      state.mode = ["practice", "test", "timed"].includes(savedMode) ? savedMode : "practice";
+      state.shuffleQuestions = safeStorageGet(bankStorageKey("shuffle-questions"), "1") !== "0";
+      state.shuffleChoices = safeStorageGet(bankStorageKey("shuffle-choices"), "1") !== "0";
+      state.shuffleTopics = safeStorageGet(bankStorageKey("shuffle-topics"), "1") !== "0";
+      state.topicGrouping = safeStorageGet(bankStorageKey("topic-grouping"), "grouped") === "mixed" ? "mixed" : "grouped";
+      state.bookmarksOnly = safeStorageGet(bankStorageKey("bookmarks-only"), "0") === "1";
+      try {
+        const savedBookmarks = JSON.parse(safeStorageGet(bankStorageKey("bookmarks"), "[]"));
+        state.bookmarks = new Set(Array.isArray(savedBookmarks) ? savedBookmarks : []);
+      } catch {
+        state.bookmarks = new Set();
+      }
+      state.flashcardLimit = Math.min(300, Math.max(5, Number(safeStorageGet(bankStorageKey("flashcard-limit"), "15")) || 15));
 
       els.questionList = document.getElementById("questions");
       els.jumpGrid = document.getElementById("jump-grid");
@@ -2565,6 +3126,27 @@ function getOfflineClientScript() {
       els.setupSummaryDetails = document.getElementById("setup-summary-details");
       els.setupWarning = document.getElementById("setup-warning");
       els.bookmarksOnly = document.getElementById("bookmarks-only");
+      els.timer = document.getElementById("timer");
+      els.btnNextTimed = document.getElementById("btn-next-timed");
+      els.btnFinishPractice = document.getElementById("btn-finish-practice");
+      els.questionSearch = document.getElementById("question-search");
+      els.questionSearchResults = document.getElementById("question-search-results");
+      els.attemptHistory = document.getElementById("attempt-history");
+      els.attemptHistoryList = document.getElementById("attempt-history-list");
+      els.flashcardsView = document.getElementById("flashcards-view");
+      els.flashcardProgress = document.getElementById("flashcard-progress");
+      els.flashcardQuestion = document.getElementById("flashcard-question");
+      els.flashcardAnswer = document.getElementById("flashcard-answer");
+      els.flashcardTimer = document.getElementById("flashcard-timer");
+      els.flashcardLimit = document.getElementById("flashcard-limit");
+      els.flashcardLimitControl = document.getElementById("flashcard-limit-control");
+      els.btnStartFlashcards = document.getElementById("btn-start-flashcards");
+      els.btnBackToQuiz = document.getElementById("btn-back-to-quiz");
+      els.btnFlashcardPrevious = document.getElementById("btn-flashcard-previous");
+      els.btnFlashcardShowAnswer = document.getElementById("btn-flashcard-show-answer");
+      els.btnFlashcardNext = document.getElementById("btn-flashcard-next");
+      els.btnFlashcardShuffle = document.getElementById("btn-flashcard-shuffle");
+      els.btnFlashcardRestart = document.getElementById("btn-flashcard-restart");
       els.quizFilterContainer = document.getElementById("quiz-filter-container");
       els.quizTypeFilters = document.getElementById("quiz-type-filters");
       els.quizTypeButtons = document.getElementById("quiz-type-buttons");
@@ -2601,6 +3183,7 @@ function getOfflineClientScript() {
         input.checked = input.value === state.mode;
         input.addEventListener("change", () => {
           state.mode = input.value;
+          safeStorageSet(bankStorageKey("mode"), state.mode);
         });
       });
 
@@ -2608,6 +3191,7 @@ function getOfflineClientScript() {
         input.checked = input.value === state.topicGrouping;
         input.addEventListener("change", () => {
           state.topicGrouping = input.value === "mixed" ? "mixed" : "grouped";
+          safeStorageSet(bankStorageKey("topic-grouping"), state.topicGrouping);
           syncShuffleControls();
           updateSetupSummary();
         });
@@ -2615,33 +3199,92 @@ function getOfflineClientScript() {
 
       els.shuffleQ.addEventListener("change", (e) => {
         state.shuffleQuestions = e.target.checked;
+        safeStorageSet(bankStorageKey("shuffle-questions"), state.shuffleQuestions ? "1" : "0");
         updateSetupSummary();
       });
 
       els.shuffleC.addEventListener("change", (e) => {
         state.shuffleChoices = e.target.checked;
+        safeStorageSet(bankStorageKey("shuffle-choices"), state.shuffleChoices ? "1" : "0");
         updateSetupSummary();
       });
 
       if (els.shuffleT) {
         els.shuffleT.addEventListener("change", (e) => {
           state.shuffleTopics = e.target.checked;
+          safeStorageSet(bankStorageKey("shuffle-topics"), state.shuffleTopics ? "1" : "0");
           updateSetupSummary();
         });
       }
 
+      els.bookmarksOnly.checked = state.bookmarksOnly;
       els.bookmarksOnly.addEventListener("change", (e) => {
         state.bookmarksOnly = e.target.checked;
+        safeStorageSet(bankStorageKey("bookmarks-only"), state.bookmarksOnly ? "1" : "0");
         applyVisibility();
       });
 
       if (els.jumpPrev) els.jumpPrev.addEventListener("click", () => moveStepper(-1));
       if (els.jumpNext) els.jumpNext.addEventListener("click", () => moveStepper(1));
       els.btnSubmit.addEventListener("click", submitTest);
+      els.btnNextTimed.addEventListener("click", nextTimedQuestion);
+      els.btnFinishPractice.addEventListener("click", finishPractice);
       if (els.btnStartQuiz) els.btnStartQuiz.addEventListener("click", startQuizAttempt);
       if (els.btnRestart) els.btnRestart.addEventListener("click", startQuizAttempt);
-      if (els.btnConfigure) els.btnConfigure.addEventListener("click", () => showSetupView(true));
-      if (els.btnResume) els.btnResume.addEventListener("click", () => showSetupView(false));
+      if (els.btnConfigure) els.btnConfigure.addEventListener("click", () => {
+        stopQuizTimer();
+        showSetupView(true);
+      });
+      if (els.btnResume) els.btnResume.addEventListener("click", () => {
+        showSetupView(false);
+        if (state.mode === "timed" && !state.submitted) startQuizTimer();
+      });
+      els.btnStartFlashcards.addEventListener("click", startFlashcards);
+      els.btnBackToQuiz.addEventListener("click", returnFromFlashcards);
+      els.btnFlashcardShowAnswer.addEventListener("click", () => {
+        state.flashcardRevealed = true;
+        stopFlashcardTimer();
+        renderFlashcard();
+      });
+      els.btnFlashcardPrevious.addEventListener("click", () => {
+        if (state.flashcardIndex <= 0) return;
+        state.flashcardIndex -= 1;
+        state.flashcardRevealed = false;
+        renderFlashcard();
+      });
+      els.btnFlashcardNext.addEventListener("click", () => {
+        if (state.flashcardIndex >= state.flashcards.length - 1) return;
+        state.flashcardIndex += 1;
+        state.flashcardRevealed = false;
+        renderFlashcard();
+      });
+      els.btnFlashcardShuffle.addEventListener("click", () => {
+        state.flashcards = shuffle(state.flashcards);
+        state.flashcardIndex = 0;
+        state.flashcardRevealed = false;
+        renderFlashcard();
+      });
+      els.btnFlashcardRestart.addEventListener("click", () => {
+        state.flashcardIndex = 0;
+        state.flashcardRevealed = false;
+        renderFlashcard();
+      });
+      els.flashcardLimit.value = String(state.flashcardLimit);
+      els.flashcardLimit.addEventListener("change", () => {
+        state.flashcardLimit = Math.min(300, Math.max(5, Number(els.flashcardLimit.value) || 15));
+        els.flashcardLimit.value = String(state.flashcardLimit);
+        safeStorageSet(bankStorageKey("flashcard-limit"), String(state.flashcardLimit));
+        if (state.flashcardMode === "timed" && !state.flashcardRevealed) renderFlashcard();
+      });
+      document.querySelectorAll('input[name="flashcard-mode"]').forEach((input) => {
+        input.addEventListener("change", () => {
+          if (!input.checked) return;
+          state.flashcardMode = input.value === "timed" ? "timed" : "untimed";
+          state.flashcardRevealed = false;
+          renderFlashcard();
+        });
+      });
+      els.questionSearch.addEventListener("input", renderQuestionSearchResults);
 
       window.getProcessedQuestionData = () => state.questions.map((q, idx) => ({
         number: idx + 1,
@@ -2680,11 +3323,12 @@ function getOfflineClientScript() {
  * @param {object} bank - Question bank containing `title` and `questions`
  * @returns {string} Standalone HTML document string
  */
-export function buildOfflineQuizHtml(bank) {
+export function buildOfflineQuizHtml(bank, mathAssets = {}) {
   const title = escapeHtml(bank?.title || "Question Bank");
   const jsonPayload = serializeJsonForScript(bank);
   const styles = getOfflineStyles();
   const clientScript = getOfflineClientScript();
+  const mathScripts = [mathAssets.katex, mathAssets.autoRender].filter(Boolean).join("\n");
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -2692,13 +3336,7 @@ export function buildOfflineQuizHtml(bank) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>${styles}</style>
+    <style>${styles}\n${mathAssets.css || ""}</style>
   </head>
   <body>
     <div class="app">
@@ -2740,6 +3378,10 @@ export function buildOfflineQuizHtml(bank) {
                 <label>
                   <input type="radio" name="mode" value="test" />
                   Test
+                </label>
+                <label>
+                  <input type="radio" name="mode" value="timed" />
+                  Timed
                 </label>
               </fieldset>
             </div>
@@ -2830,6 +3472,7 @@ export function buildOfflineQuizHtml(bank) {
 
             <div class="setup-actions">
               <button type="button" id="btn-start-quiz" class="btn btn-primary">Start Quiz</button>
+              <button type="button" id="btn-start-flashcards" class="btn btn-secondary">Flashcard Practice</button>
             </div>
           </div>
         </section>
@@ -2838,8 +3481,14 @@ export function buildOfflineQuizHtml(bank) {
           <div class="meta-row">
             <p id="progress" class="progress" role="status" aria-live="polite"></p>
             <p id="score" class="score-banner" role="status" aria-live="polite" hidden></p>
+            <p id="timer" class="timer" role="timer" hidden></p>
           </div>
           <div id="active-config-summary" class="active-config-summary"></div>
+          <section class="quiz-search-panel" aria-labelledby="question-search-label">
+            <label id="question-search-label" for="question-search">Search questions in this quiz</label>
+            <input id="question-search" type="search" placeholder="Search questions, choices, or correct answers" autocomplete="off" />
+            <div id="question-search-results" class="question-search-results" role="listbox" aria-label="Matching questions" aria-live="polite" hidden></div>
+          </section>
 
           <div class="quiz-layout">
             <nav id="jump-nav" class="jump-nav" aria-label="Jump to question">
@@ -2869,16 +3518,54 @@ export function buildOfflineQuizHtml(bank) {
               <div id="questions" class="question-list"></div>
               <p id="empty" class="empty-filter" role="status" hidden>No bookmarked questions match your filter.</p>
               <div class="quiz-actions">
+                <button type="button" id="btn-next-timed" class="btn btn-primary" hidden>Next question</button>
+                <button type="button" id="btn-finish-practice" class="btn btn-primary" hidden>Finish Practice</button>
                 <button type="button" id="btn-submit" class="btn btn-primary" hidden>Submit test</button>
               </div>
+              <section id="attempt-history" class="attempt-history" aria-labelledby="attempt-history-title" hidden>
+                <h2 id="attempt-history-title">Attempt History</h2>
+                <div id="attempt-history-list" class="attempt-history-list"></div>
+              </section>
             </section>
           </div>
         </div>
+
+        <section id="flashcards-view" class="flashcards-view" hidden aria-labelledby="flashcards-title">
+          <div class="flashcards-header">
+            <div><h2 id="flashcards-title">Flashcard Practice</h2><p id="flashcard-progress" class="manager-note"></p></div>
+            <button type="button" id="btn-back-to-quiz" class="btn btn-ghost">Back to quiz</button>
+          </div>
+          <div class="flashcard-settings">
+            <fieldset class="segmented">
+              <legend class="sr-only">Flashcard timing</legend>
+              <label><input type="radio" name="flashcard-mode" value="untimed" checked /> Untimed</label>
+              <label><input type="radio" name="flashcard-mode" value="timed" /> Timed</label>
+            </fieldset>
+            <label id="flashcard-limit-control" class="flashcard-limit">Seconds per card
+              <input id="flashcard-limit" type="number" min="5" max="300" step="1" value="15" />
+            </label>
+            <p id="flashcard-timer" class="timer" role="timer" hidden></p>
+          </div>
+          <article class="card flashcard-card">
+            <div id="flashcard-question" class="flashcard-question"></div>
+            <div id="flashcard-answer" class="flashcard-answer" hidden></div>
+          </article>
+          <div class="flashcard-actions">
+            <button type="button" id="btn-flashcard-previous" class="btn btn-ghost">Previous</button>
+            <button type="button" id="btn-flashcard-show-answer" class="btn btn-secondary">Show Answer</button>
+            <button type="button" id="btn-flashcard-next" class="btn btn-primary">Next</button>
+            <button type="button" id="btn-flashcard-shuffle" class="btn btn-secondary">Shuffle Cards</button>
+            <button type="button" id="btn-flashcard-restart" class="btn btn-ghost">Restart Session</button>
+          </div>
+        </section>
       </main>
     </div>
 
     <!-- Embedded Question Bank Data -->
     <script id="quiz-data" type="application/json">${jsonPayload}</script>
+
+    <!-- Embedded math renderer and font assets -->
+    ${mathScripts ? `<script>${mathScripts}</script>` : ""}
 
     <!-- Quiz Engine Runtime -->
     <script>${clientScript}</script>
@@ -2889,12 +3576,13 @@ export function buildOfflineQuizHtml(bank) {
 async function resolveImageAsDataUrl(src, cache) {
   if (!src || typeof src !== "string") return src;
   const trimmed = src.trim();
-  if (!trimmed || /^data:image\//i.test(trimmed) || /^https?:\/\//i.test(trimmed)) return trimmed;
+  if (!trimmed || /^data:image\//i.test(trimmed)) return trimmed;
   if (cache.has(trimmed)) return cache.get(trimmed);
   try {
     const response = await fetch(trimmed);
-    if (!response.ok) return trimmed;
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const blob = await response.blob();
+    if (!blob.type.startsWith("image/")) throw new Error("The resource is not an image.");
     const dataUrl = await new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : trimmed);
@@ -2903,8 +3591,8 @@ async function resolveImageAsDataUrl(src, cache) {
     });
     cache.set(trimmed, dataUrl);
     return dataUrl;
-  } catch {
-    return trimmed;
+  } catch (error) {
+    throw new Error(`Could not embed image "${trimmed}" for offline use: ${error.message}`);
   }
 }
 
@@ -2927,50 +3615,48 @@ async function inlineBankImages(bank) {
   const clone = JSON.parse(JSON.stringify(bank));
   const cache = new Map();
 
-  if (clone.pinnedReferences) {
-    if (clone.pinnedReferences.image) {
-      clone.pinnedReferences.image = await inlineImageField(clone.pinnedReferences.image, cache);
+  async function inlineNestedImages(value) {
+    if (Array.isArray(value)) return Promise.all(value.map(inlineNestedImages));
+    if (!value || typeof value !== "object") return value;
+    const output = {};
+    for (const [key, nested] of Object.entries(value)) {
+      output[key] = /^(image|images|.*Images)$/.test(key)
+        ? await inlineImageField(nested, cache)
+        : await inlineNestedImages(nested);
     }
-    if (clone.pinnedReferences.images) {
-      clone.pinnedReferences.images = await inlineImageField(clone.pinnedReferences.images, cache);
-    }
+    return output;
+  }
+  return inlineNestedImages(clone);
+}
+
+async function loadOfflineMathAssets() {
+  async function fetchText(path) {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`Could not load required offline dependency "${path}" (${response.status}).`);
+    return response.text();
   }
 
-  if (Array.isArray(clone.questions)) {
-    for (const q of clone.questions) {
-      if (!q || typeof q !== "object") continue;
-      if (q.image) q.image = await inlineImageField(q.image, cache);
-      if (q.images) q.images = await inlineImageField(q.images, cache);
-      if (q.explanationImages) q.explanationImages = await inlineImageField(q.explanationImages, cache);
-      if (q.modelAnswerImages) q.modelAnswerImages = await inlineImageField(q.modelAnswerImages, cache);
-      if (q.answerImages) q.answerImages = await inlineImageField(q.answerImages, cache);
-      if (Array.isArray(q.choices)) {
-        q.choices = await Promise.all(q.choices.map(async (c) => {
-          if (c && typeof c === "object") {
-            const next = { ...c };
-            if (next.image) next.image = await inlineImageField(next.image, cache);
-            if (next.images) next.images = await inlineImageField(next.images, cache);
-            return next;
-          }
-          return c;
-        }));
-      }
-      if (Array.isArray(q.pairs)) {
-        q.pairs = await Promise.all(q.pairs.map(async (p) => {
-          if (!p || typeof p !== "object") return p;
-          const next = { ...p };
-          if (next.left && typeof next.left === "object" && next.left.image) {
-            next.left = { ...next.left, image: await inlineImageField(next.left.image, cache) };
-          }
-          if (next.right && typeof next.right === "object" && next.right.image) {
-            next.right = { ...next.right, image: await inlineImageField(next.right.image, cache) };
-          }
-          return next;
-        }));
-      }
+  const [katex, autoRender, originalCss] = await Promise.all([
+    fetchText("./vendor/katex/katex.min.js"),
+    fetchText("./vendor/katex/auto-render.min.js"),
+    fetchText("./vendor/katex/katex.min.css"),
+  ]);
+  const fontNames = [...new Set([...originalCss.matchAll(/url\(fonts\/([^)]+\.woff2)\)/g)].map((match) => match[1]))];
+  const fontData = await Promise.all(fontNames.map(async (name) => {
+    const response = await fetch(`./vendor/katex/fonts/${name}`);
+    if (!response.ok) throw new Error(`Could not load required math font "${name}" (${response.status}).`);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    let binary = "";
+    for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+      binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
     }
+    return [name, `data:font/woff2;base64,${btoa(binary)}`];
+  }));
+  let css = originalCss.replace(/,url\(fonts\/[^)]+\) format\("(?:woff|truetype)"\)/g, "");
+  for (const [name, dataUrl] of fontData) {
+    css = css.replaceAll(`url(fonts/${name})`, `url(${dataUrl})`);
   }
-  return clone;
+  return { katex, autoRender, css };
 }
 
 /**
@@ -2979,7 +3665,8 @@ async function inlineBankImages(bank) {
  */
 export async function downloadOfflineQuizHtml(bank) {
   const preparedBank = await inlineBankImages(bank);
-  const html = buildOfflineQuizHtml(preparedBank);
+  const mathAssets = await loadOfflineMathAssets();
+  const html = buildOfflineQuizHtml(preparedBank, mathAssets);
   const blob = new Blob([html], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const safeTitle = (bank?.title || "question-bank")
