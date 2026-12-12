@@ -33,6 +33,14 @@
       "difficulty": "Intermediate"
     },
     {
+      "id": "mlp-backpropagation",
+      "title": "DL Multilayer Perceptron, Gradient Descent, and Backpropagation (Slide 16)",
+      "file": "mlp-backpropagation.json",
+      "subject": "Deep Learning",
+      "gradeLevel": "University",
+      "difficulty": "Intermediate"
+    },
+    {
       "id": "physics-test1",
       "title": "Physics Test 1 (150 Questions)",
       "file": "physics-test1.json",
