@@ -196,7 +196,7 @@
       "id": "waterfall-methodology",
       "title": "Waterfall Project Management (100 Questions)",
       "file": "waterfall-methodology.json",
-      "subject": "Software Engineering",
+      "subject": "Graduation project",
       "gradeLevel": "University",
       "difficulty": "Beginner"
     },
@@ -204,7 +204,7 @@
       "id": "it-project-management",
       "title": "IT Project Management (50 MCQ Questions)",
       "file": "it-project-management.json",
-      "subject": "Software Engineering",
+      "subject": "Graduation project",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -212,7 +212,7 @@
       "id": "project-management-waterfall",
       "title": "Project Management & Waterfall - 100 Interactive MCQs",
       "file": "project-management-waterfall.json",
-      "subject": "Software Engineering",
+      "subject": "Graduation project",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -252,7 +252,7 @@
       "id": "rad-rapid-application-development",
       "title": "Rapid Application Development (RAD) - 100 MCQs",
       "file": "rad-rapid-application-development.json",
-      "subject": "Software Engineering",
+      "subject": "Graduation project",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     },
@@ -277,6 +277,14 @@
       "title": "PHY301 Test 3",
       "file": "phy301-test3.json",
       "subject": "Physics",
+      "gradeLevel": "University",
+      "difficulty": "Intermediate"
+    },
+    {
+      "id": "agile-project-management-slides-1-16",
+      "title": "Agile Project Management, Slides 1–16",
+      "file": "agile-project-management-slides-1-16.json",
+      "subject": "Graduation project",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
     }

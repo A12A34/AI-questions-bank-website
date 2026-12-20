@@ -1,0 +1,1257 @@
+{
+  "id": "agile-project-management-slides-1-16",
+  "title": "Agile Project Management, Slides 1–16",
+  "description": "100 practice questions covering Agile Project Management (Slides 1–16): 50 MCQs, 25 True/False, and 25 Scenario-Based MCQs.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is the main purpose of the Agile methodology?",
+      "choices": [
+        "To complete the entire project before testing begins.",
+        "To divide projects into smaller parts and improve continuously.",
+        "To prevent customers from changing project requirements.",
+        "To follow a fixed development plan without modifications."
+      ],
+      "answer": 1,
+      "explanation": "Agile divides projects into smaller parts called Sprints and allows teams to review and improve their work continuously."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is a Sprint in Agile?",
+      "choices": [
+        "A long period dedicated to project documentation.",
+        "A meeting used to evaluate customer satisfaction.",
+        "A short period dedicated to completing specific tasks.",
+        "A final stage used to maintain released software."
+      ],
+      "answer": 2,
+      "explanation": "A Sprint is a short development period during which the team completes a specific amount of planned work."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "Why is Agile considered an iterative methodology?",
+      "choices": [
+        "Because teams repeat development and improvement cycles.",
+        "Because teams follow the same plan without changing it.",
+        "Because developers complete every feature simultaneously.",
+        "Because customers participate only after project completion."
+      ],
+      "answer": 0,
+      "explanation": "Agile teams repeatedly develop, review, and improve their products through iterations."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "When was incremental development first used by the professionals mentioned in the presentation?",
+      "choices": [
+        "1947",
+        "1967",
+        "2001",
+        "1957"
+      ],
+      "answer": 3,
+      "explanation": "Bernie Dimsdale, John von Neumann, Herb Jacobs, and Gerald Weinberg used incremental development techniques in 1957."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "When was modern Agile officially introduced?",
+      "choices": [
+        "1995",
+        "2001",
+        "2005",
+        "2010"
+      ],
+      "answer": 1,
+      "explanation": "Modern Agile was officially introduced in 2001 through the Manifesto for Agile Software Development."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "How many software development professionals participated in the 2001 meeting?",
+      "choices": [
+        "12 professionals.",
+        "15 professionals.",
+        "17 professionals.",
+        "20 professionals."
+      ],
+      "answer": 2,
+      "explanation": "A group of 17 software development professionals met to discuss alternative development methodologies."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "Which of the following represents one of the four Agile values?",
+      "choices": [
+        "Following a plan over responding to change.",
+        "Comprehensive documentation over working software.",
+        "Contract negotiation over customer collaboration.",
+        "Individuals over processes and tools."
+      ],
+      "answer": 3,
+      "explanation": "Agile values individuals and interactions over processes and tools."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What does \"Working software over comprehensive documentation\" emphasize?",
+      "choices": [
+        "Developing functional software is more important than excessive documentation.",
+        "Preparing documentation is more important than testing software.",
+        "Avoiding documentation completely throughout development.",
+        "Completing documentation before starting any development."
+      ],
+      "answer": 0,
+      "explanation": "Agile prioritizes working software, although documentation is still useful and necessary."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "Which Agile value encourages teams to accept changing requirements?",
+      "choices": [
+        "Customer collaboration over contract negotiation.",
+        "Responding to change over following a plan.",
+        "Individuals over processes and tools.",
+        "Working software over comprehensive documentation."
+      ],
+      "answer": 1,
+      "explanation": "Agile allows teams to adapt their plans when requirements or circumstances change."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is the highest priority according to the first Agile principle?",
+      "choices": [
+        "Reducing the number of developers.",
+        "Completing documentation before development.",
+        "Increasing the length of every Sprint.",
+        "Achieving customer satisfaction."
+      ],
+      "answer": 3,
+      "explanation": "Customer satisfaction is achieved through rapid and continuous delivery of valuable software."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "How does Agile treat changing requirements?",
+      "choices": [
+        "It accepts changes at different stages of development.",
+        "It accepts changes only before development begins.",
+        "It prevents changes after the first Sprint ends.",
+        "It accepts changes only after the product is released."
+      ],
+      "answer": 0,
+      "explanation": "Agile welcomes changing requirements, even during later stages of development."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is the main purpose of frequent software delivery?",
+      "choices": [
+        "To reduce communication between developers and customers.",
+        "To delay testing until the final development stage.",
+        "To provide working software in short periods.",
+        "To avoid collecting feedback during development."
+      ],
+      "answer": 2,
+      "explanation": "Frequent delivery allows customers to evaluate progress and provide feedback earlier."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "According to Agile principles, who should work together throughout development?",
+      "choices": [
+        "Developers and customers only after release.",
+        "Developers, end users, and stakeholders.",
+        "Project managers and customers only.",
+        "Designers and developers without stakeholders."
+      ],
+      "answer": 1,
+      "explanation": "Continuous collaboration between developers, end users, and stakeholders helps achieve better results."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "Which communication method is considered most effective in the Agile principles?",
+      "choices": [
+        "Sending weekly written reports.",
+        "Communicating through automated notifications.",
+        "Sharing information through documentation only.",
+        "Face-to-face communication."
+      ],
+      "answer": 3,
+      "explanation": "Direct communication is considered an effective and efficient way to share information."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is the ultimate measure of progress according to Agile principle 7?",
+      "choices": [
+        "The number of completed meetings.",
+        "The amount of documentation produced.",
+        "The amount of working software delivered.",
+        "The number of developers participating."
+      ],
+      "answer": 2,
+      "explanation": "Working software is the primary measure of progress and success."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What does sustainable development mean in Agile?",
+      "choices": [
+        "Maintaining a steady and continuous development pace.",
+        "Completing all tasks regardless of team capacity.",
+        "Increasing working hours during every Sprint.",
+        "Avoiding changes to development schedules."
+      ],
+      "answer": 0,
+      "explanation": "Agile encourages teams to maintain a sustainable pace rather than constantly overworking."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "Why is technical excellence important in Agile?",
+      "choices": [
+        "It reduces the need for customer communication.",
+        "It eliminates the need for project planning.",
+        "It prevents teams from changing requirements.",
+        "It improves software quality and maintainability."
+      ],
+      "answer": 3,
+      "explanation": "Good design and technical excellence make software easier to maintain and improve."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What does the simplicity principle encourage?",
+      "choices": [
+        "Adding extra features to increase product complexity.",
+        "Reducing unnecessary work and focusing on essentials.",
+        "Avoiding communication between project members.",
+        "Replacing functional software with documentation."
+      ],
+      "answer": 1,
+      "explanation": "Agile encourages teams to avoid unnecessary work and focus on valuable tasks."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is a characteristic of self-organizing teams?",
+      "choices": [
+        "They depend on customers to assign every task.",
+        "They require managers to control every decision.",
+        "They organize their work and decide how to complete it.",
+        "They avoid communicating about project responsibilities."
+      ],
+      "answer": 2,
+      "explanation": "Self-organizing teams manage their own work and make decisions about completing tasks."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What should Agile teams do at regular intervals?",
+      "choices": [
+        "Reflect on their performance and identify improvements.",
+        "Replace all existing project requirements.",
+        "Stop development until customers approve everything.",
+        "Rewrite all documentation after each meeting."
+      ],
+      "answer": 0,
+      "explanation": "Regular reflection helps teams improve efficiency and their development process."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "How many phases are included in the Agile software development lifecycle described in the presentation?",
+      "choices": [
+        "4 phases.",
+        "5 phases.",
+        "7 phases.",
+        "6 phases."
+      ],
+      "answer": 3,
+      "explanation": "The six phases are Concept, Inception, Iteration, Release, Maintenance, and Retirement."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "Which phase focuses on defining project scope and priorities?",
+      "choices": [
+        "Inception.",
+        "Concept.",
+        "Iteration.",
+        "Maintenance."
+      ],
+      "answer": 1,
+      "explanation": "Concept defines what the project should achieve and identifies its priorities."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is the main purpose of the Inception phase?",
+      "choices": [
+        "To provide technical support after release.",
+        "To identify the end of the product lifespan.",
+        "To build the Agile team according to project requirements.",
+        "To demonstrate the final working product."
+      ],
+      "answer": 2,
+      "explanation": "Inception focuses on selecting and organizing the team needed for the project."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "During which phase does the team create code while considering customer feedback?",
+      "choices": [
+        "Iteration.",
+        "Retirement.",
+        "Maintenance.",
+        "Concept."
+      ],
+      "answer": 0,
+      "explanation": "Iteration involves developing and improving software using customer feedback."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is the primary focus of the Release phase?",
+      "choices": [
+        "Selecting the project team.",
+        "Defining the project scope.",
+        "Identifying the product's priorities.",
+        "Testing code and troubleshooting problems."
+      ],
+      "answer": 3,
+      "explanation": "During Release, the team tests the software and fixes identified issues."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "Which phase provides ongoing technical support?",
+      "choices": [
+        "Concept.",
+        "Maintenance.",
+        "Inception.",
+        "Retirement."
+      ],
+      "answer": 1,
+      "explanation": "Maintenance ensures that the product remains functional through support and bug fixes."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What happens during the Retirement phase?",
+      "choices": [
+        "The project team starts writing its first code.",
+        "The customer defines the initial requirements.",
+        "The product reaches the end of its lifespan.",
+        "The team prepares the first working prototype."
+      ],
+      "answer": 2,
+      "explanation": "Retirement marks the end of a product's lifespan, often when a replacement begins."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "Which of the following is a benefit of Agile?",
+      "choices": [
+        "Rapid progress.",
+        "Fixed requirements.",
+        "Reduced customer participation.",
+        "Complete avoidance of feedback."
+      ],
+      "answer": 0,
+      "explanation": "Agile reduces the time needed to complete project stages and allows teams to demonstrate progress quickly."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What does customer and stakeholder alignment help achieve?",
+      "choices": [
+        "Reducing the number of software features.",
+        "Preventing customers from requesting changes.",
+        "Eliminating the need for project demonstrations.",
+        "Producing results that satisfy the right people."
+      ],
+      "answer": 3,
+      "explanation": "Agile uses customer concerns and stakeholder feedback to guide development."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "Which benefit allows teams to repeatedly improve their work?",
+      "choices": [
+        "Rapid progress.",
+        "Continuous improvement.",
+        "Customer alignment.",
+        "Project retirement."
+      ],
+      "answer": 1,
+      "explanation": "Continuous improvement allows teams to review their work and make changes to achieve better results."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is Scrum?",
+      "choices": [
+        "A project documentation standard.",
+        "A software testing application.",
+        "An Agile framework for managing product development.",
+        "A programming language used for software development."
+      ],
+      "answer": 2,
+      "explanation": "Scrum is an Agile framework that organizes development through iterative Sprints."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is the main development structure used in Scrum?",
+      "choices": [
+        "Iterative Sprints.",
+        "Fixed annual development stages.",
+        "Independent documentation cycles.",
+        "Single-stage product development."
+      ],
+      "answer": 0,
+      "explanation": "Scrum divides development into Sprints to organize and manage work."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "According to the presentation, how long does a Scrum Sprint last?",
+      "choices": [
+        "1–2 days.",
+        "2–6 months.",
+        "6–12 weeks.",
+        "1–4 weeks."
+      ],
+      "answer": 3,
+      "explanation": "The presentation describes Scrum Sprints as lasting between 1 and 4 weeks."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What makes Scrum an experimental framework?",
+      "choices": [
+        "It requires teams to follow the original plan permanently.",
+        "It allows teams to test ideas, reflect, and adjust.",
+        "It prevents teams from collecting customer feedback.",
+        "It focuses on completing tasks without evaluating results."
+      ],
+      "answer": 1,
+      "explanation": "Scrum encourages teams to create hypotheses, test them, review results, and make adjustments."
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "How many main Scrum ceremonies are mentioned in the presentation?",
+      "choices": [
+        "2 ceremonies.",
+        "3 ceremonies.",
+        "4 ceremonies.",
+        "6 ceremonies."
+      ],
+      "answer": 2,
+      "explanation": "The four ceremonies are Sprint Planning, Sprint Demo, Daily Standup, and Retrospective."
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is the main purpose of Sprint Planning?",
+      "choices": [
+        "Determining what work should be completed in the upcoming Sprint.",
+        "Reviewing what went wrong during the previous Sprint.",
+        "Demonstrating all the software features to customers.",
+        "Providing technical support for the released product."
+      ],
+      "answer": 0,
+      "explanation": "Sprint Planning determines the tasks the team will work on during the next Sprint."
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What happens during a Sprint Demo?",
+      "choices": [
+        "The team selects tasks for the next Sprint.",
+        "The team discusses its internal communication problems.",
+        "The team assigns every employee a new role.",
+        "The team demonstrates what it has completed."
+      ],
+      "answer": 3,
+      "explanation": "A Sprint Demo allows the team to show the work completed during the Sprint."
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "How long is a Daily Standup according to the presentation?",
+      "choices": [
+        "10 minutes.",
+        "15 minutes.",
+        "30 minutes.",
+        "60 minutes."
+      ],
+      "answer": 1,
+      "explanation": "The presentation describes the Daily Standup as a 15-minute meeting."
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is the main purpose of a Retrospective?",
+      "choices": [
+        "To assign new customers to the development team.",
+        "To demonstrate the completed software to customers.",
+        "To review performance and identify improvements.",
+        "To determine the entire product's initial requirements."
+      ],
+      "answer": 2,
+      "explanation": "The Retrospective reviews what went well and what did not, then identifies actions for improvement."
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "Who represents the interests of the business in Scrum?",
+      "choices": [
+        "Product Owner.",
+        "Scrum Master.",
+        "Software Developer.",
+        "End User."
+      ],
+      "answer": 0,
+      "explanation": "The Product Owner represents business interests and owns the Product Backlog."
+    },
+    {
+      "id": "q41",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is the main responsibility of the Scrum Master?",
+      "choices": [
+        "Writing every feature in the product.",
+        "Approving every customer requirement.",
+        "Managing the company's financial budget.",
+        "Minimizing obstacles that prevent work from getting done."
+      ],
+      "answer": 3,
+      "explanation": "The Scrum Master helps the team overcome roadblocks and supports the Scrum process."
+    },
+    {
+      "id": "q42",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is a Product Backlog?",
+      "choices": [
+        "A list of completed tasks from previous Sprints.",
+        "A prioritized list of features and work needed for the product.",
+        "A list of employees assigned to a particular project.",
+        "A schedule containing only the team's daily meetings."
+      ],
+      "answer": 1,
+      "explanation": "The Product Backlog contains prioritized features, tasks, and issues needed to complete the product."
+    },
+    {
+      "id": "q43",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "Who owns the Product Backlog?",
+      "choices": [
+        "Scrum Master.",
+        "Development Team.",
+        "Product Owner.",
+        "Customer Support Team."
+      ],
+      "answer": 2,
+      "explanation": "The Product Owner owns and prioritizes the Product Backlog."
+    },
+    {
+      "id": "q44",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is a Sprint Backlog?",
+      "choices": [
+        "A selection of tasks planned for a specific Sprint.",
+        "A complete list of all future company projects.",
+        "A record of all completed product releases.",
+        "A collection of customer complaints after release."
+      ],
+      "answer": 0,
+      "explanation": "The Sprint Backlog contains the tasks selected from the Product Backlog for the upcoming Sprint."
+    },
+    {
+      "id": "q45",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "How are tasks selected for the Sprint Backlog?",
+      "choices": [
+        "By selecting tasks randomly from the entire product.",
+        "By choosing only the tasks requested by developers.",
+        "By selecting the oldest tasks regardless of priority.",
+        "By selecting prioritized tasks according to team capacity."
+      ],
+      "answer": 3,
+      "explanation": "Tasks are selected from the top of the Product Backlog until the team's capacity is reached."
+    },
+    {
+      "id": "q46",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is the main purpose of a Scrum Board?",
+      "choices": [
+        "To calculate the project's total financial cost.",
+        "To visualize and track work during a Sprint.",
+        "To document every customer communication.",
+        "To determine the company's annual objectives."
+      ],
+      "answer": 1,
+      "explanation": "A Scrum Board visually displays the status of tasks during a Sprint."
+    },
+    {
+      "id": "q47",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What does the \"To Do\" column represent?",
+      "choices": [
+        "Tasks that have already been completed.",
+        "Tasks that are currently being developed.",
+        "Tasks that have not started yet.",
+        "Tasks that have been permanently cancelled."
+      ],
+      "answer": 2,
+      "explanation": "The To Do column contains tasks waiting to be started."
+    },
+    {
+      "id": "q48",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What does the \"In Progress\" column represent?",
+      "choices": [
+        "Tasks currently being worked on.",
+        "Tasks waiting for the next project.",
+        "Tasks that have been fully completed.",
+        "Tasks that have been removed from the backlog."
+      ],
+      "answer": 0,
+      "explanation": "In Progress contains tasks that developers are currently working on."
+    },
+    {
+      "id": "q49",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What does the \"Done\" column represent?",
+      "choices": [
+        "Tasks that require additional planning.",
+        "Tasks that have not been assigned.",
+        "Tasks waiting for development to begin.",
+        "Tasks that have been completed."
+      ],
+      "answer": 3,
+      "explanation": "Done contains completed tasks."
+    },
+    {
+      "id": "q50",
+      "type": "mcq",
+      "topic": "Multiple-Choice Questions",
+      "prompt": "What is the key benefit of using a Scrum Board?",
+      "choices": [
+        "Eliminating the need for Sprint Planning.",
+        "Increasing transparency in project management.",
+        "Preventing changes to the Sprint Backlog.",
+        "Replacing communication between team members."
+      ],
+      "answer": 1,
+      "explanation": "Scrum Boards make project progress visible, helping everyone understand the status of tasks."
+    },
+    {
+      "id": "q51",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "Agile divides projects into smaller development periods called Sprints.",
+      "answer": true,
+      "explanation": "Sprints allow teams to complete smaller portions of a project and review their progress."
+    },
+    {
+      "id": "q52",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "Agile is a methodology that requires teams to follow their original plan without changes.",
+      "answer": false,
+      "explanation": "Agile encourages teams to respond to changing requirements and adjust their plans."
+    },
+    {
+      "id": "q53",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "Modern Agile was officially introduced in 2001.",
+      "answer": true,
+      "explanation": "The Manifesto for Agile Software Development was introduced in 2001."
+    },
+    {
+      "id": "q54",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "The Agile Manifesto was created by a group of 25 software development professionals.",
+      "answer": false,
+      "explanation": "The group consisted of 17 software development professionals."
+    },
+    {
+      "id": "q55",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "Agile values processes and tools more than individuals and interactions.",
+      "answer": false,
+      "explanation": "Agile prioritizes individuals and interactions over processes and tools."
+    },
+    {
+      "id": "q56",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "Agile encourages customer collaboration throughout development.",
+      "answer": true,
+      "explanation": "Customer feedback helps guide the development process."
+    },
+    {
+      "id": "q57",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "Agile allows changing requirements only during the Concept phase.",
+      "answer": false,
+      "explanation": "Agile welcomes changing requirements at different stages, even late in development."
+    },
+    {
+      "id": "q58",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "Working software is considered the ultimate measure of success in Agile.",
+      "answer": true,
+      "explanation": "Agile emphasizes delivering functional software as the main measure of progress."
+    },
+    {
+      "id": "q59",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "Sustainable development encourages teams to maintain a continuous and steady working pace.",
+      "answer": true,
+      "explanation": "Agile promotes a sustainable pace rather than continuous overworking."
+    },
+    {
+      "id": "q60",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "Self-organizing teams depend on managers to control every development decision.",
+      "answer": false,
+      "explanation": "Self-organizing teams manage their own work and make decisions about completing tasks."
+    },
+    {
+      "id": "q61",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "The Agile software development lifecycle described in the presentation has 6 phases.",
+      "answer": true,
+      "explanation": "The phases are Concept, Inception, Iteration, Release, Maintenance, and Retirement."
+    },
+    {
+      "id": "q62",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "The Inception phase focuses on providing ongoing technical support.",
+      "answer": false,
+      "explanation": "Inception focuses on building the Agile team. Maintenance provides ongoing technical support."
+    },
+    {
+      "id": "q63",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "The Iteration phase involves creating code while considering customer feedback.",
+      "answer": true,
+      "explanation": "Teams develop and improve software using feedback during Iteration."
+    },
+    {
+      "id": "q64",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "The Release phase focuses on testing code and troubleshooting problems.",
+      "answer": true,
+      "explanation": "Testing and fixing issues are important activities during Release."
+    },
+    {
+      "id": "q65",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "The Retirement phase marks the beginning of the product's development.",
+      "answer": false,
+      "explanation": "Retirement marks the end of the product's lifespan."
+    },
+    {
+      "id": "q66",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "Rapid progress is one of the main benefits of Agile.",
+      "answer": true,
+      "explanation": "Agile reduces the time needed to complete project stages and allows early demonstrations."
+    },
+    {
+      "id": "q67",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "Continuous improvement means that teams should avoid reviewing their completed work.",
+      "answer": false,
+      "explanation": "Continuous improvement requires teams to review their work and make necessary changes."
+    },
+    {
+      "id": "q68",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "Scrum is an Agile framework that uses iterative Sprints.",
+      "answer": true,
+      "explanation": "Scrum organizes product development through short development cycles."
+    },
+    {
+      "id": "q69",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "According to the presentation, Scrum Sprints last between 2 and 8 weeks.",
+      "answer": false,
+      "explanation": "The presentation specifies a Sprint duration of 1–4 weeks."
+    },
+    {
+      "id": "q70",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "Sprint Planning is used to determine what the team should complete during the upcoming Sprint.",
+      "answer": true,
+      "explanation": "Sprint Planning establishes the work planned for the next Sprint."
+    },
+    {
+      "id": "q71",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "A Sprint Demo is mainly used to identify what went wrong during the previous Sprint.",
+      "answer": false,
+      "explanation": "A Sprint Demo demonstrates completed work. A Retrospective reviews what went well and what needs improvement."
+    },
+    {
+      "id": "q72",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "A Daily Standup is described as a 15-minute meeting.",
+      "answer": true,
+      "explanation": "The presentation identifies the Daily Standup as a 15-minute synchronization meeting."
+    },
+    {
+      "id": "q73",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "The Product Owner owns the Sprint Backlog.",
+      "answer": false,
+      "explanation": "The Product Owner owns the Product Backlog. The Sprint Backlog contains work selected for the Sprint."
+    },
+    {
+      "id": "q74",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "The Scrum Master helps minimize obstacles that prevent the team from completing its work.",
+      "answer": true,
+      "explanation": "Removing or minimizing roadblocks is an important Scrum Master responsibility."
+    },
+    {
+      "id": "q75",
+      "type": "tf",
+      "topic": "True or False",
+      "prompt": "A Scrum Board increases transparency by showing tasks in different workflow stages.",
+      "answer": true,
+      "explanation": "Columns such as To Do, In Progress, and Done allow everyone to see project progress."
+    },
+    {
+      "id": "q76",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A software development team is building a mobile application. Instead of developing the entire application at once, the team first develops the login system, then the registration system, and finally the payment system. After each development period, the team reviews its work.\n\nWhich methodology is the team using?",
+      "choices": [
+        "Waterfall methodology.",
+        "Traditional project management.",
+        "Agile methodology.",
+        "Sequential documentation methodology."
+      ],
+      "answer": 2,
+      "explanation": "Agile divides projects into smaller Sprints and encourages teams to review and improve their work after each Sprint."
+    },
+    {
+      "id": "q77",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A customer requests an additional feature after the development team has already started working on the project. The team accepts the request and adjusts its development priorities.\n\nWhich Agile value does this demonstrate?",
+      "choices": [
+        "Responding to change over following a plan.",
+        "Working software over comprehensive documentation.",
+        "Individuals over processes and tools.",
+        "Customer collaboration over contract negotiation."
+      ],
+      "answer": 0,
+      "explanation": "Agile allows teams to adapt to changing requirements, even during later stages of development."
+    },
+    {
+      "id": "q78",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A software company spends most of its development time preparing detailed documents. However, the actual application contains many errors and does not work correctly.\n\nWhat should the company prioritize according to Agile?",
+      "choices": [
+        "Preparing additional documentation before testing.",
+        "Increasing the number of project meetings.",
+        "Following the original development schedule.",
+        "Developing functional software and improving its quality."
+      ],
+      "answer": 3,
+      "explanation": "Agile prioritizes working software over comprehensive documentation."
+    },
+    {
+      "id": "q79",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A development team regularly communicates with customers and asks them to test newly developed features. The team uses their feedback to decide what to improve.\n\nWhich Agile principle is demonstrated?",
+      "choices": [
+        "Maintaining a sustainable development pace.",
+        "Working together with customers and stakeholders.",
+        "Encouraging self-organizing development teams.",
+        "Focusing on technical excellence and design."
+      ],
+      "answer": 1,
+      "explanation": "Agile encourages continuous collaboration between developers, customers, and stakeholders."
+    },
+    {
+      "id": "q80",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A team is constantly working overtime to finish its tasks. Developers become exhausted, and the quality of the software decreases.\n\nWhat should the team apply?",
+      "choices": [
+        "Frequent software releases.",
+        "Comprehensive project documentation.",
+        "Sustainable development.",
+        "Product retirement."
+      ],
+      "answer": 2,
+      "explanation": "Sustainable development encourages teams to maintain a steady working pace without constantly overworking."
+    },
+    {
+      "id": "q81",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A company has an idea for a new school management system. Before starting development, the project manager identifies the project's objectives, scope, and priorities.\n\nWhich Agile phase is taking place?",
+      "choices": [
+        "Concept.",
+        "Inception.",
+        "Iteration.",
+        "Maintenance."
+      ],
+      "answer": 0,
+      "explanation": "The Concept phase defines the project scope and priorities."
+    },
+    {
+      "id": "q82",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "After defining the project requirements, a company selects programmers, designers, and testers to work on the school management system.\n\nWhich phase does this represent?",
+      "choices": [
+        "Release.",
+        "Retirement.",
+        "Concept.",
+        "Inception."
+      ],
+      "answer": 3,
+      "explanation": "Inception focuses on building the Agile team according to project requirements."
+    },
+    {
+      "id": "q83",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A development team creates a new registration feature. Customers test it and suggest improvements, so the developers update the code.\n\nWhich phase is being demonstrated?",
+      "choices": [
+        "Maintenance.",
+        "Iteration.",
+        "Retirement.",
+        "Concept."
+      ],
+      "answer": 1,
+      "explanation": "Iteration involves developing code and improving it based on customer feedback."
+    },
+    {
+      "id": "q84",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A software team has finished developing an application. Before making it available to customers, the developers test the application and fix several bugs.\n\nWhich phase is taking place?",
+      "choices": [
+        "Inception.",
+        "Maintenance.",
+        "Release.",
+        "Retirement."
+      ],
+      "answer": 2,
+      "explanation": "Release involves testing the software and troubleshooting problems before release."
+    },
+    {
+      "id": "q85",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A school has released its management system. Several months later, students report technical problems, and the development team provides updates and fixes the bugs.\n\nWhich phase does this represent?",
+      "choices": [
+        "Maintenance.",
+        "Concept.",
+        "Inception.",
+        "Iteration."
+      ],
+      "answer": 0,
+      "explanation": "Maintenance provides ongoing technical support to keep the product working correctly."
+    },
+    {
+      "id": "q86",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A company decides to stop supporting its old application because a newer system has replaced it.\n\nWhich Agile phase is being demonstrated?",
+      "choices": [
+        "Release.",
+        "Iteration.",
+        "Inception.",
+        "Retirement."
+      ],
+      "answer": 3,
+      "explanation": "Retirement marks the end of a product's lifespan."
+    },
+    {
+      "id": "q87",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A software team develops a working prototype within a short period. Customers test it immediately and provide feedback before the entire project is completed.\n\nWhich Agile benefit is demonstrated?",
+      "choices": [
+        "Product retirement.",
+        "Rapid progress.",
+        "Sustainable development.",
+        "Technical excellence."
+      ],
+      "answer": 1,
+      "explanation": "Rapid progress allows teams to demonstrate working prototypes and receive feedback early."
+    },
+    {
+      "id": "q88",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A company develops a website based on customer feedback. The customer requests several changes, and the team adjusts the product to better match the customer's expectations.\n\nWhich Agile benefit is demonstrated?",
+      "choices": [
+        "Continuous improvement.",
+        "Rapid progress.",
+        "Customer and stakeholder alignment.",
+        "Product retirement."
+      ],
+      "answer": 2,
+      "explanation": "Customer and stakeholder alignment ensures that the product meets the needs of the right people."
+    },
+    {
+      "id": "q89",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A development team reviews its previous work after every Sprint. It identifies mistakes and changes its development process to improve the next Sprint.\n\nWhich Agile benefit is demonstrated?",
+      "choices": [
+        "Continuous improvement.",
+        "Customer and stakeholder alignment.",
+        "Product maintenance.",
+        "Project documentation."
+      ],
+      "answer": 0,
+      "explanation": "Continuous improvement involves reviewing work and making changes to achieve better results."
+    },
+    {
+      "id": "q90",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A company wants to manage its software development using an Agile framework that organizes work into short, iterative Sprints and includes structured team meetings.\n\nWhich framework should it use?",
+      "choices": [
+        "Waterfall.",
+        "Traditional project management.",
+        "Sequential development.",
+        "Scrum."
+      ],
+      "answer": 3,
+      "explanation": "Scrum is an Agile framework that organizes development through iterative Sprints and ceremonies."
+    },
+    {
+      "id": "q91",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "At the beginning of a new Sprint, a team meets to decide which features should be developed and what tasks should be completed.\n\nWhich Scrum ceremony is taking place?",
+      "choices": [
+        "Retrospective.",
+        "Sprint Planning.",
+        "Sprint Demo.",
+        "Daily Standup."
+      ],
+      "answer": 1,
+      "explanation": "Sprint Planning determines the work that the team will complete during the upcoming Sprint."
+    },
+    {
+      "id": "q92",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "At the end of a Sprint, developers present the completed registration and login systems to the customer.\n\nWhich Scrum ceremony is being performed?",
+      "choices": [
+        "Daily Standup.",
+        "Sprint Planning.",
+        "Sprint Demo.",
+        "Retrospective."
+      ],
+      "answer": 2,
+      "explanation": "Sprint Demo allows the team to demonstrate the work completed during the Sprint."
+    },
+    {
+      "id": "q93",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "Every morning, a software development team meets for 15 minutes to discuss progress and problems affecting their work.\n\nWhich Scrum ceremony is this?",
+      "choices": [
+        "Daily Standup.",
+        "Sprint Demo.",
+        "Retrospective.",
+        "Sprint Planning."
+      ],
+      "answer": 0,
+      "explanation": "Daily Standup is a short meeting used to synchronize the team's work."
+    },
+    {
+      "id": "q94",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "After completing a Sprint, a team discusses why some tasks were delayed and agrees to improve communication during the next Sprint.\n\nWhich Scrum ceremony is taking place?",
+      "choices": [
+        "Sprint Demo.",
+        "Sprint Planning.",
+        "Daily Standup.",
+        "Retrospective."
+      ],
+      "answer": 3,
+      "explanation": "A Retrospective reviews what went well and what needs improvement."
+    },
+    {
+      "id": "q95",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A company needs someone to represent business interests, manage product priorities, and own the Product Backlog.\n\nWhich Scrum role is responsible?",
+      "choices": [
+        "Scrum Master.",
+        "Product Owner.",
+        "Software Developer.",
+        "Customer Support Specialist."
+      ],
+      "answer": 1,
+      "explanation": "The Product Owner represents business interests and owns the Product Backlog."
+    },
+    {
+      "id": "q96",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A development team is unable to complete its tasks because communication problems and other obstacles are slowing down the work. One team member helps the developers overcome these obstacles.\n\nWhich Scrum role is this person performing?",
+      "choices": [
+        "Product Owner.",
+        "End User.",
+        "Scrum Master.",
+        "Customer Representative."
+      ],
+      "answer": 2,
+      "explanation": "The Scrum Master helps minimize obstacles that prevent the team from completing its work."
+    },
+    {
+      "id": "q97",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A company has 10 features that need to be developed for its new application. The features are organized according to their importance, and the Product Owner manages the list.\n\nWhat is this list called?",
+      "choices": [
+        "Product Backlog.",
+        "Sprint Backlog.",
+        "Scrum Board.",
+        "Daily Report."
+      ],
+      "answer": 0,
+      "explanation": "The Product Backlog is the prioritized list of features and work needed for the product."
+    },
+    {
+      "id": "q98",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A development team selects 3 high-priority tasks from the Product Backlog because those are the tasks it can complete during the upcoming Sprint.\n\nWhat has the team created?",
+      "choices": [
+        "Product Roadmap.",
+        "Retrospective Report.",
+        "Maintenance Plan.",
+        "Sprint Backlog."
+      ],
+      "answer": 3,
+      "explanation": "The Sprint Backlog contains selected tasks from the Product Backlog that the team plans to complete during the Sprint."
+    },
+    {
+      "id": "q99",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A project manager uses a board containing 3 columns: To Do, In Progress, and Done. Developers move tasks between the columns as their work progresses.\n\nWhat tool is being used?",
+      "choices": [
+        "Product Backlog.",
+        "Scrum Board.",
+        "Sprint Demo.",
+        "Retrospective Report."
+      ],
+      "answer": 1,
+      "explanation": "A Scrum Board visually tracks tasks and their progress during a Sprint."
+    },
+    {
+      "id": "q100",
+      "type": "mcq",
+      "topic": "Scenario-Based Questions",
+      "prompt": "A company wants all team members to understand which tasks are waiting, which are being developed, and which have been completed. The company also wants to make project progress visible to everyone.\n\nWhat is the main benefit of using a Scrum Board?",
+      "choices": [
+        "Increasing the team's documentation workload.",
+        "Preventing changes to project requirements.",
+        "Increasing transparency in project management.",
+        "Replacing communication between team members."
+      ],
+      "answer": 2,
+      "explanation": "A Scrum Board increases transparency by making task status and project progress visible to the entire team."
+    }
+  ]
+}

@@ -33,7 +33,7 @@ const TYPE_LABELS = {
 const TYPE_ORDER = ["mcq", "coding", "tf", "multi", "numeric", "match", "fill", "writing", "essay", "reading"];
 
 const ARABIC_RE = /[\u0600-\u06FF]/;
-const SUBJECT_FOLDERS = ["Machine Learning", "Deep Learning", "Internet of Things", "Arabic", "Islamic Studies", "Mathematics", "Biology", "Software Engineering", "Physics", "Chemistry", "History"];
+const SUBJECT_FOLDERS = ["Machine Learning", "Deep Learning", "Internet of Things", "Arabic", "Islamic Studies", "Mathematics", "Biology", "Graduation project", "Physics", "Chemistry", "History"];
 const DEFAULT_FOLDER_PERMISSION = "public";
 const FEEDBACK_CATEGORIES = {
   bug: "Bug or error",
@@ -235,7 +235,10 @@ const SUBJECT_ALIASES = {
   DL: "Deep Learning",
   IoT: "Internet of Things",
   Math: "Mathematics",
-  GRD: "Software Engineering",
+  GRD: "Graduation project",
+  "Software Engineering": "Graduation project",
+  Islamic: "Islamic Studies",
+  islamic: "Islamic Studies",
   phyisics: "Physics",
   physics: "Physics",
   chemistry: "Chemistry",
@@ -294,7 +297,7 @@ function visibleFolders() {
 function folderForBank(bank) {
   const assignedName = normalizeSubjectName(state.folderAssignments[bank.id] || bank.subject);
   const configured = state.folders.find((folder) => folder.name === assignedName);
-  return configured ? configured.name : (assignedName || "Software Engineering");
+  return configured ? configured.name : (assignedName || "Graduation project");
 }
 
 function folderNames() {
