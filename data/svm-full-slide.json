@@ -1,0 +1,1807 @@
+{
+  "id": "svm-full-slide",
+  "title": "SVM full slide",
+  "description": "150 practice questions on Support Vector Machines (SVM): 50 MCQs, 50 True/False, and 50 Scenario-Based MCQs.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What is the primary objective of a Support Vector Machine in classification?",
+      "choices": [
+        "Reduce the number of features in the training dataset.",
+        "Maximize the margin between different classes.",
+        "Minimize the distance between all training observations.",
+        "Increase the number of correctly identified support vectors."
+      ],
+      "answer": 1,
+      "explanation": "SVM searches for an optimal hyperplane that maximizes the margin between the closest points of different classes."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which statement best describes a hyperplane in SVM?",
+      "choices": [
+        "A collection of points belonging to the same class.",
+        "A mathematical function that calculates prediction errors.",
+        "A group of vectors representing the training dataset.",
+        "A decision boundary separating different classes."
+      ],
+      "answer": 3,
+      "explanation": "A hyperplane separates different classes in the feature space. Its equation in linear classification is wx + b = 0."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What makes support vectors particularly important in an SVM model?",
+      "choices": [
+        "They determine the position of the hyperplane and margin.",
+        "They represent every observation in the training dataset.",
+        "They calculate the distance between unrelated data points.",
+        "They automatically remove incorrectly classified observations."
+      ],
+      "answer": 0,
+      "explanation": "Support vectors are the closest observations to the hyperplane and play a crucial role in determining its position."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "If an SVM finds several possible separating hyperplanes, which one should it select?",
+      "choices": [
+        "The one closest to the largest number of observations.",
+        "The one that produces the smallest training dataset.",
+        "The one maximizing the margin between classes.",
+        "The one that passes through the most support vectors."
+      ],
+      "answer": 2,
+      "explanation": "SVM selects the hyperplane with the maximum margin, providing the greatest separation between the nearest observations of both classes."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What does the margin represent in SVM?",
+      "choices": [
+        "The total distance between observations belonging to one class.",
+        "The distance between the hyperplane and the support vectors.",
+        "The number of incorrectly classified observations in training.",
+        "The difference between training and testing accuracy."
+      ],
+      "answer": 1,
+      "explanation": "The margin measures the distance between the separating hyperplane and the closest data points."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which situation is most appropriate for using a hard-margin SVM?",
+      "choices": [
+        "The classes contain several overlapping observations.",
+        "The dataset contains substantial measurement noise.",
+        "The classes cannot be separated by any linear boundary.",
+        "The dataset can be perfectly separated without errors."
+      ],
+      "answer": 3,
+      "explanation": "Hard-margin SVM requires perfect separation and does not allow misclassified training observations."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What is the main purpose of introducing slack variables in soft-margin SVM?",
+      "choices": [
+        "Allow certain margin violations and misclassifications.",
+        "Remove every observation that is close to the boundary.",
+        "Increase the number of dimensions in the dataset.",
+        "Guarantee that all training observations are correctly classified."
+      ],
+      "answer": 0,
+      "explanation": "Slack variables allow some observations to violate the margin, creating a balance between margin maximization and classification errors."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What happens when the value of C increases?",
+      "choices": [
+        "Misclassification penalties become less important.",
+        "The algorithm automatically removes all outliers.",
+        "Misclassification penalties become stricter.",
+        "The kernel function becomes unnecessary."
+      ],
+      "answer": 2,
+      "explanation": "A higher C places a stronger penalty on misclassification and margin violations."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What is the main purpose of hinge loss?",
+      "choices": [
+        "Calculate the number of features used by the model.",
+        "Penalize incorrect classifications and margin violations.",
+        "Measure the total distance between two classes.",
+        "Determine the number of support vectors automatically."
+      ],
+      "answer": 1,
+      "explanation": "Hinge loss penalizes incorrectly classified observations and observations that violate the required margin."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What happens to hinge loss when a correctly classified point satisfies the required margin?",
+      "choices": [
+        "It increases according to its distance from the boundary.",
+        "It becomes equal to the regularization parameter.",
+        "It remains positive until training finishes.",
+        "It becomes zero."
+      ],
+      "answer": 3,
+      "explanation": "A correctly classified point that satisfies the margin has zero hinge loss."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Why are kernels used in SVM?",
+      "choices": [
+        "To map data into a higher-dimensional feature space.",
+        "To eliminate the need for training observations.",
+        "To reduce every dataset into two dimensions.",
+        "To remove the influence of the regularization parameter."
+      ],
+      "answer": 0,
+      "explanation": "Kernels allow SVM to handle nonlinear data by implicitly mapping it into a higher-dimensional space."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which kernel is particularly associated with relationships based on distances between data points?",
+      "choices": [
+        "Linear kernel.",
+        "Polynomial kernel.",
+        "RBF kernel.",
+        "Hard-margin kernel."
+      ],
+      "answer": 2,
+      "explanation": "The Radial Basis Function kernel uses distances between observations to represent relationships in the transformed feature space."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which kernel is most appropriate when the original dataset is already linearly separable?",
+      "choices": [
+        "RBF kernel.",
+        "Linear kernel.",
+        "Polynomial kernel.",
+        "Soft-margin kernel."
+      ],
+      "answer": 1,
+      "explanation": "A linear kernel is designed for datasets that can be separated using a linear decision boundary."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What is the main characteristic of a polynomial kernel?",
+      "choices": [
+        "It removes all nonlinear relationships from the dataset.",
+        "It separates observations using only their original coordinates.",
+        "It ignores distances between observations completely.",
+        "It maps observations into a polynomial feature space."
+      ],
+      "answer": 3,
+      "explanation": "Polynomial kernels represent relationships using polynomial transformations of the input features."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "How can a nonlinear dataset become linearly separable using a kernel?",
+      "choices": [
+        "By transforming it into a higher-dimensional feature space.",
+        "By deleting the observations that overlap with other classes.",
+        "By changing every observation into a support vector.",
+        "By reducing the number of dimensions in the dataset."
+      ],
+      "answer": 0,
+      "explanation": "A dataset that cannot be separated in its original space may become separable after transformation into a higher-dimensional space."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What does the equation wx + b = 0 represent?",
+      "choices": [
+        "The hinge loss function used during model training.",
+        "The distance between two support vectors.",
+        "The linear decision boundary of an SVM.",
+        "The regularization penalty of the classification model."
+      ],
+      "answer": 2,
+      "explanation": "The equation represents the hyperplane separating different classes."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which statement correctly distinguishes linear and nonlinear SVM?",
+      "choices": [
+        "Linear SVM uses kernels, while nonlinear SVM never uses them.",
+        "Linear SVM uses a linear boundary, while nonlinear SVM uses kernels to handle nonlinear relationships.",
+        "Linear SVM allows errors, while nonlinear SVM guarantees perfect classification.",
+        "Linear SVM works only with two features, while nonlinear SVM requires three."
+      ],
+      "answer": 1,
+      "explanation": "Linear SVM uses a linear decision boundary. Nonlinear SVM uses kernel transformations to handle data that cannot be separated linearly in its original space."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which of the following is a disadvantage of SVM?",
+      "choices": [
+        "It cannot perform classification tasks.",
+        "It cannot work with high-dimensional data.",
+        "It requires every observation to become a support vector.",
+        "Training can become slow with large datasets."
+      ],
+      "answer": 3,
+      "explanation": "SVM can require significant computational time when training on large datasets."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Why is feature scaling important when using SVM?",
+      "choices": [
+        "Different feature scales can negatively affect model performance.",
+        "Feature scaling automatically eliminates classification errors.",
+        "Different feature scales prevent the use of support vectors.",
+        "Feature scaling converts every nonlinear dataset into a linear one."
+      ],
+      "answer": 0,
+      "explanation": "SVM is sensitive to feature scales. Features with larger numerical ranges can have an excessive influence on the model."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which characteristic explains why SVM can be memory efficient?",
+      "choices": [
+        "It stores every possible hyperplane during training.",
+        "It removes the need to store training information.",
+        "It focuses on support vectors when defining the boundary.",
+        "It automatically converts all features into binary values."
+      ],
+      "answer": 2,
+      "explanation": "SVM focuses on the support vectors that determine its decision boundary rather than relying equally on every training observation."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What is the main difference between hard-margin and soft-margin SVM?",
+      "choices": [
+        "Hard margin uses kernels, while soft margin uses linear boundaries.",
+        "Hard margin allows errors, while soft margin prevents them.",
+        "Hard margin uses support vectors, while soft margin ignores them.",
+        "Hard margin requires perfect separation, while soft margin allows violations."
+      ],
+      "answer": 3,
+      "explanation": "Hard-margin SVM requires perfect classification, whereas soft-margin SVM allows certain violations."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which situation could make hard-margin SVM unsuitable?",
+      "choices": [
+        "The classes are perfectly separated with a clear margin.",
+        "A few observations overlap between the two classes.",
+        "The dataset contains only two clearly separated groups.",
+        "The closest observations belong to different classes."
+      ],
+      "answer": 1,
+      "explanation": "Hard-margin SVM cannot tolerate overlapping observations or classification errors."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What is the main purpose of regularization in SVM?",
+      "choices": [
+        "Balance model complexity and classification errors.",
+        "Increase the number of training observations.",
+        "Remove the need for a separating hyperplane.",
+        "Guarantee the same accuracy on every dataset."
+      ],
+      "answer": 0,
+      "explanation": "Regularization controls the trade-off between maximizing the margin and penalizing classification errors."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What does a low value of C generally encourage?",
+      "choices": [
+        "Stronger penalties for every classification error.",
+        "Perfect separation regardless of the dataset.",
+        "Greater tolerance for margin violations.",
+        "Automatic removal of the support vectors."
+      ],
+      "answer": 2,
+      "explanation": "A lower C applies weaker penalties to violations, allowing the model to prioritize a wider margin."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which statement about SVM and outliers is the most accurate according to the presentation?",
+      "choices": [
+        "SVM always removes every outlier before training.",
+        "Soft-margin SVM can tolerate some outliers and violations.",
+        "SVM always classifies outliers as a separate class.",
+        "Outliers have absolutely no influence on any SVM model."
+      ],
+      "answer": 1,
+      "explanation": "Soft-margin SVM can tolerate certain outliers by allowing margin violations. However, this does not mean every outlier is automatically ignored."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Why does SVM perform well in high-dimensional spaces?",
+      "choices": [
+        "It requires every feature to have the same value.",
+        "It automatically removes all unnecessary dimensions.",
+        "It avoids using mathematical optimization.",
+        "It can find separating boundaries using high-dimensional features."
+      ],
+      "answer": 3,
+      "explanation": "SVM is effective in high-dimensional spaces, including applications such as image classification."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What is the role of the bias term b in the hyperplane equation?",
+      "choices": [
+        "It helps determine the position of the decision boundary.",
+        "It calculates the total number of support vectors.",
+        "It determines the number of classes in the dataset.",
+        "It measures the distance between training observations."
+      ],
+      "answer": 0,
+      "explanation": "The bias term shifts the position of the hyperplane within the feature space."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which statement best describes the relationship between support vectors and the margin?",
+      "choices": [
+        "Support vectors are always located at the center of the margin.",
+        "Support vectors are the observations farthest from the boundary.",
+        "Support vectors are the closest observations that define the margin.",
+        "Support vectors are observations that have been removed from training."
+      ],
+      "answer": 2,
+      "explanation": "Support vectors are the closest data points to the separating hyperplane and determine the margin."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Why can nonlinear SVM produce a curved decision boundary in the original feature space?",
+      "choices": [
+        "It randomly changes the position of training observations.",
+        "It uses higher-dimensional transformations through kernels.",
+        "It replaces the hyperplane with multiple independent classifiers.",
+        "It removes the original features before classification."
+      ],
+      "answer": 1,
+      "explanation": "A linear hyperplane in a transformed feature space can correspond to a nonlinear boundary in the original space."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which statement about SVM classification is correct?",
+      "choices": [
+        "It is designed exclusively for regression problems.",
+        "It cannot classify observations into multiple classes.",
+        "It requires all classes to have identical distributions.",
+        "It can support binary and multiclass classification."
+      ],
+      "answer": 3,
+      "explanation": "SVM is used for both binary and multiclass classification."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What happens when two classes have a clear linear separation?",
+      "choices": [
+        "A linear SVM may be sufficient to classify them.",
+        "An RBF kernel becomes compulsory for classification.",
+        "A polynomial kernel must always be selected.",
+        "A soft-margin model cannot classify them."
+      ],
+      "answer": 0,
+      "explanation": "Linear SVM is suitable when the classes can be separated by a straight line or hyperplane."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which factor makes SVM less interpretable than some other algorithms?",
+      "choices": [
+        "It cannot identify the decision boundary.",
+        "It requires all data to be represented visually.",
+        "Its higher-dimensional hyperplanes can be complex.",
+        "Its predictions always depend on random variables."
+      ],
+      "answer": 2,
+      "explanation": "Complex boundaries in higher-dimensional spaces can make the model difficult to interpret."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What is the purpose of maximizing the margin?",
+      "choices": [
+        "To increase the number of classification errors.",
+        "To create a wider separation between classes.",
+        "To reduce the number of training observations.",
+        "To place the hyperplane closer to one class."
+      ],
+      "answer": 1,
+      "explanation": "A larger margin provides greater separation between the nearest observations of different classes."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which statement about hinge loss is incorrect?",
+      "choices": [
+        "It penalizes margin violations.",
+        "It can increase when a point is incorrectly classified.",
+        "It can be zero for a correctly classified point satisfying the margin.",
+        "It must remain positive for every correctly classified point."
+      ],
+      "answer": 3,
+      "explanation": "Hinge loss can be zero when a correctly classified observation satisfies the required margin."
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What is the relationship between C and the margin?",
+      "choices": [
+        "Higher C places greater importance on avoiding violations, potentially producing a narrower margin.",
+        "Higher C always produces a wider margin and removes every classification error.",
+        "Lower C always creates perfect separation between all training observations.",
+        "Lower C prevents the model from using support vectors."
+      ],
+      "answer": 0,
+      "explanation": "Higher C penalizes violations more strongly. This can lead to a narrower margin if the model prioritizes classifying training observations correctly."
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Why is a kernel useful without explicitly calculating transformed coordinates?",
+      "choices": [
+        "It removes the need to calculate distances between observations.",
+        "It guarantees perfect classification in the original feature space.",
+        "It implicitly performs the mapping into a higher-dimensional space.",
+        "It automatically selects the best value of C for every dataset."
+      ],
+      "answer": 2,
+      "explanation": "Kernel functions allow SVM to work with transformed feature spaces without explicitly calculating all transformed coordinates."
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which of the following is NOT a kernel type listed in the presentation?",
+      "choices": [
+        "Linear kernel.",
+        "Polynomial kernel.",
+        "RBF kernel.",
+        "Soft-margin kernel."
+      ],
+      "answer": 3,
+      "explanation": "The presentation lists linear, polynomial, and RBF kernels. Soft margin is a classification approach, not a kernel type."
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What is the main reason for using a soft margin instead of a hard margin?",
+      "choices": [
+        "To eliminate the regularization parameter.",
+        "To improve generalization when perfect separation is unrealistic.",
+        "To force every observation to become a support vector.",
+        "To prevent the model from using a decision boundary."
+      ],
+      "answer": 1,
+      "explanation": "Soft margins allow some violations, which can help the model generalize better instead of forcing perfect training separation."
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What happens if a dataset has overlapping classes?",
+      "choices": [
+        "A hard-margin SVM may fail to find a valid separating boundary.",
+        "A linear SVM automatically removes the overlapping classes.",
+        "An SVM automatically changes the labels of the observations.",
+        "Every overlapping observation becomes a support vector."
+      ],
+      "answer": 0,
+      "explanation": "Hard-margin SVM requires perfect separation, which may be impossible with overlapping classes."
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which statement best explains the difference between a hyperplane and a kernel?",
+      "choices": [
+        "Both represent the same mathematical object in SVM.",
+        "A hyperplane transforms data, while a kernel calculates errors.",
+        "A hyperplane separates classes, while a kernel enables nonlinear mapping.",
+        "A hyperplane removes outliers, while a kernel maximizes training accuracy."
+      ],
+      "answer": 2,
+      "explanation": "A hyperplane is the decision boundary, whereas a kernel enables SVM to handle nonlinear relationships through feature-space transformations."
+    },
+    {
+      "id": "q41",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Why might SVM require careful parameter tuning?",
+      "choices": [
+        "Its predictions are always random.",
+        "Its performance depends on choices such as kernel and C.",
+        "Its hyperplane cannot be calculated mathematically.",
+        "Its training dataset must contain only two observations."
+      ],
+      "answer": 1,
+      "explanation": "Selecting an appropriate kernel and regularization parameter C can significantly affect model performance."
+    },
+    {
+      "id": "q42",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which situation best demonstrates the use of an RBF kernel?",
+      "choices": [
+        "The classes can be separated by a simple straight line.",
+        "The dataset contains no nonlinear relationships.",
+        "The model must use only the original feature coordinates.",
+        "The classes form circular or curved patterns."
+      ],
+      "answer": 3,
+      "explanation": "RBF kernels are useful for capturing nonlinear relationships, including circular and curved class patterns."
+    },
+    {
+      "id": "q43",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What happens when the value of C is too high?",
+      "choices": [
+        "The model may overemphasize training errors and become less generalizable.",
+        "The model automatically ignores every incorrectly classified observation.",
+        "The model becomes unable to identify support vectors.",
+        "The model always produces a perfectly generalizable boundary."
+      ],
+      "answer": 0,
+      "explanation": "A very high C strongly penalizes violations and may cause the model to fit the training data too closely."
+    },
+    {
+      "id": "q44",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What happens when the value of C is too low?",
+      "choices": [
+        "The model becomes unable to use nonlinear kernels.",
+        "The model must classify all training observations correctly.",
+        "The model may tolerate too many violations and underfit.",
+        "The model automatically removes all noisy observations."
+      ],
+      "answer": 2,
+      "explanation": "An excessively low C may allow too many margin violations, resulting in underfitting."
+    },
+    {
+      "id": "q45",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which statement correctly describes SVM regression?",
+      "choices": [
+        "SVM can only classify observations into two classes.",
+        "SVM can also be applied to regression tasks.",
+        "SVM regression requires every point to become a support vector.",
+        "SVM regression cannot use kernel functions."
+      ],
+      "answer": 1,
+      "explanation": "SVM supports both classification and regression, although it is particularly well-suited for classification."
+    },
+    {
+      "id": "q46",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Why can an SVM struggle with noisy datasets?",
+      "choices": [
+        "It cannot calculate a hyperplane with numerical features.",
+        "It cannot process observations with different class labels.",
+        "It requires every observation to be perfectly separated.",
+        "Noise and overlapping classes can negatively affect its boundary."
+      ],
+      "answer": 3,
+      "explanation": "Noise and overlapping classes can make it difficult for SVM to identify a reliable separating boundary."
+    },
+    {
+      "id": "q47",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which statement about the margin is correct?",
+      "choices": [
+        "A wider margin is the main objective of maximum-margin SVM.",
+        "A narrower margin always guarantees better generalization.",
+        "The margin measures the number of incorrectly classified points.",
+        "The margin represents the distance between unrelated features."
+      ],
+      "answer": 0,
+      "explanation": "SVM attempts to maximize the distance between the hyperplane and the nearest observations of both classes."
+    },
+    {
+      "id": "q48",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "What is the relationship between kernels and nonlinear decision boundaries?",
+      "choices": [
+        "Kernels force all nonlinear data to become linearly separable in the original space.",
+        "Kernels remove the need for a classification boundary.",
+        "Kernels allow a linear separator in transformed space to represent a nonlinear boundary.",
+        "Kernels guarantee that all training observations will be correctly classified."
+      ],
+      "answer": 2,
+      "explanation": "A linear hyperplane in a higher-dimensional feature space can represent a nonlinear decision boundary in the original space."
+    },
+    {
+      "id": "q49",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "Which combination best describes a soft-margin SVM?",
+      "choices": [
+        "Perfect separation, no violations, and no regularization.",
+        "Margin maximization, slack variables, and violation penalties.",
+        "Feature reduction, outlier deletion, and kernel removal.",
+        "Random boundaries, unrestricted errors, and no optimization."
+      ],
+      "answer": 1,
+      "explanation": "Soft-margin SVM balances margin maximization with penalties for margin violations and misclassifications."
+    },
+    {
+      "id": "q50",
+      "type": "mcq",
+      "topic": "Multiple Choice Questions",
+      "prompt": "A model has excellent training accuracy but poor testing accuracy. Which SVM-related issue is a possible explanation?",
+      "choices": [
+        "The model has no support vectors.",
+        "The model uses a linear decision boundary.",
+        "The model has a zero hinge loss on every point.",
+        "The model may be overfitting because of its parameter settings."
+      ],
+      "answer": 3,
+      "explanation": "An unsuitable kernel or excessively high C may cause the model to fit training observations too closely, reducing its ability to generalize."
+    },
+    {
+      "id": "q51",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "SVM attempts to find a hyperplane that maximizes the margin between different classes.",
+      "answer": true,
+      "explanation": "Maximizing the margin is the central objective of SVM classification."
+    },
+    {
+      "id": "q52",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Support vectors are the observations located farthest away from the separating hyperplane.",
+      "answer": false,
+      "explanation": "Support vectors are the closest observations to the hyperplane."
+    },
+    {
+      "id": "q53",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A hyperplane can be represented by wx + b = 0 in linear classification.",
+      "answer": true,
+      "explanation": "This equation represents the linear decision boundary."
+    },
+    {
+      "id": "q54",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Hard-margin SVM allows some misclassified training observations.",
+      "answer": false,
+      "explanation": "Hard-margin SVM requires perfect separation without misclassifications."
+    },
+    {
+      "id": "q55",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Soft-margin SVM uses slack variables to allow certain margin violations.",
+      "answer": true,
+      "explanation": "Slack variables allow some observations to violate the margin."
+    },
+    {
+      "id": "q56",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Increasing C makes SVM less concerned about classification errors.",
+      "answer": false,
+      "explanation": "Increasing C makes the penalty for misclassification stronger."
+    },
+    {
+      "id": "q57",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Hinge loss can be zero when a correctly classified observation satisfies the required margin.",
+      "answer": true,
+      "explanation": "Correct classification alone is not sufficient; the observation must also satisfy the margin."
+    },
+    {
+      "id": "q58",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Every correctly classified observation must have a positive hinge loss.",
+      "answer": false,
+      "explanation": "A correctly classified observation satisfying the margin has zero hinge loss."
+    },
+    {
+      "id": "q59",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Kernels help SVM handle nonlinear datasets by mapping them into higher-dimensional feature spaces.",
+      "answer": true,
+      "explanation": "This transformation can make previously inseparable data linearly separable."
+    },
+    {
+      "id": "q60",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "The linear kernel is primarily designed for datasets that require nonlinear transformations.",
+      "answer": false,
+      "explanation": "The linear kernel is suitable for linearly separable data."
+    },
+    {
+      "id": "q61",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "The polynomial kernel maps data into a polynomial feature space.",
+      "answer": true,
+      "explanation": "It represents polynomial relationships between features."
+    },
+    {
+      "id": "q62",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "The RBF kernel is based on distances between data points.",
+      "answer": true,
+      "explanation": "RBF uses distance-based relationships to represent nonlinear patterns."
+    },
+    {
+      "id": "q63",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A linear hyperplane in transformed feature space can represent a nonlinear boundary in the original feature space.",
+      "answer": true,
+      "explanation": "Kernel transformations allow this relationship."
+    },
+    {
+      "id": "q64",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "SVM can only be applied to classification problems.",
+      "answer": false,
+      "explanation": "SVM can also be used for regression."
+    },
+    {
+      "id": "q65",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "SVM is particularly well-suited for classification tasks.",
+      "answer": true,
+      "explanation": "Although it supports regression, classification is one of its main applications."
+    },
+    {
+      "id": "q66",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A higher C value always guarantees better testing accuracy.",
+      "answer": false,
+      "explanation": "Excessively high C can cause overfitting."
+    },
+    {
+      "id": "q67",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A lower C value generally allows more tolerance for margin violations.",
+      "answer": true,
+      "explanation": "Lower C applies weaker penalties to classification errors and violations."
+    },
+    {
+      "id": "q68",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Feature scaling is important because SVM can perform poorly when features have very different numerical ranges.",
+      "answer": true,
+      "explanation": "SVM is sensitive to differences in feature scales."
+    },
+    {
+      "id": "q69",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "SVM automatically removes every outlier before training.",
+      "answer": false,
+      "explanation": "Soft-margin SVM can tolerate certain outliers, but it does not automatically remove all of them."
+    },
+    {
+      "id": "q70",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Support vectors are important because they help determine the optimal separating hyperplane.",
+      "answer": true,
+      "explanation": "Their positions influence the hyperplane and margin."
+    },
+    {
+      "id": "q71",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A wider margin is generally the main objective of maximum-margin SVM.",
+      "answer": true,
+      "explanation": "SVM seeks the largest possible separation between the closest observations."
+    },
+    {
+      "id": "q72",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A soft-margin SVM guarantees that all observations will be classified correctly.",
+      "answer": false,
+      "explanation": "Soft-margin SVM explicitly allows certain classification errors."
+    },
+    {
+      "id": "q73",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Hinge loss penalizes observations that violate the required margin.",
+      "answer": true,
+      "explanation": "Margin violations can produce a positive hinge loss."
+    },
+    {
+      "id": "q74",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Misclassified observations can produce a higher hinge loss than correctly classified observations.",
+      "answer": true,
+      "explanation": "Incorrect classification violates the margin condition and increases the loss."
+    },
+    {
+      "id": "q75",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "The bias term b helps determine the position of the hyperplane.",
+      "answer": true,
+      "explanation": "The bias shifts the decision boundary."
+    },
+    {
+      "id": "q76",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Nonlinear SVM uses kernels to transform the original data into a lower-dimensional space.",
+      "answer": false,
+      "explanation": "The presentation describes mapping data into a higher-dimensional feature space."
+    },
+    {
+      "id": "q77",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Linear SVM is suitable when a straight line or hyperplane can separate the classes.",
+      "answer": true,
+      "explanation": "This is the defining condition for linear separability."
+    },
+    {
+      "id": "q78",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A dataset with overlapping classes may make hard-margin SVM unsuitable.",
+      "answer": true,
+      "explanation": "Hard-margin SVM cannot tolerate overlapping observations that prevent perfect separation."
+    },
+    {
+      "id": "q79",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "SVM is always faster to train on larger datasets than on smaller datasets.",
+      "answer": false,
+      "explanation": "SVM can become slow when training on large datasets."
+    },
+    {
+      "id": "q80",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "SVM can be effective in high-dimensional spaces.",
+      "answer": true,
+      "explanation": "High-dimensional performance is one of its listed advantages."
+    },
+    {
+      "id": "q81",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "The kernel function must explicitly calculate every coordinate in the transformed feature space.",
+      "answer": false,
+      "explanation": "Kernels can perform the mapping implicitly without explicitly calculating those coordinates."
+    },
+    {
+      "id": "q82",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A nonlinear SVM can use a linear hyperplane in its transformed feature space.",
+      "answer": true,
+      "explanation": "This is how it can produce nonlinear boundaries in the original space."
+    },
+    {
+      "id": "q83",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "The choice of kernel can influence the performance of an SVM model.",
+      "answer": true,
+      "explanation": "Different kernels represent different types of relationships."
+    },
+    {
+      "id": "q84",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A soft-margin model balances margin maximization with penalties for classification errors.",
+      "answer": true,
+      "explanation": "This balance is the main purpose of soft-margin SVM."
+    },
+    {
+      "id": "q85",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Increasing C always increases the margin size.",
+      "answer": false,
+      "explanation": "A higher C prioritizes reducing violations and can result in a narrower margin."
+    },
+    {
+      "id": "q86",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A model with a very low C may underfit the training data.",
+      "answer": true,
+      "explanation": "Excessive tolerance for violations can result in an overly simple decision boundary."
+    },
+    {
+      "id": "q87",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "SVM has no disadvantages related to model interpretability.",
+      "answer": false,
+      "explanation": "Complex hyperplanes in higher-dimensional spaces can make SVM difficult to interpret."
+    },
+    {
+      "id": "q88",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "SVM can support both binary and multiclass classification.",
+      "answer": true,
+      "explanation": "The presentation identifies both as supported classification tasks."
+    },
+    {
+      "id": "q89",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A linear SVM always requires an RBF kernel to classify observations.",
+      "answer": false,
+      "explanation": "A linear SVM can use a linear decision boundary without an RBF kernel."
+    },
+    {
+      "id": "q90",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Margin maximization and regularization are related concepts in SVM optimization.",
+      "answer": true,
+      "explanation": "Regularization helps balance margin size and classification penalties."
+    },
+    {
+      "id": "q91",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "If a point is correctly classified but violates the margin, its hinge loss must be zero.",
+      "answer": false,
+      "explanation": "Correct classification does not guarantee zero hinge loss. A margin violation can still produce a positive loss."
+    },
+    {
+      "id": "q92",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A kernel can help separate circularly arranged classes that cannot be separated by a straight line.",
+      "answer": true,
+      "explanation": "Nonlinear kernels can transform circular patterns into a feature space where a linear separator is possible."
+    },
+    {
+      "id": "q93",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Support vectors are equally important regardless of their distance from the hyperplane.",
+      "answer": false,
+      "explanation": "Support vectors are specifically the closest observations that determine the margin and boundary."
+    },
+    {
+      "id": "q94",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "An excessively high C can make an SVM more sensitive to individual training observations.",
+      "answer": true,
+      "explanation": "Strong penalties can encourage the model to fit difficult training observations, potentially harming generalization."
+    },
+    {
+      "id": "q95",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "SVM is completely unaffected by noisy observations.",
+      "answer": false,
+      "explanation": "Noise and overlapping classes can negatively affect SVM performance."
+    },
+    {
+      "id": "q96",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A polynomial kernel can represent nonlinear relationships between features.",
+      "answer": true,
+      "explanation": "It maps observations into a polynomial feature space."
+    },
+    {
+      "id": "q97",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "A hyperplane in a three-dimensional feature space is represented as a two-dimensional separating surface.",
+      "answer": true,
+      "explanation": "In 3D, a hyperplane is a plane that separates the feature space."
+    },
+    {
+      "id": "q98",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "The number of support vectors must always equal the total number of training observations.",
+      "answer": false,
+      "explanation": "Only observations that help determine the decision boundary are support vectors."
+    },
+    {
+      "id": "q99",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "SVM can be used for applications such as image and text classification.",
+      "answer": true,
+      "explanation": "SVM performs well in high-dimensional spaces and supports binary and multiclass classification."
+    },
+    {
+      "id": "q100",
+      "type": "tf",
+      "topic": "True / False",
+      "prompt": "Selecting an appropriate kernel and C value can require careful experimentation and tuning.",
+      "answer": true,
+      "explanation": "Parameter tuning difficulty is one of the disadvantages of SVM."
+    },
+    {
+      "id": "q101",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A company develops an SVM model to classify emails as spam or legitimate. The training data contains a few unusual emails that overlap with the opposite class. The model must maintain a reasonable margin without allowing every unusual observation to control the boundary. Which approach is most appropriate?",
+      "choices": [
+        "Use hard margin to force perfect classification of every email.",
+        "Use a linear boundary without considering classification violations.",
+        "Use soft margin to balance separation and classification penalties.",
+        "Remove every observation located close to the decision boundary."
+      ],
+      "answer": 2,
+      "explanation": "Soft-margin SVM allows certain violations through slack variables. This prevents the model from being forced to classify every unusual observation correctly at the expense of generalization."
+    },
+    {
+      "id": "q102",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "An engineer trains an SVM model with C = 0.1 and then changes it to C = 100. The new model classifies almost every training observation correctly but performs worse on unseen data. What is the most likely explanation?",
+      "choices": [
+        "The higher C caused the model to focus more on training errors.",
+        "The higher C automatically removed important training observations.",
+        "The lower C prevented the model from calculating support vectors.",
+        "The higher C forced the model to use a nonlinear kernel."
+      ],
+      "answer": 0,
+      "explanation": "A higher C increases the penalty for violations. The model may fit the training data too closely, resulting in overfitting."
+    },
+    {
+      "id": "q103",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A dataset contains two classes arranged as concentric circles. A straight line cannot separate the classes, even when its position is adjusted. Which solution is most appropriate?",
+      "choices": [
+        "Increase the number of training observations without changing the model.",
+        "Use hard-margin SVM with the original linear features.",
+        "Reduce the dataset to a single feature before classification.",
+        "Apply a nonlinear kernel such as RBF."
+      ],
+      "answer": 3,
+      "explanation": "RBF can capture nonlinear relationships and help separate circular patterns through a higher-dimensional feature transformation."
+    },
+    {
+      "id": "q104",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A researcher finds three possible hyperplanes that correctly separate two classes. The distances from the hyperplanes to their nearest observations are different. Which hyperplane should be selected?",
+      "choices": [
+        "The one that is closest to the positive class.",
+        "The one with the largest margin between the classes.",
+        "The one that passes through the largest number of observations.",
+        "The one that produces the smallest distance between support vectors."
+      ],
+      "answer": 1,
+      "explanation": "SVM selects the hyperplane that maximizes the margin."
+    },
+    {
+      "id": "q105",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A dataset contains two perfectly linearly separable classes. There are no overlapping observations or classification errors. Which approach is most suitable according to the SVM terminology?",
+      "choices": [
+        "Hard-margin SVM.",
+        "Nonlinear SVM.",
+        "Polynomial kernel transformation.",
+        "RBF-based classification."
+      ],
+      "answer": 0,
+      "explanation": "Hard-margin SVM is suitable when perfect separation is possible."
+    },
+    {
+      "id": "q106",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "An SVM model correctly classifies a training observation, but the observation is located inside the required margin. What happens to its hinge loss?",
+      "choices": [
+        "It becomes negative because the prediction is correct.",
+        "It becomes zero because the class was identified correctly.",
+        "It increases because the observation violates the margin.",
+        "It disappears because the observation is not a support vector."
+      ],
+      "answer": 2,
+      "explanation": "A correctly classified observation can still have positive hinge loss if it violates the margin."
+    },
+    {
+      "id": "q107",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "Two models are trained on the same dataset. Model A has a low C and a wider margin. Model B has a high C and a narrower margin. Which explanation is most reasonable?",
+      "choices": [
+        "Model A prioritizes perfect training classification over margin size.",
+        "Model B places less importance on classification violations.",
+        "Both models must have identical decision boundaries.",
+        "Model B applies stronger penalties to margin violations."
+      ],
+      "answer": 3,
+      "explanation": "Higher C makes classification violations more expensive, which can encourage a narrower margin to reduce errors."
+    },
+    {
+      "id": "q108",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A company uses an SVM model with two features: annual income and age. Income values range from 10,000 to 100,000, while age ranges from 18 to 70. The model performs poorly. Which preprocessing step should be considered first?",
+      "choices": [
+        "Convert every observation into a support vector.",
+        "Apply feature scaling to both variables.",
+        "Remove the age feature from the dataset.",
+        "Increase the number of classification categories."
+      ],
+      "answer": 1,
+      "explanation": "SVM is sensitive to feature scaling. Standardizing or normalizing features can prevent large numerical ranges from dominating the model."
+    },
+    {
+      "id": "q109",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A researcher transforms a two-dimensional dataset into a higher-dimensional space using a kernel. A linear hyperplane now separates the classes. What does this demonstrate?",
+      "choices": [
+        "The kernel has removed all observations from the dataset.",
+        "The original dataset was already perfectly linearly separable.",
+        "The kernel has changed the labels of the training observations.",
+        "A nonlinear relationship can become linearly separable in transformed space."
+      ],
+      "answer": 3,
+      "explanation": "Kernel transformations can make nonlinear data separable using a linear hyperplane in the new feature space."
+    },
+    {
+      "id": "q110",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A data scientist wants to classify images containing many numerical features. Which SVM advantage makes it a reasonable candidate?",
+      "choices": [
+        "High-dimensional performance.",
+        "Automatic removal of every image error.",
+        "Guaranteed perfect classification accuracy.",
+        "Complete independence from feature scaling."
+      ],
+      "answer": 0,
+      "explanation": "SVM can perform effectively in high-dimensional spaces, making it suitable for image classification."
+    },
+    {
+      "id": "q111",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "An SVM model performs well on a small dataset but takes significantly longer to train when the dataset becomes extremely large. Which disadvantage does this illustrate?",
+      "choices": [
+        "Limited classification capability.",
+        "Lack of kernel support.",
+        "Slow training on large datasets.",
+        "Inability to calculate margins."
+      ],
+      "answer": 2,
+      "explanation": "Training time can increase significantly with large datasets."
+    },
+    {
+      "id": "q112",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A model uses an RBF kernel, but its performance is poor. Another researcher suggests trying a polynomial kernel. Why could this be reasonable?",
+      "choices": [
+        "All kernels always produce identical decision boundaries.",
+        "Different kernels represent different types of relationships.",
+        "Polynomial kernels automatically remove noisy observations.",
+        "RBF kernels cannot handle nonlinear classification problems."
+      ],
+      "answer": 1,
+      "explanation": "Different kernels capture different relationships. Selecting an appropriate kernel is an important part of SVM parameter tuning."
+    },
+    {
+      "id": "q113",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A dataset contains a single observation from class A located among many observations from class B. The researcher uses a soft-margin SVM. What is a possible outcome?",
+      "choices": [
+        "The model must create a separate class for the observation.",
+        "The model must classify the observation correctly regardless of the margin.",
+        "The model automatically deletes the observation before training.",
+        "The model may tolerate its violation to preserve a better boundary."
+      ],
+      "answer": 3,
+      "explanation": "Soft-margin SVM can tolerate certain outliers rather than allowing them to dominate the decision boundary."
+    },
+    {
+      "id": "q114",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A student claims that a correctly classified observation always has zero hinge loss. Which counterexample best disproves this claim?",
+      "choices": [
+        "An observation is correctly classified but lies inside the margin.",
+        "An observation is incorrectly classified and lies outside the margin.",
+        "An observation is correctly classified and satisfies the margin.",
+        "An observation is removed from the training dataset."
+      ],
+      "answer": 0,
+      "explanation": "Correct classification does not automatically mean zero hinge loss. The observation must also satisfy the margin."
+    },
+    {
+      "id": "q115",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A company wants to classify customers into three categories based on their purchasing behavior. An employee claims that SVM cannot be used because the problem has more than two classes. What is the best response?",
+      "choices": [
+        "SVM is limited to binary classification under all conditions.",
+        "SVM requires one independent model for every observation.",
+        "SVM can support multiclass classification.",
+        "SVM can only solve regression problems involving multiple outputs."
+      ],
+      "answer": 2,
+      "explanation": "SVM can be used for both binary and multiclass classification."
+    },
+    {
+      "id": "q116",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A model uses a very low C value. It produces a wide margin but misclassifies many training observations. What is the most reasonable interpretation?",
+      "choices": [
+        "The model is necessarily overfitting the training data.",
+        "The model may be underfitting because it tolerates too many violations.",
+        "The model has automatically removed the support vectors.",
+        "The model is guaranteed to perform better on testing data."
+      ],
+      "answer": 1,
+      "explanation": "A very low C can make the model tolerate excessive violations, resulting in underfitting."
+    },
+    {
+      "id": "q117",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A researcher observes that changing a single training observation near the decision boundary changes the hyperplane. Why is this observation important?",
+      "choices": [
+        "It demonstrates that every training point has equal influence.",
+        "It proves that the dataset must use a polynomial kernel.",
+        "It shows that the model cannot perform classification.",
+        "It suggests that the observation may be a support vector."
+      ],
+      "answer": 3,
+      "explanation": "Observations near the boundary are important because support vectors help determine the hyperplane."
+    },
+    {
+      "id": "q118",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "An engineer wants to use a model that focuses on observations closest to the separating boundary rather than treating all observations as equally important in defining the boundary. Which algorithm matches this description?",
+      "choices": [
+        "Support Vector Machine.",
+        "Random classification.",
+        "Linear regression.",
+        "Basic feature counting."
+      ],
+      "answer": 0,
+      "explanation": "SVM uses support vectors to determine the decision boundary."
+    },
+    {
+      "id": "q119",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A model separates two classes perfectly, but the separating line is extremely close to one class. Another line separates the classes with greater distance from both classes. Which line is preferred by SVM?",
+      "choices": [
+        "The line closest to the first class.",
+        "The line passing through the largest class.",
+        "The line with the wider margin.",
+        "The line producing the smallest margin."
+      ],
+      "answer": 2,
+      "explanation": "SVM aims to maximize the margin between the hyperplane and the nearest observations of both classes."
+    },
+    {
+      "id": "q120",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A researcher uses a kernel that implicitly maps data into a higher-dimensional feature space. Why is this computationally useful?",
+      "choices": [
+        "It avoids the need to train the model.",
+        "It avoids explicitly calculating all transformed coordinates.",
+        "It eliminates the need to identify support vectors.",
+        "It guarantees that all observations are linearly separable."
+      ],
+      "answer": 1,
+      "explanation": "The kernel trick allows SVM to calculate relationships in transformed spaces without explicitly constructing every transformed coordinate."
+    },
+    {
+      "id": "q121",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A company trains an SVM model on a dataset where some observations are incorrectly labeled. The model attempts to classify every observation correctly by using an extremely high C. What is the main risk?",
+      "choices": [
+        "The model may overfit incorrect labels.",
+        "The model will automatically correct all labels.",
+        "The model will stop using a hyperplane.",
+        "The model will become completely independent of noise."
+      ],
+      "answer": 0,
+      "explanation": "High C strongly penalizes classification errors, potentially causing the model to fit noisy or incorrectly labeled observations."
+    },
+    {
+      "id": "q122",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A researcher wants to classify observations that form a complex curved pattern. They choose a linear kernel and obtain poor results. Which conclusion is most reasonable?",
+      "choices": [
+        "The dataset must contain no useful features.",
+        "Linear kernels always outperform nonlinear kernels.",
+        "The model must increase C until the pattern becomes linear.",
+        "A nonlinear kernel may represent the pattern more effectively."
+      ],
+      "answer": 3,
+      "explanation": "A nonlinear kernel can capture curved relationships that a linear decision boundary cannot represent effectively."
+    },
+    {
+      "id": "q123",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A dataset has two classes with no overlap, and a linear boundary separates them. However, the researcher uses an RBF kernel without a specific reason. What is the best alternative to consider?",
+      "choices": [
+        "Remove the training dataset entirely.",
+        "Use a linear kernel.",
+        "Replace the support vectors with random observations.",
+        "Use a polynomial kernel with unnecessary transformations."
+      ],
+      "answer": 1,
+      "explanation": "A linear kernel is appropriate when the original data is already linearly separable."
+    },
+    {
+      "id": "q124",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "An SVM model has high training accuracy but poor generalization. The researcher decreases C and observes improved testing performance. What most likely happened?",
+      "choices": [
+        "The model became more sensitive to every training error.",
+        "The model removed all support vectors.",
+        "The model became less focused on individual training violations.",
+        "The model was forced to classify every observation correctly."
+      ],
+      "answer": 2,
+      "explanation": "Lowering C reduces the penalty for violations, which can help prevent overfitting."
+    },
+    {
+      "id": "q125",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A student sees a graph containing two classes and three possible separating lines labelled L1, L2, and L3. L2 has the greatest distance from the nearest points of both classes. Which line represents the best maximum-margin separator?",
+      "choices": [
+        "L1.",
+        "L3.",
+        "All three lines equally.",
+        "L2."
+      ],
+      "answer": 3,
+      "explanation": "The line with the largest margin is selected. In the presentation's example, L2 is the hard-margin separator."
+    },
+    {
+      "id": "q126",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "An SVM classifier performs poorly because one numerical feature has a much larger scale than all other features. The developer decides to increase C instead of scaling the data. Why is this unlikely to solve the underlying problem?",
+      "choices": [
+        "C controls classification penalties, not differences in feature scales.",
+        "C automatically converts all features into equal ranges.",
+        "C changes the number of dimensions in the dataset.",
+        "C removes the need to normalize numerical observations."
+      ],
+      "answer": 0,
+      "explanation": "C controls the penalty for violations. Feature scaling is a separate preprocessing requirement."
+    },
+    {
+      "id": "q127",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A company wants to detect unusual transactions. Most transactions belong to one class, while a few unusual observations overlap with normal transactions. Why might soft-margin SVM be considered?",
+      "choices": [
+        "It guarantees that every unusual transaction will be detected.",
+        "It automatically removes all overlapping observations.",
+        "It can tolerate certain violations instead of forcing perfect separation.",
+        "It requires all unusual observations to become a separate class."
+      ],
+      "answer": 2,
+      "explanation": "Soft-margin SVM allows some violations and can provide a more flexible boundary when classes overlap."
+    },
+    {
+      "id": "q128",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A student states that a kernel is the actual decision boundary separating the classes. Which correction is most accurate?",
+      "choices": [
+        "A kernel and hyperplane always represent identical objects.",
+        "The hyperplane is the decision boundary, while the kernel enables feature-space mapping.",
+        "A kernel represents the support vectors, while a hyperplane represents the loss.",
+        "The kernel is the regularization term, while the hyperplane is the training dataset."
+      ],
+      "answer": 1,
+      "explanation": "A kernel helps represent nonlinear relationships. The hyperplane remains the decision boundary in the feature space."
+    },
+    {
+      "id": "q129",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A model is trained using a polynomial kernel. The researcher increases the polynomial degree and notices a more complex decision boundary. What is a possible concern?",
+      "choices": [
+        "The model may become unable to calculate hinge loss.",
+        "The model will automatically become linearly separable in the original space.",
+        "The model must stop using support vectors.",
+        "The model may become overly complex and overfit."
+      ],
+      "answer": 3,
+      "explanation": "More complex transformations can produce complex boundaries that may fit training data too closely."
+    },
+    {
+      "id": "q130",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "An engineer notices that an SVM model performs differently after changing the units of a feature from meters to millimeters. The actual information has not changed. What does this demonstrate?",
+      "choices": [
+        "SVM can be sensitive to feature scaling.",
+        "SVM requires all features to be categorical.",
+        "SVM cannot process numerical features.",
+        "SVM automatically changes class labels when units change."
+      ],
+      "answer": 0,
+      "explanation": "Changing feature scales can affect SVM optimization, which is why scaling is important."
+    },
+    {
+      "id": "q131",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A model has a positive hinge loss for an observation that is correctly classified. The developer argues that the loss function is broken. What should be explained?",
+      "choices": [
+        "Hinge loss must always equal zero after classification.",
+        "Hinge loss measures only incorrect predictions.",
+        "The observation may be correctly classified but still violate the margin.",
+        "Correct classification automatically removes an observation from training."
+      ],
+      "answer": 2,
+      "explanation": "Hinge loss considers both classification correctness and margin satisfaction."
+    },
+    {
+      "id": "q132",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A dataset cannot be separated by a straight line in two dimensions. After applying a kernel transformation, a linear hyperplane separates the observations in a higher-dimensional space. What is the resulting boundary in the original space likely to be?",
+      "choices": [
+        "A random collection of unrelated points.",
+        "A nonlinear decision boundary.",
+        "A straight line with no transformations.",
+        "A boundary that cannot classify new observations."
+      ],
+      "answer": 1,
+      "explanation": "A linear boundary in transformed space can correspond to a nonlinear boundary in the original feature space."
+    },
+    {
+      "id": "q133",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "Two SVM models use the same kernel and dataset, but different values of C. Which statement is most accurate?",
+      "choices": [
+        "Their hyperplanes must be identical because their kernels match.",
+        "Their support vectors must be exactly the same in every situation.",
+        "C changes only the number of features, not model optimization.",
+        "Their decision boundaries may differ because the penalty balance changes."
+      ],
+      "answer": 3,
+      "explanation": "Different C values change how strongly the model penalizes violations, potentially changing the hyperplane and support vectors."
+    },
+    {
+      "id": "q134",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A researcher wants the model to prioritize a larger margin even if a few training observations violate it. Which parameter adjustment should be considered?",
+      "choices": [
+        "Decrease C.",
+        "Increase C significantly.",
+        "Remove the kernel function.",
+        "Force all slack variables to zero."
+      ],
+      "answer": 0,
+      "explanation": "Lower C reduces the penalty for violations, allowing the model to prioritize a wider margin."
+    },
+    {
+      "id": "q135",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "An SVM model has many support vectors compared with the total number of observations. Which conclusion is most reasonable?",
+      "choices": [
+        "The model must be using a linear kernel.",
+        "The dataset must contain only two observations.",
+        "Many observations may be close to or influencing the decision boundary.",
+        "The model has automatically removed all classification errors."
+      ],
+      "answer": 2,
+      "explanation": "A large number of support vectors can indicate that many observations are important in defining the boundary. It does not automatically indicate good or poor performance."
+    },
+    {
+      "id": "q136",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A developer chooses hard-margin SVM because it produces zero training errors. However, testing accuracy is poor. What is a possible explanation?",
+      "choices": [
+        "Hard-margin SVM cannot use a hyperplane.",
+        "The model may be fitting the training data too strictly.",
+        "The model must have a zero-dimensional feature space.",
+        "The model has automatically ignored the support vectors."
+      ],
+      "answer": 1,
+      "explanation": "Forcing perfect training separation can result in a boundary that does not generalize well, particularly when data contains noise or outliers."
+    },
+    {
+      "id": "q137",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A researcher compares two models. Model A uses a linear kernel, while Model B uses an RBF kernel. The original data contains a circular class structure. Which model is more likely to capture the structure effectively?",
+      "choices": [
+        "Model A, because linear boundaries always create circular separation.",
+        "Both models, because kernels never affect the boundary.",
+        "Model A, because circular patterns are always linearly separable.",
+        "Model B, because RBF can capture nonlinear relationships."
+      ],
+      "answer": 3,
+      "explanation": "RBF is suitable for nonlinear patterns such as circular class structures."
+    },
+    {
+      "id": "q138",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "An SVM classifier has a narrow margin because it strongly prioritizes classifying training observations correctly. Which parameter is most likely responsible?",
+      "choices": [
+        "A relatively high C.",
+        "A relatively low C.",
+        "A zero-dimensional feature space.",
+        "A missing bias term."
+      ],
+      "answer": 0,
+      "explanation": "High C creates stronger penalties for violations and may result in a narrower margin."
+    },
+    {
+      "id": "q139",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A researcher notices that changing observations far away from the decision boundary has little effect on the trained SVM boundary. What is the most likely reason?",
+      "choices": [
+        "SVM does not use any training observations.",
+        "All distant observations are automatically deleted.",
+        "The boundary is mainly determined by support vectors.",
+        "The kernel function ignores every observation outside the margin."
+      ],
+      "answer": 2,
+      "explanation": "Support vectors are the observations that determine the position of the hyperplane. Other observations generally have less direct influence on the boundary."
+    },
+    {
+      "id": "q140",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A company uses SVM for a large-scale dataset and experiences long training times. Which statement best describes the situation?",
+      "choices": [
+        "The model is behaving incorrectly because SVM always trains quickly.",
+        "The issue is consistent with a known SVM disadvantage.",
+        "The model must have a missing hyperplane equation.",
+        "The problem can only be caused by incorrect class labels."
+      ],
+      "answer": 1,
+      "explanation": "Slow training on large datasets is one of the disadvantages of SVM."
+    },
+    {
+      "id": "q141",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A model correctly separates the training classes but has a very small margin. Another model allows a few violations but creates a wider margin. Which model could generalize better?",
+      "choices": [
+        "The first model, because zero training errors always guarantee better testing accuracy.",
+        "Neither model, because margin size has no relationship with SVM.",
+        "The first model, because soft margins cannot handle new observations.",
+        "The second model, because tolerating violations may improve generalization."
+      ],
+      "answer": 3,
+      "explanation": "A soft-margin model can generalize better by balancing margin size and classification penalties instead of forcing perfect training separation."
+    },
+    {
+      "id": "q142",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A researcher uses an RBF kernel because the data is nonlinear. They then claim that the kernel guarantees perfect classification. What is the main problem with this claim?",
+      "choices": [
+        "Kernels can help represent nonlinear relationships but do not guarantee perfect classification.",
+        "RBF kernels cannot process nonlinear observations.",
+        "Kernels automatically remove the need for parameter tuning.",
+        "RBF kernels only work when all observations belong to one class."
+      ],
+      "answer": 0,
+      "explanation": "Kernels provide a way to represent nonlinear relationships, but classification performance still depends on the data and parameter choices."
+    },
+    {
+      "id": "q143",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A model uses two features with similar scales. The researcher wants a simpler decision boundary because the classes appear linearly separable. Which option is the most reasonable starting point?",
+      "choices": [
+        "Use a high-degree polynomial kernel immediately.",
+        "Use an RBF kernel with no parameter evaluation.",
+        "Start with a linear SVM.",
+        "Use a nonlinear kernel without examining the data."
+      ],
+      "answer": 2,
+      "explanation": "Linear SVM is a suitable starting point when the data appears linearly separable."
+    },
+    {
+      "id": "q144",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A developer observes that a model's testing accuracy improves after reducing C from 1000 to 1. Which explanation is most reasonable?",
+      "choices": [
+        "Reducing C automatically increases the number of training observations.",
+        "The model may have reduced overfitting by tolerating some violations.",
+        "The model has removed the need for feature scaling.",
+        "The model must have changed from classification to regression."
+      ],
+      "answer": 1,
+      "explanation": "A lower C reduces the penalty for violations, potentially producing a more generalizable boundary."
+    },
+    {
+      "id": "q145",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A dataset contains two classes that overlap heavily. A researcher attempts to use hard-margin SVM and cannot obtain a valid separating hyperplane. What should be considered?",
+      "choices": [
+        "Increasing the number of support vectors manually.",
+        "Removing the hyperplane equation from the model.",
+        "Replacing all observations with random values.",
+        "Using soft-margin SVM to allow some violations."
+      ],
+      "answer": 3,
+      "explanation": "Soft-margin SVM is designed to handle situations where perfect separation is not possible or desirable."
+    },
+    {
+      "id": "q146",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A student argues that increasing C always makes a model more accurate because the training errors decrease. What is the best criticism?",
+      "choices": [
+        "Better training accuracy does not necessarily mean better generalization.",
+        "Training accuracy is unrelated to the SVM optimization process.",
+        "C controls only the number of features in the dataset.",
+        "Increasing C automatically decreases testing accuracy in every case."
+      ],
+      "answer": 0,
+      "explanation": "A higher C may improve training accuracy but can also cause overfitting. Testing performance must be evaluated separately."
+    },
+    {
+      "id": "q147",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A researcher wants to explain why SVM can work with nonlinear data without explicitly constructing a huge transformed feature matrix. Which concept should be discussed?",
+      "choices": [
+        "Hard-margin classification.",
+        "Feature scaling.",
+        "The kernel trick.",
+        "Support vector deletion."
+      ],
+      "answer": 2,
+      "explanation": "The kernel trick calculates relationships in transformed feature spaces without explicitly constructing all transformed coordinates."
+    },
+    {
+      "id": "q148",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A company needs a classification model that can work with high-dimensional text features. It also wants to understand why the model might be difficult to explain. Which combination is correct?",
+      "choices": [
+        "SVM performs poorly in high dimensions and has simple boundaries.",
+        "SVM can perform well in high dimensions but may have limited interpretability.",
+        "SVM requires low-dimensional features and cannot classify text.",
+        "SVM automatically removes every feature that affects interpretability."
+      ],
+      "answer": 1,
+      "explanation": "SVM is effective in high-dimensional spaces, but complex hyperplanes can make its decisions difficult to interpret."
+    },
+    {
+      "id": "q149",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A researcher discovers that two observations are the closest points to the hyperplane, one from each class. They move one of these observations and retrain the model. The hyperplane changes. What is the best explanation?",
+      "choices": [
+        "Every observation must have the same influence on the boundary.",
+        "The kernel function has stopped working correctly.",
+        "The model has changed its classification objective.",
+        "The moved observation was likely an important support vector."
+      ],
+      "answer": 3,
+      "explanation": "Support vectors determine the margin and influence the position of the hyperplane. Moving one can change the decision boundary."
+    },
+    {
+      "id": "q150",
+      "type": "mcq",
+      "topic": "Scenario-Based MCQ",
+      "prompt": "A company develops an SVM classifier for a complicated dataset. It contains nonlinear relationships, overlapping classes, noisy observations, and features with different numerical scales. Which strategy is the most reasonable overall approach?",
+      "choices": [
+        "Scale the features, evaluate nonlinear kernels, and tune C using validation performance.",
+        "Use hard margin, avoid scaling, and force every observation to be classified correctly.",
+        "Use a linear kernel, maximize C, and ignore overlapping observations completely.",
+        "Remove all support vectors, increase the feature ranges, and disable regularization."
+      ],
+      "answer": 0,
+      "explanation": "This dataset requires several considerations:\n- Feature scaling: Prevents differences in numerical ranges from negatively affecting SVM.\n- Nonlinear kernels: Help capture complicated nonlinear relationships.\n- Soft margin: Allows certain violations caused by overlapping and noisy observations.\n- C tuning: Balances margin maximization and classification penalties.\n- Validation: Helps evaluate whether the model generalizes to unseen observations."
+    }
+  ]
+}

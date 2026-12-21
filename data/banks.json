@@ -287,6 +287,14 @@
       "subject": "Graduation project",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
+    },
+    {
+      "id": "svm-full-slide",
+      "title": "SVM full slide",
+      "file": "svm-full-slide.json",
+      "subject": "Machine Learning",
+      "gradeLevel": "University",
+      "difficulty": "Intermediate"
     }
   ]
 }
