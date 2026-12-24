@@ -15,6 +15,7 @@ const STORAGE_KEYS = {
   authoredQuizzes: "qb-authored-quizzes",
   activity: "qb-activity",
   flashcardLimit: "qb-flashcard-limit",
+  theme: "qb-theme",
 };
 
 const TYPE_LABELS = {
@@ -71,6 +72,9 @@ const els = {
   closeFeedback: document.getElementById("btn-close-feedback"),
   exportFeedback: document.getElementById("btn-export-feedback"),
   accountBar: document.getElementById("account-bar"),
+  themeToggle: document.getElementById("theme-toggle"),
+  themeToggleIcon: document.getElementById("theme-toggle-icon"),
+  themeToggleLabel: document.getElementById("theme-toggle-label"),
   createQuiz: document.getElementById("btn-create-quiz"),
   creator: document.getElementById("quiz-creator"),
   closeCreator: document.getElementById("btn-close-creator"),
@@ -2973,6 +2977,22 @@ function observeQuestions() {
   els.list.querySelectorAll(".question-card").forEach((card) => observer.observe(card));
 }
 
+function bindThemeToggle() {
+  const updateThemeToggle = () => {
+    const isLight = document.documentElement.dataset.theme === "light";
+    els.themeToggleIcon.textContent = isLight ? "☾" : "☀";
+    els.themeToggleLabel.textContent = isLight ? "Dark mode" : "Light mode";
+    els.themeToggle.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} mode`);
+  };
+  updateThemeToggle();
+  els.themeToggle.addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    persist(STORAGE_KEYS.theme, theme);
+    updateThemeToggle();
+  });
+}
+
 function bindControls() {
   els.shuffleQuestions.checked = state.shuffleQuestions;
   els.shuffleChoices.checked = state.shuffleChoices;
@@ -3177,6 +3197,7 @@ function bindControls() {
 }
 
 async function init() {
+  bindThemeToggle();
   state.folders = loadFolderConfig();
   try {
     await loadAccountState();
