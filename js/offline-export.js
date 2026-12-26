@@ -833,6 +833,19 @@ function getOfflineStyles() {
       text-transform: uppercase;
     }
 
+    .question-topic-label {
+      display: inline-block;
+      margin: 0 0 0.75rem;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid var(--accent);
+      border-radius: 0.5rem;
+      background: rgba(110, 168, 254, 0.08);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
     .bookmark-btn {
       display: inline-flex;
       align-items: center;
@@ -2214,7 +2227,7 @@ function getOfflineClientScript() {
 
     const kicker = document.createElement("p");
     kicker.className = "question-kicker";
-    kicker.textContent = (q.section ? q.section + " · " : "") + "Question " + (idx + 1);
+    kicker.textContent = "Question " + (idx + 1);
 
     const bookmark = document.createElement("button");
     bookmark.type = "button";
@@ -2236,6 +2249,16 @@ function getOfflineClientScript() {
 
     top.append(kicker, bookmark);
     card.append(top);
+
+    if (state.topicGrouping === "mixed") {
+      const topic = rawQuestionTopic(q) || (state.bankMeta && state.bankMeta.hasPartialTopics ? "General" : "");
+      if (topic) {
+        const label = document.createElement("p");
+        label.className = "question-topic-label";
+        label.textContent = "Topic: " + topic;
+        card.append(label);
+      }
+    }
 
     // Reading passage
     if (q.type === "reading") {

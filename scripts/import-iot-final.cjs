@@ -66,3 +66,4 @@ require('./revise-iot-final.cjs').reviseBank(bank);
 const dir = path.join('data', 'final');
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'iot-final-w1-w9.json'), JSON.stringify(bank, null, 2) + '\n');
+require('./balance-iot-final.cjs');

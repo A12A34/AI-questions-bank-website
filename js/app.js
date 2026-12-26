@@ -2495,6 +2495,16 @@ function renderQuestionCard(article, question, index, options = {}) {
   top.append(kicker, bookmark);
   article.append(top);
 
+  if (state.topicGrouping === "mixed") {
+    const topic = rawQuestionTopic(question) || (state.bankMeta?.hasPartialTopics ? "General" : "");
+    if (topic) {
+      const label = document.createElement("p");
+      label.className = "question-topic-label";
+      label.textContent = `Topic: ${topic}`;
+      article.append(label);
+    }
+  }
+
   if (question.type !== "reading") {
     const prompt = document.createElement("p");
     prompt.className = "prompt";
