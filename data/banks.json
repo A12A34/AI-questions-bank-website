@@ -1,6 +1,14 @@
 {
   "banks": [
     {
+      "id": "ml-final-exam",
+      "title": "ML Final exam",
+      "file": "final/ml-final-exam.json",
+      "subject": "Final",
+      "gradeLevel": "University",
+      "difficulty": "Intermediate"
+    },
+    {
       "id": "iot-final-w1-w9",
       "title": "IoT Final question bank W1-W9",
       "file": "final/iot-final-w1-w9.json",

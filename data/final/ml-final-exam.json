@@ -1,0 +1,2306 @@
+{
+  "id": "ml-final-exam",
+  "title": "ML Final exam",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "In the equation y = w·x + b, what does y represent?",
+      "choices": [
+        "The independent variable",
+        "The weight",
+        "The dependent variable",
+        "The bias"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "prompt": "In the equation y = w·x + b, what does x represent?",
+      "choices": [
+        "The independent variable",
+        "The prediction error",
+        "The dependent variable",
+        "The bias"
+      ],
+      "answer": 0,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "prompt": "What does w represent in Linear Regression?",
+      "choices": [
+        "Residual",
+        "Weight",
+        "Dependent variable",
+        "Intercept"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "prompt": "What does b represent in Linear Regression?",
+      "choices": [
+        "Independent variable",
+        "Residual",
+        "Weight",
+        "Bias"
+      ],
+      "answer": 3,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "prompt": "What is a residual?",
+      "choices": [
+        "The average of the independent variables",
+        "The difference between an actual value and a predicted value",
+        "The sum of all weights",
+        "The correlation between two features"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "prompt": "What is the main purpose of the Least-Squares method?",
+      "choices": [
+        "Maximize the residuals",
+        "Minimize the sum of squared residuals",
+        "Maximize the bias",
+        "Remove the independent variables"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "prompt": "Why are residuals squared before adding them?",
+      "choices": [
+        "To make the line steeper",
+        "To remove the bias",
+        "To prevent positive and negative residuals from cancelling",
+        "To increase the number of features"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "prompt": "A residual is −5. What is its squared residual?",
+      "choices": [
+        "−25",
+        "10",
+        "5",
+        "25"
+      ],
+      "answer": 3,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "prompt": "Two residuals are −4 and +4. What is their combined contribution to the sum of squared residuals?",
+      "choices": [
+        "8",
+        "16",
+        "32",
+        "0"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "prompt": "A point lies 6 units above the fitted line. What is its squared residual?",
+      "choices": [
+        "12",
+        "36",
+        "6",
+        "18"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "prompt": "Two models are fitted to the same data. Model A has a sum of squared residuals of 30 and Model B has 18. Which fits better according to least squares?",
+      "choices": [
+        "Model A",
+        "Both fit equally",
+        "Model B",
+        "Neither model"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "prompt": "Which equation represents Simple Linear Regression?",
+      "choices": [
+        "y = wx + b",
+        "y = w₁x₁ + w₂x₂ + b",
+        "wx + b = 0",
+        "R² = 1"
+      ],
+      "answer": 0,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "prompt": "Which equation represents Multiple Linear Regression with two independent variables?",
+      "choices": [
+        "y = wx + b",
+        "y = w₁x₁ + w₂x₂ + b",
+        "y = b",
+        "x = wy + b"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "prompt": "What is the main difference between Simple and Multiple Linear Regression?",
+      "choices": [
+        "Number of dependent variables",
+        "Number of independent variables",
+        "Number of datasets",
+        "Number of residuals"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "prompt": "How many independent variables does Simple Linear Regression use?",
+      "choices": [
+        "One",
+        "Two",
+        "Three",
+        "None"
+      ],
+      "answer": 0,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "prompt": "How many independent variables does Multiple Linear Regression use?",
+      "choices": [
+        "Exactly one",
+        "None",
+        "Two or more",
+        "Exactly two"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "prompt": "Which regression model is generally easier to interpret?",
+      "choices": [
+        "Multiple Linear Regression",
+        "Simple Linear Regression",
+        "Both are always equally complex",
+        "Neither can be interpreted"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "prompt": "What shape represents Simple Linear Regression on a two-dimensional graph?",
+      "choices": [
+        "Plane",
+        "Point",
+        "Straight line",
+        "Circle"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "prompt": "What shape represents Multiple Linear Regression with two independent variables on a three-axis graph?",
+      "choices": [
+        "Circle",
+        "Line",
+        "Point",
+        "Plane"
+      ],
+      "answer": 3,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "prompt": "In y = w₁x₁ + w₂x₂ + b, how many parameters are estimated?",
+      "choices": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "prompt": "What does R² measure?",
+      "choices": [
+        "The number of predictions",
+        "The proportion of variation explained by the model",
+        "The number of independent variables",
+        "The value of the bias"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "prompt": "Which formula represents R²?",
+      "choices": [
+        "Variation(Fit) / Variation(Mean)",
+        "Variation(Mean) / Variation(Fit)",
+        "1 − Variation(Fit) / Variation(Mean)",
+        "Variation(Fit) + Variation(Mean)"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "prompt": "A model has a variation around the mean of 20 and a variation around the fitted line of 5. What is R²?",
+      "choices": [
+        "0.75",
+        "0.25",
+        "0.80",
+        "0.50"
+      ],
+      "answer": 0,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "prompt": "A model has a sum of squares around the mean of 80 and a sum of squared residuals around the fit of 20. What is R²?",
+      "choices": [
+        "0.80",
+        "0.20",
+        "0.75",
+        "0.25"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "prompt": "The variation around the mean is 25 and the variation around the fit is 10. What is R²?",
+      "choices": [
+        "0.50",
+        "0.60",
+        "0.40",
+        "0.75"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "prompt": "If the model predicts every observed value exactly, what is R²?",
+      "choices": [
+        "0",
+        "0.5",
+        "1",
+        "−1"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "prompt": "If R² = 0.68, what percentage of the variation does the model explain?",
+      "choices": [
+        "32%",
+        "68%",
+        "0.68%",
+        "100%"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "prompt": "If the variation around the fit decreases while the variation around the mean stays constant, what happens to R²?",
+      "choices": [
+        "It decreases",
+        "It increases",
+        "It becomes zero",
+        "It stays negative"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "prompt": "If the variation around the fit equals zero and the actual values vary, what is R²?",
+      "choices": [
+        "0",
+        "0.25",
+        "0.50",
+        "1"
+      ],
+      "answer": 3,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "prompt": "If the variation around the fit equals the variation around the mean, what is R²?",
+      "choices": [
+        "0",
+        "1",
+        "0.50",
+        "2"
+      ],
+      "answer": 0,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "prompt": "Which assumption means the relationship between the independent and dependent variables is approximately linear?",
+      "choices": [
+        "Normality",
+        "Multicollinearity",
+        "Linear relationship",
+        "Homoscedasticity"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "prompt": "Which assumption means the spread of residuals is consistent?",
+      "choices": [
+        "Normality",
+        "Homoscedasticity",
+        "Multicollinearity",
+        "Linear relationship"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "prompt": "Which assumption concerns the distribution of residuals?",
+      "choices": [
+        "Normality",
+        "Homoscedasticity",
+        "Multicollinearity",
+        "Linear relationship"
+      ],
+      "answer": 0,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "prompt": "Which assumption concerns excessive correlation between independent variables?",
+      "choices": [
+        "Normality",
+        "Homoscedasticity",
+        "Multicollinearity",
+        "Linear relationship"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "prompt": "Which plot is suitable for checking whether a relationship is approximately linear?",
+      "choices": [
+        "Histogram",
+        "Scatter plot",
+        "Correlation matrix",
+        "Bar chart"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "prompt": "Which tool can be used to check whether residuals are normally distributed?",
+      "choices": [
+        "Correlation matrix",
+        "Histogram",
+        "Bar chart",
+        "Scatter plot of independent variables"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "prompt": "Which tool can reveal excessive correlation between features?",
+      "choices": [
+        "Histogram",
+        "Residual plot",
+        "Correlation matrix",
+        "Bar chart"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "prompt": "A correlation matrix shows a correlation of 0.97 between two independent variables. Which issue is indicated?",
+      "choices": [
+        "Normality",
+        "Homoscedasticity",
+        "Linear relationship",
+        "Multicollinearity"
+      ],
+      "answer": 3,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "prompt": "Residuals become increasingly spread out as x increases. Which assumption is violated?",
+      "choices": [
+        "Multicollinearity",
+        "Normality",
+        "Homoscedasticity",
+        "Linear relationship"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "prompt": "A scatter plot shows a clear curved pattern. Which assumption is probably violated?",
+      "choices": [
+        "Normality",
+        "Linear relationship",
+        "Homoscedasticity",
+        "Multicollinearity"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q41",
+      "type": "mcq",
+      "prompt": "What is the cost function identified in the Linear Regression slides?",
+      "choices": [
+        "Hinge Loss",
+        "Root Mean Squared Error",
+        "Margin",
+        "Correlation coefficient"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q42",
+      "type": "mcq",
+      "prompt": "What does RMSE stand for?",
+      "choices": [
+        "Root Mean Squared Error",
+        "Regression Mean Standard Estimate",
+        "Residual Model Squared Equation",
+        "Root Model Standard Error"
+      ],
+      "answer": 0,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q43",
+      "type": "mcq",
+      "prompt": "In which units is RMSE expressed?",
+      "choices": [
+        "The same units as the dependent variable",
+        "The units of R²",
+        "Percentage only",
+        "The number of features"
+      ],
+      "answer": 0,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q44",
+      "type": "mcq",
+      "prompt": "What does a lower RMSE generally indicate?",
+      "choices": [
+        "A worse fit",
+        "A larger prediction error",
+        "A better fit",
+        "More independent variables"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q45",
+      "type": "mcq",
+      "prompt": "Why is RMSE sensitive to outliers?",
+      "choices": [
+        "Large errors have a significant impact on its value",
+        "It ignores large errors",
+        "It only measures the bias",
+        "It removes all residuals"
+      ],
+      "answer": 0,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q46",
+      "type": "mcq",
+      "prompt": "What happens when an additional feature receives a weight of zero?",
+      "choices": [
+        "It doubles the prediction",
+        "It has no effect on the prediction",
+        "It removes the bias",
+        "It always reduces R²"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q47",
+      "type": "mcq",
+      "prompt": "Which model can represent the relationship between one dependent variable and several independent variables?",
+      "choices": [
+        "Simple Linear Regression",
+        "Multiple Linear Regression",
+        "Hard Margin SVM",
+        "Hinge Loss"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q48",
+      "type": "mcq",
+      "prompt": "Which quantity is minimized by the Least-Squares method?",
+      "choices": [
+        "Number of independent variables",
+        "Sum of squared residuals",
+        "Number of data points",
+        "Correlation matrix"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q49",
+      "type": "mcq",
+      "prompt": "If two points have residuals +3 and −3, what is their combined squared contribution?",
+      "choices": [
+        "0",
+        "6",
+        "9",
+        "18"
+      ],
+      "answer": 3,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q50",
+      "type": "mcq",
+      "prompt": "Which statement best describes a fitted regression line?",
+      "choices": [
+        "A line selected to minimize the sum of squared residuals",
+        "A line that must pass through every point",
+        "A line that maximizes prediction errors",
+        "A line that removes the dependent variable"
+      ],
+      "answer": 0,
+      "topic": "Linear Regression — MCQ"
+    },
+    {
+      "id": "q51",
+      "type": "mcq",
+      "prompt": "What does SVM stand for?",
+      "choices": [
+        "Standard Variable Model",
+        "Support Vector Machines",
+        "Squared Variation Method",
+        "Support Value Matrix"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q52",
+      "type": "mcq",
+      "prompt": "Which tasks can SVM perform?",
+      "choices": [
+        "Classification only",
+        "Regression only",
+        "Both classification and regression",
+        "Neither classification nor regression"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q53",
+      "type": "mcq",
+      "prompt": "SVM is particularly well-suited for which task?",
+      "choices": [
+        "Classification",
+        "Calculating means",
+        "Creating histograms",
+        "Removing features"
+      ],
+      "answer": 0,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q54",
+      "type": "mcq",
+      "prompt": "What is a hyperplane?",
+      "choices": [
+        "A collection of residuals",
+        "A boundary separating different classes",
+        "A penalty function",
+        "A correlation matrix"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q55",
+      "type": "mcq",
+      "prompt": "Which equation represents a linear classification hyperplane?",
+      "choices": [
+        "y = wx + b",
+        "R² = 1",
+        "wx + b = 0",
+        "RMSE = 0"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q56",
+      "type": "mcq",
+      "prompt": "What are support vectors?",
+      "choices": [
+        "Points farthest from the hyperplane",
+        "Points closest to the hyperplane",
+        "All points from one class",
+        "Incorrectly classified points only"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q57",
+      "type": "mcq",
+      "prompt": "What is the margin?",
+      "choices": [
+        "The distance between the hyperplane and the support vectors",
+        "The number of classes",
+        "The sum of residuals",
+        "The distance between two random points"
+      ],
+      "answer": 0,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q58",
+      "type": "mcq",
+      "prompt": "What is the main objective of SVM when selecting a hyperplane?",
+      "choices": [
+        "Minimize the number of features",
+        "Maximize the margin",
+        "Maximize classification errors",
+        "Remove all support vectors"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q59",
+      "type": "mcq",
+      "prompt": "Which data points are crucial for determining the hyperplane and margin?",
+      "choices": [
+        "Outliers only",
+        "Random data points",
+        "Support vectors",
+        "Points farthest from the boundary"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q60",
+      "type": "mcq",
+      "prompt": "What does a hard margin do?",
+      "choices": [
+        "Allows many misclassifications",
+        "Perfectly separates data without misclassifications",
+        "Introduces slack variables",
+        "Removes the hyperplane"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q61",
+      "type": "mcq",
+      "prompt": "What does a soft margin introduce?",
+      "choices": [
+        "More dependent variables",
+        "Extra classes",
+        "Slack variables",
+        "Squared residuals"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q62",
+      "type": "mcq",
+      "prompt": "What does a soft margin allow?",
+      "choices": [
+        "Some misclassifications or margin violations",
+        "Only perfectly separated data",
+        "No support vectors",
+        "No decision boundary"
+      ],
+      "answer": 0,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q63",
+      "type": "mcq",
+      "prompt": "What is C in SVM?",
+      "choices": [
+        "A dependent variable",
+        "A regularization term",
+        "A support vector",
+        "A type of kernel"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q64",
+      "type": "mcq",
+      "prompt": "What does a higher value of C enforce?",
+      "choices": [
+        "A lower penalty for misclassifications",
+        "A stricter penalty for misclassifications",
+        "Removal of all support vectors",
+        "A larger number of classes"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q65",
+      "type": "mcq",
+      "prompt": "What does C balance?",
+      "choices": [
+        "Margin maximization and misclassification penalties",
+        "Number of features and number of classes",
+        "Residuals and dependent variables",
+        "Mean and variation"
+      ],
+      "answer": 0,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q66",
+      "type": "mcq",
+      "prompt": "What is hinge loss?",
+      "choices": [
+        "A type of hyperplane",
+        "A function penalizing misclassified points or margin violations",
+        "A method for calculating R²",
+        "A type of correlation matrix"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q67",
+      "type": "mcq",
+      "prompt": "Which points receive a hinge-loss penalty?",
+      "choices": [
+        "Points far beyond the margin on the correct side",
+        "Support vectors only",
+        "Misclassified points or points violating the margin",
+        "Points with the largest feature values only"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q68",
+      "type": "mcq",
+      "prompt": "What is the hinge loss for a correctly classified point lying beyond the margin?",
+      "choices": [
+        "Negative",
+        "Very large",
+        "Equal to C",
+        "Zero"
+      ],
+      "answer": 3,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q69",
+      "type": "mcq",
+      "prompt": "What happens to hinge loss as the violation increases?",
+      "choices": [
+        "It decreases",
+        "It remains zero",
+        "It increases proportionally",
+        "It becomes negative"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q70",
+      "type": "mcq",
+      "prompt": "What is a kernel?",
+      "choices": [
+        "A function that maps data into a higher-dimensional space",
+        "A point closest to the hyperplane",
+        "A classification error",
+        "A regularization term"
+      ],
+      "answer": 0,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q71",
+      "type": "mcq",
+      "prompt": "Why does SVM use kernels?",
+      "choices": [
+        "To remove all data points",
+        "To handle non-linearly separable data",
+        "To calculate R²",
+        "To eliminate classification tasks"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q72",
+      "type": "mcq",
+      "prompt": "Which kernel is used for linear separability?",
+      "choices": [
+        "RBF",
+        "Polynomial",
+        "Linear",
+        "None"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q73",
+      "type": "mcq",
+      "prompt": "Which kernel maps data into a polynomial space?",
+      "choices": [
+        "Linear",
+        "RBF",
+        "Polynomial",
+        "Hard Margin"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q74",
+      "type": "mcq",
+      "prompt": "Which kernel transforms data based on distances between data points?",
+      "choices": [
+        "Linear",
+        "Polynomial",
+        "Soft Margin",
+        "RBF"
+      ],
+      "answer": 3,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q75",
+      "type": "mcq",
+      "prompt": "What does RBF stand for?",
+      "choices": [
+        "Residual Boundary Function",
+        "Radial Basis Function",
+        "Regression Bias Formula",
+        "Random Binary Feature"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q76",
+      "type": "mcq",
+      "prompt": "How does a kernel perform the mapping efficiently?",
+      "choices": [
+        "By explicitly computing every coordinate",
+        "By removing all dimensions",
+        "Without explicitly computing coordinates in the higher-dimensional space",
+        "By deleting support vectors"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q77",
+      "type": "mcq",
+      "prompt": "What type of decision boundary does Linear SVM use?",
+      "choices": [
+        "Linear decision boundary",
+        "Random decision boundary",
+        "No decision boundary",
+        "Histogram boundary"
+      ],
+      "answer": 0,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q78",
+      "type": "mcq",
+      "prompt": "What does Non-Linear SVM use to handle non-linearly separable data?",
+      "choices": [
+        "Correlation matrices",
+        "Kernel functions",
+        "Squared residuals",
+        "Bar charts"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q79",
+      "type": "mcq",
+      "prompt": "What happens to the original data when using a non-linear kernel?",
+      "choices": [
+        "It is transformed into a higher-dimensional feature space",
+        "It is deleted",
+        "It becomes a single data point",
+        "It loses all features"
+      ],
+      "answer": 0,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q80",
+      "type": "mcq",
+      "prompt": "Which algorithm is used to locate a decision boundary in the transformed feature space?",
+      "choices": [
+        "Linear SVM",
+        "Simple Linear Regression",
+        "RMSE",
+        "Histogram"
+      ],
+      "answer": 0,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q81",
+      "type": "mcq",
+      "prompt": "Why is SVM suitable for image classification?",
+      "choices": [
+        "It uses only one feature",
+        "It performs well in high-dimensional spaces",
+        "It does not require a boundary",
+        "It always uses a hard margin"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q82",
+      "type": "mcq",
+      "prompt": "Which SVM advantage allows it to handle non-linear relationships?",
+      "choices": [
+        "Memory efficiency",
+        "Outlier resilience",
+        "Non-linear capability",
+        "Slow training"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q83",
+      "type": "mcq",
+      "prompt": "Which SVM advantage helps handle outliers using a soft margin?",
+      "choices": [
+        "Outlier resilience",
+        "Feature scaling sensitivity",
+        "Limited interpretability",
+        "Slow training"
+      ],
+      "answer": 0,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q84",
+      "type": "mcq",
+      "prompt": "Which SVM advantage makes it suitable for text classification?",
+      "choices": [
+        "Slow training",
+        "Binary and multiclass support",
+        "Limited interpretability",
+        "Feature scaling sensitivity"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q85",
+      "type": "mcq",
+      "prompt": "Why is SVM described as memory efficient?",
+      "choices": [
+        "It stores no training data",
+        "The decision boundary depends on support vectors",
+        "It uses only one feature",
+        "It removes all classes"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q86",
+      "type": "mcq",
+      "prompt": "Which is a disadvantage of SVM on large datasets?",
+      "choices": [
+        "Slow training",
+        "High-dimensional performance",
+        "Memory efficiency",
+        "Binary classification"
+      ],
+      "answer": 0,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q87",
+      "type": "mcq",
+      "prompt": "Which SVM disadvantage involves selecting the right kernel and adjusting C?",
+      "choices": [
+        "Outlier resilience",
+        "Parameter tuning difficulty",
+        "High-dimensional performance",
+        "Memory efficiency"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q88",
+      "type": "mcq",
+      "prompt": "Which SVM disadvantage concerns noisy datasets and overlapping classes?",
+      "choices": [
+        "Noise sensitivity",
+        "Binary support",
+        "Non-linear capability",
+        "Memory efficiency"
+      ],
+      "answer": 0,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q89",
+      "type": "mcq",
+      "prompt": "Which SVM disadvantage makes complex hyperplanes harder to understand?",
+      "choices": [
+        "Outlier resilience",
+        "Slow training",
+        "Limited interpretability",
+        "High-dimensional performance"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q90",
+      "type": "mcq",
+      "prompt": "Which SVM disadvantage concerns features having very different ranges?",
+      "choices": [
+        "Parameter tuning difficulty",
+        "Feature scaling sensitivity",
+        "Memory efficiency",
+        "Multiclass support"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q91",
+      "type": "mcq",
+      "prompt": "What may happen if features are not properly scaled?",
+      "choices": [
+        "SVM may perform poorly",
+        "SVM always improves",
+        "The kernel automatically fixes everything",
+        "C becomes zero"
+      ],
+      "answer": 0,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q92",
+      "type": "mcq",
+      "prompt": "Which SVM type is most suitable when classes can be separated by a straight line?",
+      "choices": [
+        "Non-linear SVM",
+        "Linear SVM",
+        "Polynomial SVM only",
+        "RBF SVM only"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q93",
+      "type": "mcq",
+      "prompt": "Which SVM type can classify data that cannot be separated by a straight line?",
+      "choices": [
+        "Hard Margin only",
+        "Linear SVM only",
+        "Non-linear SVM",
+        "Simple Linear Regression"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q94",
+      "type": "mcq",
+      "prompt": "What does the soft margin attempt to improve by allowing some violations?",
+      "choices": [
+        "Generalization",
+        "Number of classes",
+        "Feature correlation",
+        "Residual normality"
+      ],
+      "answer": 0,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q95",
+      "type": "mcq",
+      "prompt": "Which points are unlikely to directly determine the margin?",
+      "choices": [
+        "Points closest to the hyperplane",
+        "Support vectors",
+        "Points far from the hyperplane",
+        "Points determining the boundary"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q96",
+      "type": "mcq",
+      "prompt": "Which of the following is NOT a kernel listed in the slides?",
+      "choices": [
+        "Linear",
+        "Polynomial",
+        "RBF",
+        "Hinge Loss"
+      ],
+      "answer": 3,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q97",
+      "type": "mcq",
+      "prompt": "Which of the following is NOT an SVM disadvantage listed in the slides?",
+      "choices": [
+        "Slow training",
+        "High-dimensional performance",
+        "Noise sensitivity",
+        "Limited interpretability"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q98",
+      "type": "mcq",
+      "prompt": "Which of the following is an SVM advantage listed in the slides?",
+      "choices": [
+        "Parameter tuning difficulty",
+        "Feature scaling sensitivity",
+        "Memory efficiency",
+        "Noise sensitivity"
+      ],
+      "answer": 2,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q99",
+      "type": "mcq",
+      "prompt": "What does a maximum-margin hyperplane attempt to do?",
+      "choices": [
+        "Move closer to the nearest points",
+        "Stay as far as possible from the closest points of both classes",
+        "Remove all support vectors",
+        "Maximize the number of misclassifications"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q100",
+      "type": "mcq",
+      "prompt": "Which approach is suitable when two classes cannot be separated perfectly?",
+      "choices": [
+        "Hard Margin",
+        "Soft Margin",
+        "Removing the hyperplane",
+        "Removing both classes"
+      ],
+      "answer": 1,
+      "topic": "SVM — MCQ"
+    },
+    {
+      "id": "q101",
+      "type": "mcq",
+      "prompt": "A bakery’s model has R² = 0.68 on the data being evaluated. Which interpretation is correct?",
+      "choices": [
+        "The average prediction error is 0.68 loaves",
+        "The model explains 32% of the variation in sales",
+        "The model accounts for 68% of the variation in sales",
+        "Exactly 68% of the predictions are correct"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q102",
+      "type": "mcq",
+      "prompt": "A workshop uses the number of jobs booked to predict its daily labour cost. What is the dependent variable?",
+      "choices": [
+        "Number of jobs booked",
+        "Daily labour cost",
+        "The slope",
+        "Number of days recorded"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q103",
+      "type": "mcq",
+      "prompt": "A coffee shop records outside temperature and daily cold-drink sales. Which plot would best help it check whether the relationship is approximately linear?",
+      "choices": [
+        "A bar chart of weekdays against sales",
+        "A histogram of sales against temperature",
+        "A scatter plot of sales against temperature",
+        "A histogram of temperatures against sales"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q104",
+      "type": "mcq",
+      "prompt": "A plot of machine speed against defects shows that defects decrease up to a certain speed and then increase sharply. Which assumption is being violated?",
+      "choices": [
+        "Normality",
+        "Multicollinearity",
+        "Linear relationship",
+        "Homoscedasticity"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q105",
+      "type": "mcq",
+      "prompt": "A delivery company's residuals range from roughly −2 to +2 minutes for short routes and −15 to +15 minutes for long routes. Which assumption is being violated?",
+      "choices": [
+        "Multicollinearity",
+        "Normality",
+        "Homoscedasticity",
+        "Linear relationship"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q106",
+      "type": "mcq",
+      "prompt": "A fuel usage model uses both distance in kilometres and the same distance in metres. Which issue would a correlation matrix reveal?",
+      "choices": [
+        "Skewed residuals",
+        "A curved relationship",
+        "Excessive correlation between features",
+        "A missing intercept"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q107",
+      "type": "mcq",
+      "prompt": "Two Linear Regression models are fitted to the same training data. The second model uses all the features of the first model and one extra feature. How can the second model make exactly the same predictions as the first?",
+      "choices": [
+        "Give every feature the same weight",
+        "Increase the intercept by 1",
+        "Set all the weights to zero",
+        "Set the extra feature’s weight to zero"
+      ],
+      "answer": 3,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q108",
+      "type": "mcq",
+      "prompt": "A model with five features has a training R² of 0.91. A model with two features has a training R² of 0.87. Which check would best support a decision about which model to use for next month’s predictions?",
+      "choices": [
+        "Recalculate each score on its training data",
+        "Compare the two models on the same test set",
+        "Check which model has more features",
+        "Check which model has the larger intercept"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q109",
+      "type": "mcq",
+      "prompt": "Two forecasting models are evaluated on different datasets. Both have a variation around the fit of 9. The variation around the mean is 36 for Dataset A and 18 for Dataset B. What are their R² values?",
+      "choices": [
+        "A: 0.25, B: 0.50",
+        "A: 0.75, B: 0.75",
+        "A: 0.50, B: 0.75",
+        "A: 0.75, B: 0.50"
+      ],
+      "answer": 3,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q110",
+      "type": "mcq",
+      "prompt": "A garage compares two least-squares models fitted to the same repair records. The sum of squares around the mean is 80. The sum of squared residuals falls from 32 to 20 when mileage is added. By how much does R² increase?",
+      "choices": [
+        "0.40",
+        "0.12",
+        "0.25",
+        "0.15"
+      ],
+      "answer": 3,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q111",
+      "type": "mcq",
+      "prompt": "A delivery company uses distance travelled to predict fuel used. What is the independent variable?",
+      "choices": [
+        "The prediction error",
+        "Distance travelled",
+        "Average fuel used",
+        "Fuel used"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q112",
+      "type": "mcq",
+      "prompt": "An analyst fits a straight line to data that actually follows a curve. The residual histogram looks normal and the independent variables are not correlated. Which statement is most accurate?",
+      "choices": [
+        "All four assumptions hold",
+        "The linearity assumption is violated, and a scatter plot would reveal it",
+        "Only multicollinearity is violated",
+        "Only homoscedasticity is violated"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q113",
+      "type": "mcq",
+      "prompt": "A dataset includes a person’s height in centimetres and the same height in inches as two separate features. What is the most likely problem and sensible fix?",
+      "choices": [
+        "Heteroscedasticity; add more data",
+        "Multicollinearity; remove one feature",
+        "Non-normal residuals; square one feature",
+        "Non-linearity; increase the bias"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q114",
+      "type": "mcq",
+      "prompt": "A model y = 2x + 1 is used where x = 4 and actual y = 11. What is the squared residual?",
+      "choices": [
+        "9",
+        "11",
+        "4",
+        "2"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q115",
+      "type": "mcq",
+      "prompt": "A model predicts a plumber’s monthly earnings from hours worked. Which is the dependent variable?",
+      "choices": [
+        "Bias",
+        "Hours worked",
+        "Monthly earnings",
+        "Weight"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q116",
+      "type": "mcq",
+      "prompt": "A plot of residuals against x shows tiny residuals for small x, but the scatter widens as x grows. Which assumption is violated?",
+      "choices": [
+        "Multicollinearity",
+        "Normality",
+        "Homoscedasticity",
+        "Linear relationship"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q117",
+      "type": "mcq",
+      "prompt": "A model is evaluated at two workshops. Its sum of squared residuals is 12 at each workshop. The sum of squares around the mean is 48 at Workshop A and 24 at Workshop B. What are the two R² values?",
+      "choices": [
+        "A: 0.25, B: 0.50",
+        "A: 0.75, B: 0.75",
+        "A: 0.50, B: 0.75",
+        "A: 0.75, B: 0.50"
+      ],
+      "answer": 3,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q118",
+      "type": "mcq",
+      "prompt": "A delivery model uses distance and package weight to predict fuel use. What shape represents the fitted model on a graph with three axes?",
+      "choices": [
+        "Plane",
+        "Line",
+        "Single point",
+        "Curve"
+      ],
+      "answer": 0,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q119",
+      "type": "mcq",
+      "prompt": "A shop adds a feature to its Linear Regression model. The sum of squared residuals remains the same, and actual sales vary. What happens to training R²?",
+      "choices": [
+        "It decreases",
+        "It stays the same",
+        "It increases",
+        "It becomes zero"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q120",
+      "type": "mcq",
+      "prompt": "Adding package weight reduces the sum of squared residuals from 36 to 24. The sum of squares around the mean is 120. By how much does R² increase?",
+      "choices": [
+        "20 percentage points",
+        "12 percentage points",
+        "8 percentage points",
+        "10 percentage points"
+      ],
+      "answer": 3,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q121",
+      "type": "mcq",
+      "prompt": "A school uses study hours and attendance to predict examination marks. Which model is most suitable?",
+      "choices": [
+        "Simple Linear Regression",
+        "Multiple Linear Regression",
+        "Hard Margin",
+        "RBF Kernel"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q122",
+      "type": "mcq",
+      "prompt": "A shop uses advertising spending alone to predict sales. Which model is this?",
+      "choices": [
+        "Multiple Linear Regression",
+        "Simple Linear Regression",
+        "Non-linear SVM",
+        "Soft Margin"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q123",
+      "type": "mcq",
+      "prompt": "A model predicts sales of 40 units, while actual sales are 46 units. What is the squared residual?",
+      "choices": [
+        "6",
+        "12",
+        "36",
+        "46"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q124",
+      "type": "mcq",
+      "prompt": "Two fitted lines have sums of squared residuals of 45 and 28 on the same data. Which line fits better?",
+      "choices": [
+        "The line with 45",
+        "The line with 28",
+        "Both fit equally",
+        "Neither can be fitted"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q125",
+      "type": "mcq",
+      "prompt": "A restaurant’s model has a variation around the mean of 100 and a variation around the fit of 40. What is R²?",
+      "choices": [
+        "0.40",
+        "0.50",
+        "0.60",
+        "0.80"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q126",
+      "type": "mcq",
+      "prompt": "A company has two models with RMSE values of 5 and 12 on the same test data. Which has the lower prediction error according to RMSE?",
+      "choices": [
+        "The model with RMSE 12",
+        "The model with RMSE 5",
+        "Both are equal",
+        "Neither has an error"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q127",
+      "type": "mcq",
+      "prompt": "A company records temperature and temperature multiplied by 2 as separate features. Which issue is most likely?",
+      "choices": [
+        "Normality",
+        "Multicollinearity",
+        "Homoscedasticity",
+        "Non-linear relationship"
+      ],
+      "answer": 1,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q128",
+      "type": "mcq",
+      "prompt": "A model assigns a weight of zero to outdoor temperature. Only outdoor temperature changes. What happens to the prediction?",
+      "choices": [
+        "It increases",
+        "It decreases",
+        "It remains unchanged",
+        "It becomes zero"
+      ],
+      "answer": 2,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q129",
+      "type": "mcq",
+      "prompt": "A regression model predicts every recorded repair time exactly, and repair times vary. What is R²?",
+      "choices": [
+        "0",
+        "0.50",
+        "0.75",
+        "1"
+      ],
+      "answer": 3,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q130",
+      "type": "mcq",
+      "prompt": "A model’s residual histogram is strongly different from a normal distribution. Which assumption is in danger?",
+      "choices": [
+        "Normality",
+        "Multicollinearity",
+        "Linear relationship",
+        "Homoscedasticity"
+      ],
+      "answer": 0,
+      "topic": "Linear Regression — Scenarios"
+    },
+    {
+      "id": "q131",
+      "type": "mcq",
+      "prompt": "Two SVM models are trained on the same dataset. Model A uses a higher C value than Model B. Which statement is most accurate?",
+      "choices": [
+        "Model B must have more support vectors",
+        "Model A penalizes misclassification more strictly",
+        "Model B penalizes misclassification more strictly",
+        "Model A always has a larger margin"
+      ],
+      "answer": 1,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q132",
+      "type": "mcq",
+      "prompt": "A data scientist increases the C value in an SVM model. What is the expected effect according to the slides?",
+      "choices": [
+        "The model ignores classification errors",
+        "The model applies a lower penalty",
+        "The model applies a stricter penalty",
+        "The model removes support vectors"
+      ],
+      "answer": 2,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q133",
+      "type": "mcq",
+      "prompt": "A new data point is added very far from the hyperplane. Which statement is most likely correct?",
+      "choices": [
+        "It is unlikely to directly determine the margin",
+        "It must change the hyperplane",
+        "It becomes the decision boundary",
+        "It automatically becomes a support vector"
+      ],
+      "answer": 0,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q134",
+      "type": "mcq",
+      "prompt": "A data scientist notices a few unusual points located among the opposite class. How can SVM handle this situation?",
+      "choices": [
+        "It must classify every outlier as a support vector",
+        "It removes the entire dataset",
+        "It changes the problem into regression",
+        "SVM is robust to outliers"
+      ],
+      "answer": 3,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q135",
+      "type": "mcq",
+      "prompt": "An SVM model is trained using two classes that cannot be separated perfectly. Which approach allows some classification errors?",
+      "choices": [
+        "Hard Margin",
+        "Soft Margin",
+        "Removing the hyperplane",
+        "Increasing the number of classes"
+      ],
+      "answer": 1,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q136",
+      "type": "mcq",
+      "prompt": "A point is on the correct side of the hyperplane and lies beyond the margin. What is its hinge loss?",
+      "choices": [
+        "Very large",
+        "Zero",
+        "Negative",
+        "Equal to C"
+      ],
+      "answer": 1,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q137",
+      "type": "mcq",
+      "prompt": "In a 2D dataset, one class forms a ring around the other. Which approach fits best?",
+      "choices": [
+        "Remove one class or feature",
+        "Linear SVM with a hard margin",
+        "Use fewer data points",
+        "Non-linear SVM with RBF kernel"
+      ],
+      "answer": 3,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q138",
+      "type": "mcq",
+      "prompt": "A dataset can be split perfectly by a straight line and has no noise. Which choice is most suitable?",
+      "choices": [
+        "Non-linear SVM with a high-degree polynomial kernel",
+        "Soft margin with a very small C",
+        "SVM cannot be used",
+        "Linear SVM"
+      ],
+      "answer": 3,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q139",
+      "type": "mcq",
+      "prompt": "One feature ranges from 0 to 1 and another from 0 to 10,000. The features are not scaled. What is the most likely result?",
+      "choices": [
+        "Nothing changes",
+        "The kernel fixes this automatically",
+        "SVM performs better because of larger values",
+        "SVM may perform poorly"
+      ],
+      "answer": 3,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q140",
+      "type": "mcq",
+      "prompt": "A company classifies images containing many features. Which SVM advantage is most relevant?",
+      "choices": [
+        "Slow training",
+        "High-dimensional performance",
+        "Limited interpretability",
+        "Feature scaling sensitivity"
+      ],
+      "answer": 1,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q141",
+      "type": "mcq",
+      "prompt": "A dataset contains many overlapping classes and noise. Which SVM disadvantage may affect performance?",
+      "choices": [
+        "Memory efficiency",
+        "Outlier resilience",
+        "Noise sensitivity",
+        "Non-linear capability"
+      ],
+      "answer": 2,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q142",
+      "type": "mcq",
+      "prompt": "A data scientist is unsure which kernel and C value to select. Which disadvantage does this represent?",
+      "choices": [
+        "Parameter tuning difficulty",
+        "Memory efficiency",
+        "High-dimensional performance",
+        "Binary support"
+      ],
+      "answer": 0,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q143",
+      "type": "mcq",
+      "prompt": "A very large dataset takes a long time to train using SVM. Which disadvantage is demonstrated?",
+      "choices": [
+        "Outlier resilience",
+        "Slow training",
+        "Memory efficiency",
+        "Multiclass support"
+      ],
+      "answer": 1,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q144",
+      "type": "mcq",
+      "prompt": "An SVM model has a complex hyperplane in a higher-dimensional space. Which disadvantage makes the model harder to explain?",
+      "choices": [
+        "Noise sensitivity",
+        "Feature scaling sensitivity",
+        "Limited interpretability",
+        "Slow training"
+      ],
+      "answer": 2,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q145",
+      "type": "mcq",
+      "prompt": "A spam detection system contains a few unusual messages. Which SVM feature helps improve robustness?",
+      "choices": [
+        "Soft margin",
+        "Hard margin",
+        "Squared residuals",
+        "R²"
+      ],
+      "answer": 0,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q146",
+      "type": "mcq",
+      "prompt": "A text classification system needs to classify messages into more than two categories. Which SVM advantage supports this task?",
+      "choices": [
+        "Feature scaling sensitivity",
+        "Binary and multiclass support",
+        "Slow training",
+        "Limited interpretability"
+      ],
+      "answer": 1,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q147",
+      "type": "mcq",
+      "prompt": "A dataset cannot be divided by a straight line. A data scientist maps it into a higher-dimensional space. What technique is being used?",
+      "choices": [
+        "Least Squares",
+        "Kernel",
+        "Correlation matrix",
+        "RMSE"
+      ],
+      "answer": 1,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q148",
+      "type": "mcq",
+      "prompt": "A point moves closer to the hyperplane and violates the margin. What happens to its hinge loss?",
+      "choices": [
+        "It always becomes negative",
+        "It increases",
+        "It always becomes zero",
+        "It removes C"
+      ],
+      "answer": 1,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q149",
+      "type": "mcq",
+      "prompt": "A company wants an SVM model whose decision boundary depends mainly on the nearest important data points. Which points are these?",
+      "choices": [
+        "Random points",
+        "Outliers only",
+        "Support vectors",
+        "Points farthest from the boundary"
+      ],
+      "answer": 2,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q150",
+      "type": "mcq",
+      "prompt": "A data scientist wants to transform data based on distances between points. Which kernel should be selected?",
+      "choices": [
+        "Linear",
+        "Polynomial",
+        "Hinge Loss",
+        "RBF"
+      ],
+      "answer": 3,
+      "topic": "SVM — Scenarios"
+    },
+    {
+      "id": "q151",
+      "type": "tf",
+      "prompt": "A model that predicts electricity use from operating hours and outdoor temperature is a Simple Linear Regression model.",
+      "answer": false,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q152",
+      "type": "tf",
+      "prompt": "If a scatter plot shows a clear curved pattern, the linearity assumption is probably violated.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q153",
+      "type": "tf",
+      "prompt": "Line A has a sum of squared residuals of 40 and Line B has 25. Line A fits the data better according to least squares.",
+      "answer": false,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q154",
+      "type": "tf",
+      "prompt": "Homoscedasticity means every residual must equal zero.",
+      "answer": false,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q155",
+      "type": "tf",
+      "prompt": "A residual is the difference between an actual value and the value the model predicts.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q156",
+      "type": "tf",
+      "prompt": "In the model y = w·x + b, y is the quantity the model tries to predict.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q157",
+      "type": "tf",
+      "prompt": "The Least-Squares method finds w and b for which no other choice gives a smaller sum of squared residuals.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q158",
+      "type": "tf",
+      "prompt": "One point lies 3 units above the line and another 3 units below it. Both contribute the same squared amount.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q159",
+      "type": "tf",
+      "prompt": "A model that predicts fuel use from distance alone is a Multiple Linear Regression model because it was trained on many trips.",
+      "answer": false,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q160",
+      "type": "tf",
+      "prompt": "A model assigns outdoor_temperature a weight of zero. Changing only outdoor_temperature will change the prediction.",
+      "answer": false,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q161",
+      "type": "tf",
+      "prompt": "If two models have the same sum of squared residuals on different datasets, their R² values must also be the same.",
+      "answer": false,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q162",
+      "type": "tf",
+      "prompt": "Simple Linear Regression uses one independent variable.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q163",
+      "type": "tf",
+      "prompt": "Multiple Linear Regression uses two or more independent variables.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q164",
+      "type": "tf",
+      "prompt": "The bias is represented by b in y = wx + b.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q165",
+      "type": "tf",
+      "prompt": "Residuals are squared to prevent positive and negative values from cancelling.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q166",
+      "type": "tf",
+      "prompt": "A squared residual can be negative.",
+      "answer": false,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q167",
+      "type": "tf",
+      "prompt": "A lower sum of squared residuals indicates a better least-squares fit when comparing lines on the same data.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q168",
+      "type": "tf",
+      "prompt": "R² measures the proportion of variation explained by the model.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q169",
+      "type": "tf",
+      "prompt": "An R² of 0.80 means exactly 80% of predictions are correct.",
+      "answer": false,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q170",
+      "type": "tf",
+      "prompt": "If the variation around the fit decreases while variation around the mean stays constant, R² increases.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q171",
+      "type": "tf",
+      "prompt": "A correlation matrix can reveal multicollinearity.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q172",
+      "type": "tf",
+      "prompt": "A histogram can help check whether residuals are normally distributed.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q173",
+      "type": "tf",
+      "prompt": "Homoscedasticity means the spread of residuals is consistent across levels of the independent variables.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q174",
+      "type": "tf",
+      "prompt": "Two independent variables with a correlation of 0.99 may create multicollinearity.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q175",
+      "type": "tf",
+      "prompt": "RMSE is expressed in the same units as the dependent variable.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q176",
+      "type": "tf",
+      "prompt": "A higher RMSE always indicates a better fit.",
+      "answer": false,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q177",
+      "type": "tf",
+      "prompt": "RMSE is sensitive to large errors and outliers.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q178",
+      "type": "tf",
+      "prompt": "Multiple Linear Regression is generally more complex than Simple Linear Regression.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q179",
+      "type": "tf",
+      "prompt": "Adding a feature with a weight of zero can leave predictions unchanged.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q180",
+      "type": "tf",
+      "prompt": "A regression model with two independent variables can be represented by a plane.",
+      "answer": true,
+      "topic": "Linear Regression — True/False"
+    },
+    {
+      "id": "q181",
+      "type": "tf",
+      "prompt": "A hard margin allows some training points to be misclassified.",
+      "answer": false,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q182",
+      "type": "tf",
+      "prompt": "When two classes overlap slightly, a soft margin is usually more appropriate than a hard margin.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q183",
+      "type": "tf",
+      "prompt": "SVM is a reasonable choice for image classification where each sample has many features.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q184",
+      "type": "tf",
+      "prompt": "A higher value of C applies a stricter penalty to misclassifications.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q185",
+      "type": "tf",
+      "prompt": "SVM can be used for both classification and regression tasks.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q186",
+      "type": "tf",
+      "prompt": "Support vectors are the data points farthest from the hyperplane.",
+      "answer": false,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q187",
+      "type": "tf",
+      "prompt": "SVM aims to maximize the margin.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q188",
+      "type": "tf",
+      "prompt": "A hyperplane is a decision boundary separating different classes.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q189",
+      "type": "tf",
+      "prompt": "A soft margin introduces slack variables.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q190",
+      "type": "tf",
+      "prompt": "Hinge loss penalizes misclassified points or margin violations.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q191",
+      "type": "tf",
+      "prompt": "A correctly classified point lying beyond the margin has zero hinge loss.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q192",
+      "type": "tf",
+      "prompt": "A higher C value applies a lower penalty to misclassifications.",
+      "answer": false,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q193",
+      "type": "tf",
+      "prompt": "Kernels allow SVM to handle non-linearly separable data.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q194",
+      "type": "tf",
+      "prompt": "The Linear kernel is used for linear separability.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q195",
+      "type": "tf",
+      "prompt": "The Polynomial kernel maps data into a polynomial space.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q196",
+      "type": "tf",
+      "prompt": "The RBF kernel transforms data based on distances between data points.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q197",
+      "type": "tf",
+      "prompt": "SVM is memory efficient because the decision boundary depends on support vectors.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q198",
+      "type": "tf",
+      "prompt": "SVM is always fast when training on large datasets.",
+      "answer": false,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q199",
+      "type": "tf",
+      "prompt": "Improper feature scaling may cause SVM to perform poorly.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    },
+    {
+      "id": "q200",
+      "type": "tf",
+      "prompt": "SVM supports both binary and multiclass classification.",
+      "answer": true,
+      "topic": "SVM — True/False"
+    }
+  ]
+}
