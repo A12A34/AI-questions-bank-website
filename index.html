@@ -6,11 +6,10 @@
     <title>Question Bank</title>
     <script>
       try {
-        if (localStorage.getItem("qb-theme") === "light") {
-          document.documentElement.dataset.theme = "light";
-        }
+        document.documentElement.dataset.theme =
+          localStorage.getItem("qb-theme") === "dark" ? "dark" : "light";
       } catch {
-        // Keep the default dark theme when storage is unavailable.
+        // Keep the default light theme when storage is unavailable.
       }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,38 +18,66 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/style.css?v=3" />
+    <link rel="stylesheet" href="./css/style.css?v=4" />
+    <link rel="stylesheet" href="./css/workspace.css?v=2" />
     <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
     <script defer src="./vendor/katex/katex.min.js"></script>
     <script defer src="./vendor/katex/auto-render.min.js"></script>
   </head>
   <body>
     <div class="app">
+      <a class="skip-link" href="#view-home">Skip to content</a>
       <header class="topbar">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5c3-1 5.8-.5 8 1.5 2.2-2 5-2.5 8-1.5v13c-3-1-5.8-.5-8 1.5-2.2-2-5-2.5-8-1.5zM12 7v13" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
           <span>Question Bank</span>
         </div>
-        <p class="tagline">Practice or test — English UI, mixed-language questions</p>
-        <button type="button" id="theme-toggle" class="btn btn-ghost theme-toggle" aria-label="Switch to light mode">
-          <span id="theme-toggle-icon" aria-hidden="true">☀</span>
-          <span id="theme-toggle-label">Light mode</span>
+        <p class="tagline">Study workspace</p>
+        <button type="button" id="theme-toggle" class="btn btn-ghost theme-toggle" aria-label="Switch to dark mode">
+          <span id="theme-toggle-icon" aria-hidden="true">☾</span>
+          <span id="theme-toggle-label">Dark mode</span>
         </button>
         <div id="account-bar" class="account-bar"></div>
         <span id="sync-status" role="status"></span>
       </header>
 
       <main id="view-home" class="view">
-        <h1>Choose a bank</h1>
-        <div id="semester-switcher" class="home-actions" aria-label="Semester home"></div>
-        <p class="lede">Open a set of questions, then switch between Practice (feedback after each item) and Test (score after you submit).</p>
-        <div class="home-actions">
-          <button type="button" id="btn-create-quiz" class="btn btn-primary">Create a quiz</button>
-          <button type="button" id="btn-admin" class="btn btn-secondary" hidden>Admin dashboard</button>
-          <button type="button" id="btn-feedback" class="btn btn-secondary">Send feedback</button>
+        <section class="home-hero" aria-labelledby="home-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Study Library</p>
+            <h1 id="home-title">Your Question Bank</h1>
+            <p class="lede">Explore your quiz collections, practice with instant feedback, or test your knowledge.</p>
+            <div class="home-actions hero-actions">
+              <button type="button" id="btn-create-quiz" class="btn btn-primary">Create a quiz</button>
+              <button type="button" id="btn-admin" class="btn btn-secondary" hidden>Admin dashboard</button>
+              <button type="button" id="btn-feedback" class="btn btn-secondary">Send feedback</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 300 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="153" cy="95" r="79" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="3 5"/>
+              <circle cx="153" cy="95" r="60" stroke="currentColor" stroke-opacity=".18"/>
+              <g transform="rotate(-12 132 98)">
+                <rect x="65" y="39" width="120" height="126" rx="12" fill="#b9b0e9" stroke="#51418c" stroke-width="2"/>
+                <path d="M81 58h54M81 68h35" stroke="#6655a6" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g transform="rotate(8 167 100)">
+                <rect x="108" y="36" width="118" height="128" rx="12" fill="#fffdf5" stroke="#51418c" stroke-width="2"/>
+                <rect x="124" y="53" width="31" height="22" rx="6" fill="#ded7ff"/>
+                <path d="M131 64l5 5 11-11" stroke="#51418c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M125 91h81M125 103h67M125 115h75M125 138h42" stroke="#a79bcf" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <path d="M239 43v14m-7-7h14M52 113v10m-5-5h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="242" cy="133" r="4" fill="currentColor"/>
+            </svg>
+          </div>
+        </section>
+        <div class="library-toolbar">
+          <div><p class="eyebrow">Browse Collections</p><h2>Quiz Library</h2></div>
+          <div id="semester-switcher" class="home-actions" aria-label="Semester home"></div>
         </div>
         <section class="search-panel" aria-labelledby="quiz-search-title">
-          <label id="quiz-search-title" for="quiz-search">Search quizzes</label>
+          <label id="quiz-search-title" for="quiz-search">Search Quizzes</label>
           <input id="quiz-search" type="search" placeholder="Search by title or subject" autocomplete="off" />
           <p id="quiz-search-status" class="search-status" role="status"></p>
         </section>
@@ -378,6 +405,6 @@
         </div>
       </form>
     </dialog>
-    <script src="./js/app.js?v=10" type="module"></script>
+    <script src="./js/app.js?v=11" type="module"></script>
   </body>
 </html>

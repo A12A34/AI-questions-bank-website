@@ -1,5 +1,5 @@
 import { api, dashboard, placementFields, node } from "./platform.js";
-import { downloadOfflineQuizHtml } from "./offline-export.js";
+import { downloadOfflineQuizHtml } from "./offline-export.js?v=2";
 
 const STORAGE_KEYS = {
   shuffleQuestions: "qb-shuffle-questions",
@@ -1062,6 +1062,7 @@ function setView(name) {
   const home = name === "home";
   els.home.hidden = !home;
   els.quiz.hidden = home;
+  document.querySelector?.(".skip-link")?.setAttribute("href", home ? "#view-home" : "#view-quiz");
 }
 
 function showHomeError(message) {
@@ -1119,7 +1120,7 @@ function renderHome() {
   [...folders.entries()].filter(([, folderBanks]) => folderBanks.length).forEach(([subject, banks]) => {
       const folder = document.createElement("details");
       folder.className = "bank-folder";
-      folder.open = false;
+      folder.open = Boolean(search);
 
       const summary = document.createElement("summary");
       summary.innerHTML = `<span class="folder-name">${escapeHtml(subject)}</span><span class="folder-count">${banks.length} ${banks.length === 1 ? "quiz" : "quizzes"}</span>`;

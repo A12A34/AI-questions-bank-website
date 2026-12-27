@@ -1233,6 +1233,84 @@ function getOfflineStyles() {
         scroll-behavior: auto;
       }
     }
+
+    /* Match the online study workspace while keeping the export self-contained. */
+    :root, :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f7f4fc;
+      --bg-elev: #ffffff;
+      --surface: #ffffff;
+      --border: #dcd3eb;
+      --text: #302442;
+      --muted: #625773;
+      --accent: #6041aa;
+      --accent-strong: #6041aa;
+      --ok: #187047;
+      --ok-bg: rgba(24, 112, 71, .1);
+      --err: #ad2844;
+      --err-bg: rgba(173, 40, 68, .1);
+      --warn: #805800;
+      --warn-bg: rgba(128, 88, 0, .1);
+      --radius: 15px;
+      --shadow: 0 3px 14px rgba(70, 40, 110, .07);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #171521;
+      --bg-elev: #211e30;
+      --surface: #292539;
+      --border: #40394f;
+      --text: #f4f0ff;
+      --muted: #b8b0ca;
+      --accent: #c1afff;
+      --accent-strong: #b9a4ff;
+      --ok: #65d99e;
+      --err: #ff8fa5;
+      --warn: #f0c14a;
+    }
+    body { background-image: none; font-size: 16px; }
+    .app { width: min(100% - 4rem, 1320px); padding: 0 0 4rem; }
+    .topbar { min-height: 76px; margin-bottom: 2rem; padding: .8rem 0; justify-content: flex-start; }
+    .brand { letter-spacing: -.035em; font-size: 1.18rem; }
+    .brand-mark {
+      display: grid; place-items: center; width: 40px; height: 40px;
+      border-radius: 12px; background: #6041aa; color: white; box-shadow: none;
+    }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .tagline { border-left: 1px solid var(--border); padding-left: .9rem; }
+    #offline-theme-toggle { margin-left: auto; }
+    .quiz-header {
+      padding: 1.6rem 2rem; border: 1px solid #d4c5f2; border-radius: 20px;
+      background: #e9defb; color: #302442; margin-bottom: 1.5rem;
+    }
+    :root[data-theme="dark"] .quiz-header { background: #302649; color: var(--text); border-color: #51416e; }
+    .quiz-title, .quiz-header-row .quiz-title {
+      font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.15;
+      letter-spacing: -.045em; overflow-wrap: anywhere;
+    }
+    .quiz-header-row { flex-wrap: wrap; }
+    .offline-eyebrow {
+      margin: 0 0 .45rem; color: var(--accent); font-size: .72rem;
+      font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .btn { border-radius: 9px; min-height: 40px; }
+    .btn-primary { background: var(--accent-strong); color: #fff; }
+    :root[data-theme="dark"] .btn-primary { color: #211637; }
+    .btn-primary:hover:not(:disabled) { background: #7658bd; color: white; }
+    .quiz-setup, .card, .jump-nav, .pinned-reference { box-shadow: var(--shadow); }
+    .choice { border-radius: 10px; }
+    :where(button, input, select, textarea, a):focus-visible {
+      outline: 3px solid var(--accent) !important; outline-offset: 3px;
+    }
+    @media (max-width: 680px) {
+      .app { width: calc(100% - 2rem); padding: 0 0 3rem; }
+      .topbar { min-height: 62px; margin-bottom: 1rem; }
+      .tagline { display: none; }
+      .quiz-header { padding: 1.2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
   `;
 }
 
@@ -3354,7 +3432,7 @@ export function buildOfflineQuizHtml(bank, mathAssets = {}) {
   const mathScripts = [mathAssets.katex, mathAssets.autoRender].filter(Boolean).join("\n");
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -3365,14 +3443,16 @@ export function buildOfflineQuizHtml(bank, mathAssets = {}) {
     <div class="app">
       <header class="topbar">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5c3-1 5.8-.5 8 1.5 2.2-2 5-2.5 8-1.5v13c-3-1-5.8-.5-8 1.5-2.2-2-5-2.5-8-1.5zM12 7v13" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
           <span>Question Bank</span>
         </div>
-        <p class="tagline">Standalone interactive quiz — Practice or Test mode</p>
+        <p class="tagline">Offline study workspace</p>
+        <button type="button" id="offline-theme-toggle" class="btn btn-ghost" aria-pressed="false">Dark mode</button>
       </header>
 
       <main class="view" aria-labelledby="quiz-title">
         <header class="quiz-header">
+          <p class="offline-eyebrow">Study Quiz</p>
           <div class="quiz-header-row">
             <h1 id="quiz-title" class="quiz-title">${title}</h1>
             <button type="button" id="btn-configure-quiz" class="btn btn-secondary" hidden>Filters &amp; Settings</button>
@@ -3592,6 +3672,17 @@ export function buildOfflineQuizHtml(bank, mathAssets = {}) {
 
     <!-- Quiz Engine Runtime -->
     <script>${clientScript}</script>
+    <script>
+      (function () {
+        var button = document.getElementById("offline-theme-toggle");
+        button.addEventListener("click", function () {
+          var dark = document.documentElement.dataset.theme !== "dark";
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          button.setAttribute("aria-pressed", String(dark));
+          button.textContent = dark ? "Light mode" : "Dark mode";
+        });
+      })();
+    </script>
   </body>
 </html>`;
 }
