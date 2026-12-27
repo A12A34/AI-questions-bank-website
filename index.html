@@ -37,27 +37,28 @@
           <span id="theme-toggle-label">Light mode</span>
         </button>
         <div id="account-bar" class="account-bar"></div>
+        <span id="sync-status" role="status"></span>
       </header>
 
       <main id="view-home" class="view">
         <h1>Choose a bank</h1>
+        <div id="semester-switcher" class="home-actions" aria-label="Semester home"></div>
         <p class="lede">Open a set of questions, then switch between Practice (feedback after each item) and Test (score after you submit).</p>
         <div class="home-actions">
           <button type="button" id="btn-create-quiz" class="btn btn-primary">Create a quiz</button>
           <button type="button" id="btn-admin" class="btn btn-secondary" hidden>Admin dashboard</button>
-          <button type="button" id="btn-manage-folders" class="btn btn-secondary">Manage folders</button>
           <button type="button" id="btn-feedback" class="btn btn-secondary">Send feedback</button>
         </div>
         <section class="search-panel" aria-labelledby="quiz-search-title">
           <label id="quiz-search-title" for="quiz-search">Search quizzes</label>
-          <input id="quiz-search" type="search" placeholder="Search by title, subject, grade, or difficulty" autocomplete="off" />
+          <input id="quiz-search" type="search" placeholder="Search by title or subject" autocomplete="off" />
           <p id="quiz-search-status" class="search-status" role="status"></p>
         </section>
         <section id="feedback-panel" class="feedback-panel" hidden aria-labelledby="feedback-title">
           <div class="feedback-header">
             <div>
               <h2 id="feedback-title">Feedback</h2>
-              <p class="manager-note">Tell us what worked well or what we can improve. Feedback is saved in this browser.</p>
+              <p class="manager-note">Send feedback to the site administrators.</p>
             </div>
             <button type="button" id="btn-close-feedback" class="btn btn-ghost">Close</button>
           </div>
@@ -102,21 +103,6 @@
               <p id="feedback-status" class="feedback-status" role="status" hidden></p>
             </div>
           </form>
-          <details class="feedback-review">
-            <summary>Review saved feedback</summary>
-            <div class="feedback-review-toolbar">
-              <select id="feedback-filter" aria-label="Filter feedback by category">
-                <option value="all">All categories</option>
-                <option value="bug">Bug or error</option>
-                <option value="content">Question/content issue</option>
-                <option value="feature">Feature request</option>
-                <option value="usability">Usability</option>
-                <option value="other">Other</option>
-              </select>
-              <button type="button" id="btn-export-feedback" class="btn btn-ghost btn-small">Download JSON</button>
-            </div>
-            <div id="feedback-list" class="feedback-list"></div>
-          </details>
         </section>
         <section id="quiz-creator" class="manager-panel" hidden aria-labelledby="quiz-creator-title">
           <div class="manager-header">
@@ -130,9 +116,8 @@
             <div class="form-grid">
               <label>Title<input id="quiz-form-title" required maxlength="120" /></label>
               <label>Subject<input id="quiz-form-subject" required maxlength="60" placeholder="e.g. Biology" /></label>
-              <label>Grade level<input id="quiz-form-grade" maxlength="60" placeholder="e.g. University" /></label>
-              <label>Difficulty<select id="quiz-form-difficulty"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></label>
             </div>
+            <div id="quiz-placement"></div>
             <label>Description<textarea id="quiz-form-description" maxlength="500" placeholder="What will learners practice?"></textarea></label>
             <label>Pinned reference text<textarea id="quiz-form-pinned-text" maxlength="12000" placeholder="Formula sheet, notes, or instructions shown beside the quiz"></textarea></label>
             <div class="form-grid">
@@ -147,16 +132,6 @@
         <section id="admin-dashboard" class="manager-panel" hidden aria-labelledby="admin-title">
           <div class="manager-header"><div><h2 id="admin-title">Admin dashboard</h2><p class="manager-note">Review submitted quizzes and monitor recent activity.</p></div><button type="button" id="btn-close-admin" class="btn btn-ghost">Close</button></div>
           <div id="admin-quiz-list" class="admin-list"></div>
-          <h3>Recent activity</h3><div id="activity-list" class="activity-list"></div>
-        </section>
-        <section id="folder-manager" class="folder-manager" hidden aria-labelledby="folder-manager-title">
-          <div class="folder-manager-header">
-            <h2 id="folder-manager-title">Manage folders</h2>
-            <button type="button" id="btn-close-folder-manager" class="btn btn-ghost">Close</button>
-          </div>
-          <p class="manager-note">Folder changes are saved in this browser. Private folders are hidden from visitors using this browser unless you make them public again.</p>
-          <div id="folder-manager-list" class="folder-manager-list"></div>
-          <button type="button" id="btn-add-folder" class="btn btn-primary">New folder</button>
         </section>
         <div id="bank-list" class="bank-list"></div>
         <p id="home-status" class="status" hidden></p>
@@ -392,11 +367,10 @@
         </div>
         <label id="auth-name-label" hidden>Display name<input id="auth-name" maxlength="60" autocomplete="name" /></label>
         <label>
-          Username
-          <input id="auth-username" type="text" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_-]+" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Username" />
-          <small class="auth-hint">3–30 characters: letters, numbers, underscores, or hyphens.</small>
+          Email
+          <input id="auth-username" type="email" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Email address" />
         </label>
-        <label>Password<input id="auth-password" type="password" required minlength="6" autocomplete="current-password" /></label>
+        <label>Password<input id="auth-password" type="password" required minlength="8" autocomplete="current-password" /></label>
         <p id="auth-status" class="form-status" role="status" aria-live="polite"></p>
         <div class="auth-actions">
           <button id="auth-submit" type="submit" class="btn btn-primary">Log in</button>

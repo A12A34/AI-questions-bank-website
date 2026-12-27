@@ -2092,3 +2092,10 @@ input.numeric-answer.incorrect {
     flex-direction: column;
   }
 }
+.app [hidden] { display: none !important; }
+#semester-switcher { margin: 0.8rem 0; }
+#sync-status { color: var(--muted); font-size: 0.85rem; }
+#admin-quiz-list .admin-item { flex-wrap: wrap; gap: 0.5rem; }
+#admin-quiz-list .admin-item strong { flex-basis: 100%; overflow-wrap: anywhere; }
+#admin-quiz-list pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28rem; overflow: auto; }
+#admin-quiz-list .quiz-form { padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); }

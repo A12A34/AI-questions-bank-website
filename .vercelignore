@@ -1,0 +1,6 @@
+data/
+questions_in_txt/
+scripts/
+tests/
+supabase/
+.env*

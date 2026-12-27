@@ -1,3 +1,4 @@
+import { api, dashboard, placementFields, node } from "./platform.js";
 import { downloadOfflineQuizHtml } from "./offline-export.js";
 
 const STORAGE_KEYS = {
@@ -81,8 +82,6 @@ const els = {
   quizForm: document.getElementById("quiz-form"),
   quizFormTitle: document.getElementById("quiz-form-title"),
   quizFormSubject: document.getElementById("quiz-form-subject"),
-  quizFormGrade: document.getElementById("quiz-form-grade"),
-  quizFormDifficulty: document.getElementById("quiz-form-difficulty"),
   quizFormDescription: document.getElementById("quiz-form-description"),
   quizFormPinnedText: document.getElementById("quiz-form-pinned-text"),
   quizFormPinnedImages: document.getElementById("quiz-form-pinned-images"),
@@ -234,79 +233,8 @@ function readStored(key, fallback) {
   }
 }
 
-const SUBJECT_ALIASES = {
-  ML: "Machine Learning",
-  DL: "Deep Learning",
-  IoT: "Internet of Things",
-  Math: "Mathematics",
-  GRD: "Graduation project",
-  "Software Engineering": "Graduation project",
-  Islamic: "Islamic Studies",
-  islamic: "Islamic Studies",
-  phyisics: "Physics",
-  physics: "Physics",
-  chemistry: "Chemistry",
-  history: "History",
-};
-
-function normalizeSubjectName(name) {
-  const trimmed = String(name || "").trim();
-  return SUBJECT_ALIASES[trimmed] || trimmed;
-}
-
-function loadFolderConfig() {
-  const defaults = SUBJECT_FOLDERS.map((name) => ({ name, permission: DEFAULT_FOLDER_PERMISSION }));
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.folderConfig);
-    if (!raw) return defaults;
-    const saved = JSON.parse(raw);
-    const folders = Array.isArray(saved) ? saved : saved.folders;
-    if (!Array.isArray(folders)) return defaults;
-    const seen = new Set();
-    const valid = [];
-    for (const folder of folders) {
-      if (!folder || typeof folder.name !== "string" || !folder.name.trim()) continue;
-      const name = normalizeSubjectName(folder.name);
-      if (seen.has(name)) continue;
-      seen.add(name);
-      valid.push({ ...folder, name });
-    }
-    for (const name of SUBJECT_FOLDERS) {
-      if (!seen.has(name)) {
-        seen.add(name);
-        valid.push({ name, permission: DEFAULT_FOLDER_PERMISSION });
-      }
-    }
-    const rawAssignments = saved.assignments && typeof saved.assignments === "object" ? saved.assignments : {};
-    state.folderAssignments = Object.fromEntries(
-      Object.entries(rawAssignments).map(([id, name]) => [id, normalizeSubjectName(name)])
-    );
-    return valid.length ? valid : defaults;
-  } catch {
-    return defaults;
-  }
-}
-
-function saveFolderConfig() {
-  persist(STORAGE_KEYS.folderConfig, JSON.stringify({
-    folders: state.folders,
-    assignments: state.folderAssignments,
-  }));
-}
-
-function visibleFolders() {
-  return state.folders.filter((folder) => folder.permission !== "private");
-}
-
-function folderForBank(bank) {
-  const assignedName = normalizeSubjectName(state.folderAssignments[bank.id] || bank.subject);
-  const configured = state.folders.find((folder) => folder.name === assignedName);
-  return configured ? configured.name : (assignedName || "Graduation project");
-}
-
-function folderNames() {
-  return state.folders.map((folder) => folder.name);
-}
+function visibleFolders() { return state.folders.filter(f => f.permission !== 'private'); }
+function folderForBank(bank) { return catalog?.folders.find(f => f.id === bank.folder_id)?.name || 'Unfiled'; }
 
 function readStoredBool(key, fallback) {
   const value = readStored(key, null);
@@ -340,203 +268,117 @@ function saveJson(key, value) {
   }
 }
 
-async function hashPassword(password) {
-  if (globalThis.crypto?.subtle) {
-    const data = new TextEncoder().encode(password);
-    const digest = await crypto.subtle.digest("SHA-256", data);
-    return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-  }
-  let hash = 2166136261;
-  for (let i = 0; i < password.length; i += 1) {
-    hash ^= password.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return (hash >>> 0).toString(16).padStart(8, "0");
-}
 
-async function loadAccountState() {
-  const users = readJson(STORAGE_KEYS.users, []);
-  if (!users.some((user) => user.role === "admin")) {
-    users.push({
-      email: "admin@quiz.local",
-      username: "admin",
-      name: "Quiz Administrator",
-      passwordHash: await hashPassword("admin123"),
-      role: "admin",
-      createdAt: new Date().toISOString(),
+  let catalog = null;
+  let semester = readStored("qb-home", "");
+  let getPlacement = () => ({ semester_id: semester, folder_id: null });
+  const syncQueues = new Map();
+  function pendingKey() { return "qb-sync-pending:" + state.user.id; }
+  function syncState(kind, key, value) {
+    if (!state.user) return;
+    const userId = state.user.id;
+    const storageKey = pendingKey();
+    const itemKey = kind + ":" + key;
+    const pending = readJson(storageKey, {});
+    const revision = Date.now() + "-" + Math.random();
+    pending[itemKey] = { kind, key, value, revision };
+    saveJson(storageKey, pending);
+    const queueKey = userId + ":" + itemKey;
+    const previous = syncQueues.get(queueKey) || Promise.resolve();
+    const next = previous.catch(() => {}).then(async () => {
+      if (state.user?.id !== userId) return;
+      await api("state", "PUT", { kind, key, value });
+      const remaining = readJson(storageKey, {});
+      if (remaining[itemKey]?.revision === revision) {
+        delete remaining[itemKey]; saveJson(storageKey, remaining);
+      }
+      if (!Object.keys(remaining).length) document.getElementById("sync-status").textContent = "";
+    });
+    syncQueues.set(queueKey, next);
+    next.catch(error => {
+      document.getElementById("sync-status").textContent = "Changes saved locally. Sync will retry when online.";
+      console.warn("Could not sync " + kind, error.message);
+    }).finally(() => {
+      if (syncQueues.get(queueKey) === next) syncQueues.delete(queueKey);
     });
   }
-  const orderedUsers = [
-    ...users.filter((user) => user.role === "admin"),
-    ...users.filter((user) => user.role !== "admin"),
-  ];
-  const usernames = new Set();
-  orderedUsers.forEach((user, index) => {
-    const original = user.role === "admin" && !usernames.has("admin")
-      ? "admin"
-      : user.username || user.email?.split("@")[0] || `user${index + 1}`;
-    let username = original.toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^[-_]+|[-_]+$/g, "").slice(0, 30);
-    if (username.length < 3) username = `user${index + 1}`;
-    if (user.role === "admin" && !usernames.has("admin")) username = "admin";
-    const base = username;
-    let suffix = 2;
-    while (usernames.has(username)) {
-      const ending = `-${suffix++}`;
-      username = `${base.slice(0, 30 - ending.length)}${ending}`;
+  function scopedKey(key) { return state.user ? key + ":user:" + state.user.id : key; }
+  async function loadAccountState() {
+    const result = await api("me");
+    state.user = result.user;
+    if (result.state) {
+      if (result.state.home?.semester) semester = result.state.home.semester;
+      for (const [key, value] of Object.entries(result.state.bookmarks || {}))
+        persist(scopedKey("qb-bookmarks:" + key), JSON.stringify(value));
+      for (const [key, value] of Object.entries(result.state.progress || {}))
+        persist(scopedKey(STORAGE_KEYS.progress + ":" + key), JSON.stringify(value));
     }
-    usernames.add(username);
-    user.username = username;
+    if (state.user) {
+      for (const item of Object.values(readJson(pendingKey(), {}))) {
+        if (item.kind === "home") semester = item.value.semester;
+        if (item.kind === "bookmarks") persist(scopedKey("qb-bookmarks:" + item.key), JSON.stringify(item.value));
+        if (item.kind === "progress") persist(scopedKey(STORAGE_KEYS.progress + ":" + item.key), JSON.stringify(item.value));
+        syncState(item.kind, item.key, item.value);
+      }
+    }
+    if (semester) persist("qb-home", semester);
+  }
+  window.addEventListener("online", () => {
+    if (state.user) for (const item of Object.values(readJson(pendingKey(), {})))
+      syncState(item.kind, item.key, item.value);
   });
-  saveJson(STORAGE_KEYS.users, orderedUsers);
-  state.authoredQuizzes = readJson(STORAGE_KEYS.authoredQuizzes, []);
-  const savedSession = readStored(STORAGE_KEYS.session, "");
-  state.user = orderedUsers.find((user) => user.username === savedSession || user.email === savedSession) ?? null;
-  if (state.user) persist(STORAGE_KEYS.session, state.user.username);
-}
-
-function logActivity(type, detail) {
-  const activity = readJson(STORAGE_KEYS.activity, []);
-  activity.unshift({
-    type,
-    detail,
-    username: state.user?.username ?? "visitor",
-    at: new Date().toISOString(),
-  });
-  saveJson(STORAGE_KEYS.activity, activity.slice(0, 100));
-}
-
-function isAdmin() {
-  return state.user?.role === "admin";
-}
-
-function renderAccountBar() {
-  els.accountBar.innerHTML = "";
-  if (!state.user) {
-    const login = document.createElement("button");
-    login.type = "button";
-    login.className = "btn btn-secondary btn-small";
-    login.textContent = "Log in";
-    login.addEventListener("click", () => openAuth("login"));
-    const register = document.createElement("button");
-    register.type = "button";
-    register.className = "btn btn-ghost btn-small";
-    register.textContent = "Register";
-    register.addEventListener("click", () => openAuth("register"));
-    els.accountBar.append(login, register);
-  } else {
-    const name = document.createElement("span");
-    name.textContent = `Signed in as ${state.user.name || state.user.username}`;
-    const logout = document.createElement("button");
-    logout.type = "button";
-    logout.className = "btn btn-ghost btn-small";
-    logout.textContent = "Log out";
-    logout.addEventListener("click", logoutUser);
-    els.accountBar.append(name, logout);
-  }
-  els.createQuiz.hidden = !state.user;
-  els.adminButton.hidden = !isAdmin();
-}
-
-function openAuth(mode) {
-  state.authMode = mode;
-  els.authTitle.textContent = mode === "login" ? "Log in" : "Create your account";
-  els.authDescription.textContent = mode === "login"
-    ? "Sign in to create quizzes and save your work."
-    : "Choose a username and password to get started.";
-  els.authNameLabel.hidden = mode === "login";
-  els.authSubmit.textContent = mode === "login" ? "Log in" : "Register";
-  els.authSwitch.textContent = mode === "login" ? "Create an account" : "I already have an account";
-  els.authStatus.textContent = "";
-  els.authStatus.classList.remove("error");
-  els.authForm.reset();
-  els.authPassword.autocomplete = mode === "login" ? "current-password" : "new-password";
-  els.authDialog.showModal();
-  els.authUsername.focus();
-}
-
-async function submitAuth() {
-  const username = els.authUsername.value.trim().toLowerCase();
-  const password = els.authPassword.value;
-  const name = els.authName.value.trim();
-  els.authStatus.textContent = "";
-  els.authStatus.classList.remove("error");
-  if (!/^[a-z0-9_-]{3,30}$/.test(username) || password.length < 6 || (state.authMode === "register" && !name)) {
-    els.authStatus.textContent = state.authMode === "login"
-      ? "Enter a username (3–30 letters, numbers, underscores, or hyphens) and a password of at least 6 characters."
-      : "Enter your display name, a username (3–30 letters, numbers, underscores, or hyphens), and a password of at least 6 characters.";
-    els.authStatus.classList.add("error");
-    return;
-  }
-  const users = readJson(STORAGE_KEYS.users, []);
-  if (state.authMode === "register") {
-    if (users.some((user) => user.username === username)) {
-      els.authStatus.textContent = "That username is already taken.";
-      els.authStatus.classList.add("error");
-      return;
+  function isAdmin() { return state.user?.role === "admin"; }
+  function renderAccountBar() {
+    els.accountBar.replaceChildren();
+    if (!state.user) {
+      for (const [label, mode] of [["Log in","login"],["Register","register"]]) {
+        const btn = node("button", label, { type: "button", className: "btn btn-secondary btn-small" });
+        btn.addEventListener("click", () => openAuth(mode)); els.accountBar.append(btn);
+      }
+    } else {
+      els.accountBar.append(node("span", "Signed in as " + (state.user.name || state.user.id)));
+      const btn = node("button", "Log out", { type: "button", className: "btn btn-ghost btn-small" });
+      btn.addEventListener("click", logoutUser); els.accountBar.append(btn);
     }
-    const user = { username, name, passwordHash: await hashPassword(password), role: "user", createdAt: new Date().toISOString() };
-    users.push(user);
-    if (!saveJson(STORAGE_KEYS.users, users)) {
-      els.authStatus.textContent = "Could not save your account in this browser. Check available storage and try again.";
-      els.authStatus.classList.add("error");
-      return;
-    }
-    state.user = user;
-    persist(STORAGE_KEYS.session, username);
-    logActivity("registered", "Created an account");
-  } else {
-    const user = users.find((candidate) => candidate.username === username);
-    if (!user || user.passwordHash !== await hashPassword(password)) {
-      els.authStatus.textContent = "Username or password is incorrect.";
-      els.authStatus.classList.add("error");
-      return;
-    }
-    state.user = user;
-    persist(STORAGE_KEYS.session, username);
-    logActivity("logged-in", "Logged in");
+    els.createQuiz.hidden = !state.user; els.adminButton.hidden = !isAdmin();
   }
-  els.authDialog.close();
-  renderAccountBar();
-  renderHome();
-}
-
-function logoutUser() {
-  if (state.user) logActivity("logged-out", "Logged out");
-  localStorage.removeItem(STORAGE_KEYS.session);
-  state.user = null;
-  els.creator.hidden = true;
-  els.admin.hidden = true;
-  renderAccountBar();
-  renderHome();
-}
-
-function allQuizMetadata() {
-  const approved = state.authoredQuizzes
-    .filter((quiz) => quiz.status === "approved")
-    .map((quiz) => ({ ...quiz, authored: true, file: null }));
-  return [...state.banks.filter((bank) => !bank.authored), ...approved];
-}
-
-function loadFeedback() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.feedback);
-    const items = raw ? JSON.parse(raw) : [];
-    return Array.isArray(items)
-      ? items.filter((item) => item && typeof item.message === "string" && FEEDBACK_CATEGORIES[item.category])
-      : [];
-  } catch {
-    return [];
+  function openAuth(mode) {
+    state.authMode = mode;
+    els.authTitle.textContent = mode === "login" ? "Log in" : "Create your account";
+    els.authDescription.textContent = "Use your email and password to access your account.";
+    els.authNameLabel.hidden = mode === "login";
+    els.authSubmit.textContent = mode === "login" ? "Log in" : "Register";
+    els.authSwitch.textContent = mode === "login" ? "Create an account" : "I already have an account";
+    els.authStatus.textContent = ""; els.authForm.reset();
+    els.authPassword.autocomplete = mode === "login" ? "current-password" : "new-password";
+    els.authDialog.showModal(); els.authUsername.focus();
   }
-}
-
-function saveFeedback(items) {
-  try {
-    localStorage.setItem(STORAGE_KEYS.feedback, JSON.stringify(items));
-    return true;
-  } catch {
-    return false;
+  async function submitAuth() {
+    els.authStatus.textContent = "";
+    try {
+      const result = await api("auth/" + state.authMode, "POST", {
+        email: els.authUsername.value, password: els.authPassword.value, name: els.authName.value
+      });
+      if (result.confirmationRequired) {
+        els.authStatus.textContent = "Check your email to confirm your account, then log in."; return;
+      }
+      await loadAccountState();
+      if (state.user && semester) syncState("home", "", { semester });
+      await loadBanks();
+      els.authDialog.close(); renderAccountBar(); renderHome();
+    } catch (e) { els.authStatus.textContent = e.message; }
   }
-}
+  async function logoutUser() {
+    try {
+      await Promise.allSettled([...syncQueues.values()]);
+      await api("auth/logout", "POST");
+      state.user = null; els.creator.hidden = true; els.admin.hidden = true;
+      await loadBanks(); renderAccountBar(); renderHome();
+    } catch (e) { alert(e.message); }
+  }
+
+
+function allQuizMetadata() { return state.banks; }
 
 function showFeedbackStatus(message, isError = false) {
   els.feedbackStatus.hidden = false;
@@ -544,95 +386,9 @@ function showFeedbackStatus(message, isError = false) {
   els.feedbackStatus.classList.toggle("error", isError);
 }
 
-function renderFeedbackReview() {
-  const filter = els.feedbackFilter.value;
-  const feedback = loadFeedback()
-    .filter((item) => filter === "all" || item.category === filter)
-    .sort((left, right) => {
-      const priorityDifference = (FEEDBACK_PRIORITY_ORDER[left.priority] ?? 3) - (FEEDBACK_PRIORITY_ORDER[right.priority] ?? 3);
-      return priorityDifference || String(right.createdAt).localeCompare(String(left.createdAt));
-    });
-  els.feedbackList.innerHTML = "";
-  if (!feedback.length) {
-    const empty = document.createElement("p");
-    empty.className = "feedback-empty";
-    empty.textContent = "No saved feedback matches this filter.";
-    els.feedbackList.append(empty);
-    return;
-  }
-  feedback.forEach((item) => {
-    const article = document.createElement("article");
-    article.className = "feedback-item";
-    const header = document.createElement("div");
-    header.className = "feedback-item-header";
-    const badges = document.createElement("div");
-    const category = document.createElement("span");
-    category.className = "feedback-badge";
-    category.textContent = FEEDBACK_CATEGORIES[item.category];
-    const priority = document.createElement("span");
-    priority.className = `feedback-badge priority-${item.priority}`;
-    priority.textContent = FEEDBACK_PRIORITIES[item.priority] ?? "Medium";
-    badges.append(category, priority);
-    const meta = document.createElement("span");
-    meta.className = "feedback-item-meta";
-    const date = new Date(item.createdAt);
-    meta.textContent = `${item.rating}/5 · ${Number.isNaN(date.getTime()) ? "Unknown date" : date.toLocaleString()}`;
-    header.append(badges, meta);
-    const message = document.createElement("p");
-    message.className = "feedback-item-message";
-    message.textContent = item.message;
-    article.append(header, message);
-    els.feedbackList.append(article);
-  });
-}
+async function submitFeedback(event) { event.preventDefault(); try { await api('feedback', 'POST', { message: els.feedbackMessage.value, category: els.feedbackCategory.value, priority: els.feedbackPriority.value, rating: Number(new FormData(els.feedbackForm).get('feedback-rating')) }); els.feedbackForm.reset(); showFeedbackStatus('Thanks. Your feedback was sent.'); } catch (e) { showFeedbackStatus(e.message, true); } }
 
-function submitFeedback(event) {
-  event.preventDefault();
-  const message = els.feedbackMessage.value.trim();
-  if (!message) {
-    showFeedbackStatus("Please enter your feedback.", true);
-    return;
-  }
-  const rating = Number(new FormData(els.feedbackForm).get("feedback-rating"));
-  const item = {
-    id: `feedback-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    message,
-    category: els.feedbackCategory.value,
-    priority: els.feedbackPriority.value,
-    rating: rating >= 1 && rating <= 5 ? rating : 3,
-    createdAt: new Date().toISOString(),
-  };
-  const feedback = loadFeedback();
-  feedback.push(item);
-  if (!saveFeedback(feedback)) {
-    showFeedbackStatus("Could not save feedback in this browser. Please try again.", true);
-    return;
-  }
-  els.feedbackForm.reset();
-  els.feedbackPriority.value = "medium";
-  document.querySelector('input[name="feedback-rating"][value="3"]').checked = true;
-  showFeedbackStatus("Thanks — your feedback was saved.");
-  renderFeedbackReview();
-}
-
-function exportFeedback() {
-  const feedback = loadFeedback();
-  if (!feedback.length) {
-    showFeedbackStatus("There is no saved feedback to download.", true);
-    return;
-  }
-  const blob = new Blob([JSON.stringify(feedback, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `question-bank-feedback-${new Date().toISOString().slice(0, 10)}.json`;
-  link.click();
-  URL.revokeObjectURL(url);
-}
-
-function bookmarkStorageKey(bankId) {
-  return `qb-bookmarks:${bankId}`;
-}
+function bookmarkStorageKey(bankId) { return scopedKey('qb-bookmarks:' + bankId); }
 
 function loadBookmarks(bankId) {
   try {
@@ -647,6 +403,7 @@ function loadBookmarks(bankId) {
 function saveBookmarks() {
   if (!state.bank) return;
   persist(bookmarkStorageKey(state.bank.id), JSON.stringify([...state.bookmarks]));
+  syncState("bookmarks", state.bank.id, [...state.bookmarks]);
 }
 
 function hasArabic(text) {
@@ -1312,20 +1069,40 @@ function showHomeError(message) {
   els.homeStatus.textContent = message;
 }
 
-async function loadBanks() {
-  const response = await fetch(`./data/banks.json?ts=${Date.now()}`);
-  if (!response.ok) throw new Error("Could not load the bank list.");
-  const data = await response.json();
-  state.banks = data.banks ?? data;
-}
+
+  function renderSwitcher() {
+    const host = document.getElementById("semester-switcher"); host.replaceChildren();
+    if (!catalog) return;
+    for (const sem of catalog.semesters) {
+      const btn = node("button", sem.name, { type: "button", className: "btn " + (semester === sem.id ? "btn-primary" : "btn-secondary") });
+      btn.setAttribute("aria-pressed", String(semester === sem.id));
+      btn.addEventListener("click", () => {
+        semester = sem.id; persist("qb-home", semester); syncState("home", "", { semester });
+        state.folders = catalog.folders.filter(f => f.semester_id === semester)
+          .map(f => ({ name: f.name, permission: f.visible ? "public" : "private" }));
+        state.searchTerm = ""; els.search.value = ""; els.creator.hidden = true; els.admin.hidden = true;
+        renderSwitcher(); renderHome();
+      }); host.append(btn);
+    }
+  }
+  async function loadBanks() {
+    catalog = await api("catalog"); state.user = catalog.user;
+    if (!catalog.semesters.some(s => s.id === semester)) semester = catalog.settings.default_semester;
+    persist("qb-home", semester);
+    state.banks = catalog.quizzes.filter(q => q.status === "approved");
+    state.folders = catalog.folders.filter(f => f.semester_id === semester)
+      .map(f => ({ name: f.name, permission: f.visible ? "public" : "private" }));
+    renderSwitcher(); renderAccountBar();
+  }
+
 
 function renderHome() {
   setView("home");
   els.bankList.innerHTML = "";
   const search = state.searchTerm.trim().toLocaleLowerCase();
-  const banks = allQuizMetadata().filter((bank) => {
+  const banks = allQuizMetadata().filter(bank => bank.semester_id === semester).filter((bank) => {
     if (!search) return true;
-    return [bank.title, bank.description, bank.subject, bank.gradeLevel, bank.difficulty, bank.authorName]
+    return [bank.title, bank.description, bank.subject]
       .filter(Boolean)
       .join(" ")
       .toLocaleLowerCase()
@@ -1356,7 +1133,7 @@ function renderHome() {
           const button = document.createElement("button");
           button.type = "button";
           button.className = "quiz-link";
-          const metadata = [bank.gradeLevel, bank.difficulty].filter(Boolean).join(" · ");
+          const metadata = bank.subject || "";
           const attempts = getProgress(bank.id);
           const history = attempts.length
             ? ` · ${attempts.length} attempt${attempts.length === 1 ? "" : "s"} · best ${Math.max(...attempts.map((attempt) => attempt.percent))}%`
@@ -1376,118 +1153,6 @@ function renderHome() {
   }
 }
 
-function renderFolderManager() {
-  els.folderManagerList.innerHTML = "";
-  state.folders.forEach((folder) => {
-    const row = document.createElement("div");
-    row.className = "folder-manager-row";
-    const name = document.createElement("strong");
-    name.textContent = folder.name;
-    const actions = document.createElement("div");
-    actions.className = "folder-manager-actions";
-
-    const rename = document.createElement("button");
-    rename.type = "button";
-    rename.className = "btn btn-ghost";
-    rename.textContent = "Rename";
-    rename.addEventListener("click", () => renameFolder(folder.name));
-
-    const permission = document.createElement("select");
-    permission.setAttribute("aria-label", `Permission for ${folder.name}`);
-    permission.innerHTML = '<option value="public">Everyone</option><option value="private">Private</option>';
-    permission.value = folder.permission === "private" ? "private" : "public";
-    permission.addEventListener("change", () => {
-      folder.permission = permission.value;
-      saveFolderConfig();
-      renderFolderManager();
-      renderHome();
-    });
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "btn btn-ghost";
-    remove.textContent = "Delete";
-    remove.disabled = state.banks.some((bank) => folderForBank(bank) === folder.name);
-    remove.title = remove.disabled ? "Move all quizzes out before deleting this folder" : "Delete folder";
-    remove.addEventListener("click", () => deleteFolder(folder.name));
-
-    actions.append(rename, permission, remove);
-    row.append(name, actions);
-    els.folderManagerList.append(row);
-  });
-  renderMoveControls();
-}
-
-function renderMoveControls() {
-  state.banks.forEach((bank) => {
-    const existing = document.getElementById(`move-${bank.id}`);
-    if (existing) existing.remove();
-  });
-  state.banks.forEach((bank) => {
-    const row = document.createElement("div");
-    row.className = "folder-manager-row";
-    const title = document.createElement("span");
-    title.textContent = bank.title;
-    const select = document.createElement("select");
-    select.id = `move-${bank.id}`;
-    select.setAttribute("aria-label", `Folder for ${bank.title}`);
-    folderNames().forEach((name) => {
-      const option = document.createElement("option");
-      option.value = name;
-      option.textContent = name;
-      option.selected = folderForBank(bank) === name;
-      select.append(option);
-    });
-    select.addEventListener("change", () => {
-      state.folderAssignments[bank.id] = select.value;
-      saveFolderConfig();
-      renderHome();
-      renderFolderManager();
-    });
-    row.append(title, select);
-    els.folderManagerList.append(row);
-  });
-}
-
-function addFolder() {
-  const name = window.prompt("New folder name:");
-  if (!name?.trim()) return;
-  const normalized = name.trim();
-  if (folderNames().some((folder) => folder.toLowerCase() === normalized.toLowerCase())) {
-    window.alert("A folder with that name already exists.");
-    return;
-  }
-  state.folders.push({ name: normalized, permission: DEFAULT_FOLDER_PERMISSION });
-  saveFolderConfig();
-  renderFolderManager();
-  renderHome();
-}
-
-function renameFolder(oldName) {
-  const nextName = window.prompt("Rename folder:", oldName);
-  if (!nextName?.trim() || nextName.trim() === oldName) return;
-  const normalized = nextName.trim();
-  if (folderNames().some((folder) => folder.toLowerCase() === normalized.toLowerCase())) {
-    window.alert("A folder with that name already exists.");
-    return;
-  }
-  state.folders.find((folder) => folder.name === oldName).name = normalized;
-  state.banks.forEach((bank) => {
-    if (folderForBank(bank) === oldName) state.folderAssignments[bank.id] = normalized;
-  });
-  saveFolderConfig();
-  renderFolderManager();
-  renderHome();
-}
-
-function deleteFolder(name) {
-  if (state.banks.some((bank) => folderForBank(bank) === name)) return;
-  state.folders = state.folders.filter((folder) => folder.name !== name);
-  saveFolderConfig();
-  renderFolderManager();
-  renderHome();
-}
-
 async function exportCurrentBank() {
   if (!state.bank) return;
   try {
@@ -1498,129 +1163,38 @@ async function exportCurrentBank() {
   }
 }
 
-async function openBank(meta) {
-  if (meta.authored) {
-    logActivity("opened-quiz", `Opened ${meta.title}`);
-    openBankSetup(meta);
-    return;
-  }
-  const response = await fetch(`./data/${meta.file}`);
-  if (!response.ok) {
-    showHomeError(`Could not load ${meta.title}.`);
-    return;
-  }
-  const bank = await response.json();
-  openBankSetup({ ...bank, file: meta.file, title: bank.title || meta.title });
-}
+async function openBank(meta) { try { const result = await api('quizzes/' + encodeURIComponent(meta.id)); openBankSetup({ ...result.quiz.content, id: meta.id }); } catch (e) { showHomeError(e.message); } }
 
 function showFormStatus(message, isError = false) {
   els.quizFormStatus.textContent = message;
   els.quizFormStatus.classList.toggle("error", isError);
 }
 
-function submitQuiz(event) {
-  event.preventDefault();
-  if (!state.user) {
-    showFormStatus("Log in before submitting a quiz.", true);
-    return;
-  }
-  let questions;
-  try {
-    questions = JSON.parse(els.quizFormQuestions.value);
-  } catch {
-    showFormStatus("Questions must be valid JSON.", true);
-    return;
-  }
-  if (!Array.isArray(questions) || !questions.length || questions.some((question) => !question || !question.type || !question.prompt && question.type !== "reading")) {
-    showFormStatus("Add at least one valid question with a type and prompt.", true);
-    return;
-  }
-  const quiz = {
-    id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    title: els.quizFormTitle.value.trim(),
-    subject: els.quizFormSubject.value.trim(),
-    gradeLevel: els.quizFormGrade.value.trim() || "Mixed",
-    difficulty: els.quizFormDifficulty.value,
-    description: els.quizFormDescription.value.trim(),
-    pinnedReferences: {
-      text: els.quizFormPinnedText.value.trim(),
-      images: els.quizFormPinnedImages.value.split(/\r?\n/).map((src) => src.trim()).filter(Boolean),
-      videos: els.quizFormPinnedVideos.value.split(/\r?\n/).map((src) => src.trim()).filter(Boolean),
-    },
-    questions: questions.map((question, index) => ({ ...question, id: question.id || `q${index + 1}` })),
-    author: state.user.username,
-    authorName: state.user.name,
-    status: "pending",
-    createdAt: new Date().toISOString(),
-  };
-  if (!quiz.title || !quiz.subject) {
-    showFormStatus("Title and subject are required.", true);
-    return;
-  }
-  if (!quiz.pinnedReferences.text && !quiz.pinnedReferences.images.length && !quiz.pinnedReferences.videos.length) {
-    delete quiz.pinnedReferences;
-  }
-  state.authoredQuizzes.push(quiz);
-  if (!saveJson(STORAGE_KEYS.authoredQuizzes, state.authoredQuizzes)) {
-    state.authoredQuizzes.pop();
-    showFormStatus("Could not save this quiz in browser storage.", true);
-    return;
-  }
-  logActivity("submitted-quiz", `Submitted ${quiz.title} for approval`);
-  els.quizForm.reset();
-  els.creator.hidden = true;
-  showFormStatus("");
-  renderHome();
-  window.alert("Your quiz was submitted for admin approval.");
-}
 
-function renderAdminDashboard() {
-  els.adminQuizList.innerHTML = "";
-  const pending = state.authoredQuizzes.filter((quiz) => quiz.status === "pending");
-  if (!pending.length) {
-    const empty = document.createElement("p");
-    empty.className = "feedback-empty";
-    empty.textContent = "No quizzes are waiting for review.";
-    els.adminQuizList.append(empty);
+  async function submitQuiz(event) {
+    event.preventDefault();
+    try {
+      const questions = JSON.parse(els.quizFormQuestions.value);
+      if (!Array.isArray(questions) || !questions.length) throw Error("Add at least one question.");
+      const content = {
+        title: els.quizFormTitle.value.trim(), subject: els.quizFormSubject.value.trim(),
+        description: els.quizFormDescription.value.trim(),
+        questions: questions.map((q, i) => ({ ...q, id: String(q.id || "q" + (i + 1)) }))
+      };
+      const refs = { text: els.quizFormPinnedText.value.trim(),
+        images: els.quizFormPinnedImages.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean),
+        videos: els.quizFormPinnedVideos.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean) };
+      if (refs.text || refs.images.length || refs.videos.length) content.pinnedReferences = refs;
+      await api("quizzes/submit", "POST", { content, ...getPlacement() });
+      els.quizForm.reset(); els.creator.hidden = true; alert("Quiz submitted for admin approval.");
+    } catch (e) { showFormStatus(e.message, true); }
   }
-  pending.forEach((quiz) => {
-    const row = document.createElement("article");
-    row.className = "admin-item";
-    const info = document.createElement("div");
-    info.innerHTML = `<strong>${escapeHtml(quiz.title)}</strong><span>${escapeHtml(quiz.subject)} · ${quiz.questions.length} question${quiz.questions.length === 1 ? "" : "s"} · by ${escapeHtml(quiz.authorName || quiz.author)}</span>`;
-    const actions = document.createElement("div");
-    const approve = document.createElement("button");
-    approve.type = "button";
-    approve.className = "btn btn-primary btn-small";
-    approve.textContent = "Approve";
-    approve.addEventListener("click", () => moderateQuiz(quiz.id, "approved"));
-    const reject = document.createElement("button");
-    reject.type = "button";
-    reject.className = "btn btn-ghost btn-small";
-    reject.textContent = "Reject";
-    reject.addEventListener("click", () => moderateQuiz(quiz.id, "rejected"));
-    actions.append(approve, reject);
-    row.append(info, actions);
-    els.adminQuizList.append(row);
-  });
-  els.activityList.innerHTML = "";
-  readJson(STORAGE_KEYS.activity, []).slice(0, 25).forEach((item) => {
-    const row = document.createElement("p");
-    const date = new Date(item.at);
-    row.textContent = `${Number.isNaN(date.getTime()) ? item.at : date.toLocaleString()} · ${item.email} · ${item.detail}`;
-    els.activityList.append(row);
-  });
-}
+  async function renderAdminDashboard() {
+    if (!isAdmin()) return;
+    try { await dashboard(els.adminQuizList, () => catalog, async () => { await loadBanks(); renderHome(); }, semester); }
+    catch (e) { alert(e.message); }
+  }
 
-function moderateQuiz(id, status) {
-  const quiz = state.authoredQuizzes.find((item) => item.id === id);
-  if (!quiz) return;
-  quiz.status = status;
-  saveJson(STORAGE_KEYS.authoredQuizzes, state.authoredQuizzes);
-  logActivity(status === "approved" ? "approved-quiz" : "rejected-quiz", `${status === "approved" ? "Approved" : "Rejected"} ${quiz.title}`);
-  renderAdminDashboard();
-  renderHome();
-}
 
 function openBankSetup(bank) {
   stopTimedTimer();
@@ -1991,7 +1565,7 @@ function renderActiveConfigSummary() {
 
 function getProgress(bankId) {
   try {
-    const raw = localStorage.getItem(`${STORAGE_KEYS.progress}:${bankId}`);
+    const raw = localStorage.getItem(scopedKey(STORAGE_KEYS.progress + ":" + bankId));
     const attempts = raw ? JSON.parse(raw) : [];
     return Array.isArray(attempts) ? attempts.filter((attempt) => Number.isFinite(attempt.percent)) : [];
   } catch {
@@ -2024,7 +1598,8 @@ function saveProgress() {
     : "first";
   attempts.push(record);
   state.currentAttemptId = record.id;
-  persist(`${STORAGE_KEYS.progress}:${state.bank.id}`, JSON.stringify(attempts));
+  persist(scopedKey(STORAGE_KEYS.progress + ":" + state.bank.id), JSON.stringify(attempts));
+  syncState("progress", state.bank.id, attempts);
   return record;
 }
 
@@ -2045,7 +1620,8 @@ function updateCurrentAttemptProgress() {
   record.performance = previous
     ? record.percent > previous.percent ? "improved" : record.percent < previous.percent ? "decreased" : "same"
     : "first";
-  persist(`${STORAGE_KEYS.progress}:${state.bank.id}`, JSON.stringify(attempts));
+  persist(scopedKey(STORAGE_KEYS.progress + ":" + state.bank.id), JSON.stringify(attempts));
+  syncState("progress", state.bank.id, attempts);
 }
 
 function formatDuration(seconds) {
@@ -3144,25 +2720,14 @@ function bindControls() {
   els.btnSubmit.addEventListener("click", submitTest);
   if (els.btnFinishPractice) els.btnFinishPractice.addEventListener("click", finishPractice);
   els.btnNextTimed.addEventListener("click", nextTimedQuestion);
-  els.manageFolders.addEventListener("click", () => {
-    els.folderManager.hidden = false;
-    renderFolderManager();
-  });
-  els.closeFolderManager.addEventListener("click", () => {
-    els.folderManager.hidden = true;
-  });
-  els.addFolder.addEventListener("click", addFolder);
   els.feedbackButton.addEventListener("click", () => {
     els.feedback.hidden = false;
-    renderFeedbackReview();
     els.feedbackMessage.focus();
   });
   els.closeFeedback.addEventListener("click", () => {
     els.feedback.hidden = true;
   });
   els.feedbackForm.addEventListener("submit", submitFeedback);
-  els.feedbackFilter.addEventListener("change", renderFeedbackReview);
-  els.exportFeedback.addEventListener("click", exportFeedback);
   if (els.btnExport) {
     els.btnExport.addEventListener("click", exportCurrentBank);
   }
@@ -3182,6 +2747,9 @@ function bindControls() {
       return;
     }
     els.creator.hidden = false;
+    const placement = document.getElementById("quiz-placement");
+    placement.replaceChildren();
+    getPlacement = placementFields(placement, catalog, semester);
     els.admin.hidden = true;
     els.quizFormTitle.focus();
   });
@@ -3208,11 +2776,10 @@ function bindControls() {
 
 async function init() {
   bindThemeToggle();
-  state.folders = loadFolderConfig();
   try {
     await loadAccountState();
   } catch (error) {
-    console.error("Could not load account state:", error);
+    console.warn("Could not load account state:", error.message);
   }
   bindControls();
   try {
