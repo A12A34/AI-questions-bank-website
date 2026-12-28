@@ -7,7 +7,7 @@ const status=msg=>{$("study-status").textContent=msg||"";};
 const run=async fn=>{try{await fn();}catch(e){status(e.message||"Study Hub is unavailable.");}};
 const readStore=k=>{try{return JSON.parse(localStorage.getItem(k)||"{}");}catch{return {};}};
 const saveStore=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{status("Browser storage is unavailable.");}};
-let lessons=[],progress={},user=null,active=null,timer=null,routeVersion=0,manualOverride=false,hubActive=false;
+let lessons=[],progress={},user=null,active=null,timer=null,routeVersion=0,manualOverride=false,hubActive=false,loadedFor,loadedAt=0;
 const guestKey="study-hub-guest-v1";
 function stopTimer(){clearInterval(timer);timer=null;}
 function setPanels(name) {
@@ -21,11 +21,10 @@ async function saveProgress(id,completed) {
   await api("study/progress","PUT",{lesson_id:id,completed});
   const remaining=readStore(key);if(remaining[id]===completed){delete remaining[id];saveStore(key,remaining);}
 }
-async function loadProgress() {
-  const me=await api("me");user=me.user;
+async function loadProgress(remote) {
+  user=globalThis.studySessionUser || null;
   $("study-admin").hidden=user?.role!=="admin";
   if(!user){progress=readStore(guestKey);return;}
-  const remote=await api("study/progress");
   progress=Object.fromEntries(remote.progress.map(p=>[p.lesson_id,p.completed]));
   const pendingKey="study-hub-pending-"+user.id,pending=readStore(pendingKey),guest=readStore(guestKey);
   const valid=new Set(lessons.map(l=>l.id));
@@ -120,8 +119,16 @@ async function route() {
   if(!isStudy){if(hubActive){$("view-home").hidden=false;$("view-quiz").hidden=true;}hubActive=false;return;}
   hubActive=true;
   $("view-home").hidden=true;$("view-quiz").hidden=true;status("Loading lessons…");
-  const data=await api("study/lessons");if(version!==routeVersion)return;
-  lessons=data.lessons;await loadProgress();if(version!==routeVersion)return;
+  const sessionKey=globalThis.studySessionUser?.id || "guest";
+  if(loadedFor!==sessionKey || Date.now()-loadedAt>30000) {
+    const [data,remote]=await Promise.all([
+      api("study/lessons"),
+      globalThis.studySessionUser ? api("study/progress") : Promise.resolve(null)
+    ]);
+    if(version!==routeVersion)return;
+    lessons=data.lessons;await loadProgress(remote);loadedFor=sessionKey;loadedAt=Date.now();
+  }
+  if(version!==routeVersion)return;
   status("");
   if(hash==="study")renderLibrary();
   else if(hash==="study/admin")await adminList();
@@ -138,7 +145,7 @@ async function adminList(){
   for(const l of data.lessons){
     const row=el("article",undefined,"study-card");row.append(el("h3",l.title),el("p",l.subject+" · "+l.status));
     row.append(button("Edit",()=>editLesson(l)),button(l.status==="published"?"Unpublish":"Publish",async()=>{
-      await api("admin/study","POST",{...l,status:l.status==="published"?"draft":"published"});await adminList();
+      await api("admin/study","POST",{...l,status:l.status==="published"?"draft":"published"});loadedFor=undefined;await adminList();
     }));host.append(row);
   }
 }
@@ -180,7 +187,7 @@ function editLesson(existing={}){
     const markdown=mode==="visual"?toMarkdown(visual):md.value;
     await api("admin/study","POST",{id:existing.id,title:title.value,subject:subject.value,summary:summary.value,
       semester_id:semester.value,markdown,status:state,position:existing.position||0});
-    status("Lesson saved.");await adminList();
+    loadedFor=undefined;status("Lesson saved.");await adminList();
   },"btn btn-primary"));
   actions.append(button("Cancel",adminList));form.append(actions);
 }

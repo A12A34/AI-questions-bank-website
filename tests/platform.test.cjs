@@ -68,6 +68,11 @@ test("server enforces origin, identity, role and catalog visibility", async () =
     await handler(req, res); return res;
   }
   try {
+    const bootstrap = await call("bootstrap", { token: "user" });
+    assert.equal(bootstrap.statusCode, 200);
+    assert.equal(bootstrap.data.user.id, "user");
+    assert.deepEqual(bootstrap.data.quizzes.map(q => q.id), ["a"]);
+    assert.equal((await call("bootstrap", { token: "blocked" })).statusCode, 403);
     const publicCatalog = await call("catalog");
     assert.deepEqual(publicCatalog.data.quizzes.map(q => q.id), ["a"]);
     assert.equal((await call("admin/overview", { token: "user" })).statusCode, 403);

@@ -4,13 +4,18 @@ function createStudyRoutes({ db, fail, requireUser, requireAdmin, validateKey })
   const one = async filters => (await db("study_lessons", filters))[0];
   const clean = (v, n) => typeof v === "string" ? v.trim().slice(0,n) : "";
   return async function studyRoute(path, method, body, user) {
-    if (path.startsWith("study/lessons") && !user) {
+    if (path === "study/lessons" && method === "GET") {
+      const [rows,settings] = await Promise.all([
+        db("study_lessons",{status:"eq.published",order:"position.asc,title.asc",
+          select:"id,semester_id,subject,title,summary,position,status,updated_at"}),
+        user ? Promise.resolve(null) : db("site_settings",{id:"eq.1"})
+      ]);
+      if (!user && !settings?.[0]?.public_access) fail(401,"Sign in to view this site.");
+      return { lessons:rows.map(({markdown,...meta})=>meta) };
+    }
+    if (path.startsWith("study/lessons/") && !user) {
       const settings=(await db("site_settings",{id:"eq.1"}))[0];
       if (!settings?.public_access) fail(401,"Sign in to view this site.");
-    }
-    if (path === "study/lessons" && method === "GET") {
-      const rows = await db("study_lessons", { status:"eq.published", order:"position.asc,title.asc" });
-      return { lessons: rows.map(({markdown, ...meta}) => meta) };
     }
     if (/^study\/lessons\/[a-zA-Z0-9_-]+$/.test(path) && method === "GET") {
       const lesson = await one({ id:"eq."+validateKey(path.split("/")[2]), status:"eq.published" });

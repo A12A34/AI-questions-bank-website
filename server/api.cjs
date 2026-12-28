@@ -158,6 +158,13 @@ async function route(req, res, path, body) {
     const result = await studyRoute(path, method, body, user);
     if (result !== undefined) return result;
   }
+  if (path === "bootstrap" && method === "GET") {
+    const [listing, state] = await Promise.all([
+      catalog(user),
+      user ? first("user_state", { user_id: eq(user.id) }) : Promise.resolve(null)
+    ]);
+    return { ...listing, state };
+  }
   if (path === "catalog" && method === "GET") return catalog(user);
   if (/^quizzes\/[a-zA-Z0-9_-]+$/.test(path) && method === "GET") {
     const id = validateKey(path.split("/")[1]);

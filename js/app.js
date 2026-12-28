@@ -304,8 +304,8 @@ function saveJson(key, value) {
     });
   }
   function scopedKey(key) { return state.user ? key + ":user:" + state.user.id : key; }
-  async function loadAccountState() {
-    const result = await api("me");
+  async function loadAccountState(prefetched) {
+    const result = prefetched || await api("me");
     state.user = result.user;
     if (result.state) {
       if (result.state.home?.semester) semester = result.state.home.semester;
@@ -363,9 +363,10 @@ function saveJson(key, value) {
       if (result.confirmationRequired) {
         els.authStatus.textContent = "Check your email to confirm your account, then log in."; return;
       }
-      await loadAccountState();
+      const bootstrap = await api("bootstrap");
+      await loadAccountState(bootstrap);
       if (state.user && semester) syncState("home", "", { semester });
-      await loadBanks();
+      await loadBanks(bootstrap);
       els.authDialog.close(); renderAccountBar(); renderHome();
     } catch (e) { els.authStatus.textContent = e.message; }
   }
@@ -1087,8 +1088,9 @@ function showHomeError(message) {
       }); host.append(btn);
     }
   }
-  async function loadBanks() {
-    catalog = await api("catalog"); state.user = catalog.user;
+  async function loadBanks(prefetched) {
+    catalog = prefetched || await api("catalog"); state.user = catalog.user;
+    globalThis.studySessionUser = state.user;
     if (!catalog.semesters.some(s => s.id === semester)) semester = catalog.settings.default_semester;
     persist("qb-home", semester);
     state.banks = catalog.quizzes.filter(q => q.status === "approved");
@@ -2772,17 +2774,14 @@ function bindControls() {
 
 async function init() {
   bindThemeToggle();
-  try {
-    await loadAccountState();
-  } catch (error) {
-    console.warn("Could not load account state:", error.message);
-  }
   bindControls();
   try {
-    await loadBanks();
+    const bootstrap = await api("bootstrap");
+    await loadAccountState(bootstrap);
+    await loadBanks(bootstrap);
     renderHome();
   } catch (error) {
-    showHomeError(error.message || "Could not load banks.");
+    showHomeError(error.message || "Could not load the website.");
   }
   globalThis.studyAppReady = true;
   globalThis.dispatchEvent?.(new Event("study-app-ready"));
