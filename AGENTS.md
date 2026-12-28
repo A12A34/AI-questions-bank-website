@@ -82,3 +82,10 @@ Vercel deploys the Git repository. The production site is https://ai-questions-b
 
 ## Working conventions
 Inspect git status before editing. Preserve unrelated changes and existing quizzes. Keep production changes narrowly scoped and verify affected records. Never use a full reseed to overwrite existing live quizzes. Run tests after code changes. Report local, GitHub, Vercel and Supabase status separately.
+
+## Study Hub
+- js/study-hub.mjs manages library, reader, admin editing and progress.
+- js/study-content.mjs renders lesson Markdown and generates offline HTML and progress files.
+- server/study.cjs implements lesson and progress routes through server/api.cjs.
+- supabase/migrations/002_study_hub.sql adds server-only lesson and progress storage and the sample lesson.
+- Study Hub uses stable lesson IDs for progress. Verify live database migration and API behavior separately from Git deployment.

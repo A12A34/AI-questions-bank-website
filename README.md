@@ -38,3 +38,15 @@ The former GitHub Pages deployment workflow has been replaced by checks. Disable
 Admins can manage quizzes, folders, users, site settings and activity from the dashboard. A folder move also moves its quizzes to the target semester. Move quizzes out before deleting a folder. The API prevents an admin from removing their own admin access. Public access controls whether visitors can browse without signing in. Hidden folders and unpublished quizzes are excluded from the public catalog.
 
 Semester selection is saved in browser storage for guests and in the account for signed-in users. The account preference takes precedence when available. Existing grade and difficulty values remain in imported records for compatibility and are no longer collected or displayed.
+
+## Study Hub
+
+Study Hub provides searchable lessons, reading views, progress and offline HTML downloads. Apply `supabase/migrations/002_study_hub.sql` after the platform migration. It creates lesson and progress tables with server-only access and inserts a published neural-network example.
+
+Admins can select **Study Hub → Manage lessons** to create drafts, publish or unpublish lessons. The Markdown editor supports headings, paragraphs, lists, bold, inline code, fenced code, links, images and inline or display LaTeX using dollar delimiters. The visual editor supports common text formatting and images. Import a Markdown file or a JSON object with `title`, `subject`, `summary` and `markdown` fields.
+
+Students can mark lessons complete or incomplete. Automatic completion requires reaching the end and 60 seconds with the page visible. Guest progress is stored on the device and signed-in progress syncs to Supabase. Offline HTML includes embedded images when the image host permits browser access. Downloads report an error if an image cannot be embedded or exceeds 5 MB.
+
+Offline readers can check completed lessons and export a progress JSON file. Import it in Study Hub to preview and merge completed lessons. Unknown lesson IDs are skipped. Offline progress does not automatically sync.
+
+Run `npm test` for automated checks. For a local preview with an in-memory admin and sample lesson, run `node tests/study-preview.cjs` and open `http://localhost:3217`. The preview is for testing only and does not save to Supabase.

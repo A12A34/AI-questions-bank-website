@@ -130,6 +130,7 @@ async function catalog(user) {
     quizzes: quizzes.filter(q => admin || (q.status === "approved" && (!q.folder_id || visible.has(q.folder_id)))),
     user };
 }
+const studyRoute = require("./study.cjs").createStudyRoutes({db,fail,requireUser,requireAdmin,validateKey});
 async function route(req, res, path, body) {
   const method = req.method;
   if (path === "auth/register" || path === "auth/login") {
@@ -153,6 +154,10 @@ async function route(req, res, path, body) {
     return { ok: true };
   }
   const user = await identity(req, res);
+  if (path.startsWith("study/") || path === "admin/study") {
+    const result = await studyRoute(path, method, body, user);
+    if (result !== undefined) return result;
+  }
   if (path === "catalog" && method === "GET") return catalog(user);
   if (/^quizzes\/[a-zA-Z0-9_-]+$/.test(path) && method === "GET") {
     const id = validateKey(path.split("/")[1]);

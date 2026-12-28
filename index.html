@@ -48,6 +48,7 @@
             <h1 id="home-title">Your Question Bank</h1>
             <p class="lede">Explore your quiz collections, practice with instant feedback, or test your knowledge.</p>
             <div class="home-actions hero-actions">
+              <button type="button" id="btn-study-hub" class="btn btn-secondary">Study Hub</button>
               <button type="button" id="btn-create-quiz" class="btn btn-primary">Create a quiz</button>
               <button type="button" id="btn-admin" class="btn btn-secondary" hidden>Admin dashboard</button>
               <button type="button" id="btn-feedback" class="btn btn-secondary">Send feedback</button>
@@ -182,6 +183,33 @@
         <div id="bank-list" class="bank-list"></div>
         <p id="home-status" class="status" hidden></p>
       </main>
+
+<section id="study-view" class="view study-hub" hidden aria-label="Study Hub">
+  <div class="study-toolbar">
+    <button type="button" class="btn btn-ghost" id="study-home">← Quiz Library</button>
+    <span class="eyebrow">Study Hub</span>
+    <button type="button" class="btn btn-secondary" id="study-admin" hidden>Manage lessons</button>
+  </div>
+  <p id="study-status" role="status" aria-live="polite"></p>
+  <div id="study-library">
+    <section class="study-hero">
+      <p class="eyebrow">Lesson library</p><h1>Study Hub</h1>
+      <p>Read lessons, review examples and study offline.</p>
+    </section>
+    <div class="study-filters">
+      <label>Search lessons<input id="study-search" type="search" placeholder="Title, subject or summary"></label>
+      <label>Semester<select id="study-semester"><option value="">All semesters</option><option value="s1">Semester 1</option><option value="s2">Semester 2</option></select></label>
+      <label>Subject<select id="study-subject"><option value="">All subjects</option></select></label>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" id="study-import-progress">Import progress</button>
+      <input type="file" id="study-progress-file" accept=".json,application/json" hidden>
+    </div>
+    <div id="study-cards"></div>
+  </div>
+  <div id="study-reader" hidden></div>
+  <div id="study-editor" hidden></div>
+</section>
 
       <main id="view-quiz" class="view" hidden>
         <div class="quiz-header">
@@ -425,5 +453,7 @@
       </form>
     </dialog>
     <script src="./js/app.js?v=12" type="module"></script>
+    <link rel="stylesheet" href="./css/study-hub.css">
+    <script type="module" src="./js/study-hub.mjs"></script>
   </body>
 </html>

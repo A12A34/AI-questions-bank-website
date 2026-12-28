@@ -2784,6 +2784,8 @@ async function init() {
   } catch (error) {
     showHomeError(error.message || "Could not load banks.");
   }
+  globalThis.studyAppReady = true;
+  globalThis.dispatchEvent?.(new Event("study-app-ready"));
 }
 
 init();
