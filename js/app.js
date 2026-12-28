@@ -1,3 +1,4 @@
+import { mountAuthoring } from "./quiz-editor.mjs";
 import { api, dashboard, placementFields, node } from "./platform.js";
 import { downloadOfflineQuizHtml } from "./offline-export.js?v=2";
 
@@ -1172,20 +1173,14 @@ function showFormStatus(message, isError = false) {
 }
 
 
+  let quizAuthoring;
   async function submitQuiz(event) {
     event.preventDefault();
     try {
-      const questions = JSON.parse(els.quizFormQuestions.value);
-      if (!Array.isArray(questions) || !questions.length) throw Error("Add at least one question.");
-      const content = {
-        title: els.quizFormTitle.value.trim(), subject: els.quizFormSubject.value.trim(),
-        description: els.quizFormDescription.value.trim(),
-        questions: questions.map((q, i) => ({ ...q, id: String(q.id || "q" + (i + 1)) }))
-      };
-      const refs = { text: els.quizFormPinnedText.value.trim(),
-        images: els.quizFormPinnedImages.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean),
-        videos: els.quizFormPinnedVideos.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean) };
-      if (refs.text || refs.images.length || refs.videos.length) content.pinnedReferences = refs;
+      quizAuthoring ||= mountAuthoring(els.quizForm);
+      const content = quizAuthoring.getContent();
+      if (!String(content.title || "").trim() || !String(content.subject || "").trim())
+        throw Error("Add a title and subject to the quiz.");
       await api("quizzes/submit", "POST", { content, ...getPlacement() });
       els.quizForm.reset(); els.creator.hidden = true; alert("Quiz submitted for admin approval.");
     } catch (e) { showFormStatus(e.message, true); }

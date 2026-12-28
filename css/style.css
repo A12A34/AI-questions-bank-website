@@ -2099,3 +2099,15 @@ input.numeric-answer.incorrect {
 #admin-quiz-list .admin-item strong { flex-basis: 100%; overflow-wrap: anywhere; }
 #admin-quiz-list pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28rem; overflow: auto; }
 #admin-quiz-list .quiz-form { padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); }
+
+/* Quiz authoring */
+#creator-metadata { display: grid; gap: .85rem; }
+#creator-metadata[hidden], #manual-panel[hidden], #json-panel[hidden] { display: none; }
+.author-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.author-tabs [aria-pressed="true"] { outline: 2px solid var(--accent, #8055d9); outline-offset: 2px; }
+#manual-questions, .author-fields, #json-panel { display: grid; gap: .85rem; }
+.author-card { min-width: 0; border: 1px solid var(--border, #8886); border-radius: .8rem; padding: 1rem; margin: 0 0 .85rem; }
+.author-card legend { font-weight: 700; padding: 0 .4rem; }
+.author-card select { width: 100%; margin-bottom: .8rem; padding: .6rem; border-radius: .5rem; }
+.author-card .form-actions { margin-top: .8rem; }
+#json-panel .json-editor { min-height: 22rem; }
