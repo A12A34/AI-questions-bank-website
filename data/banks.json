@@ -1,6 +1,14 @@
 {
   "banks": [
     {
+      "id": "dl-final-exam",
+      "title": "DL Final Exam",
+      "file": "final/dl-final-exam.json",
+      "subject": "Final",
+      "gradeLevel": "University",
+      "difficulty": "Intermediate"
+    },
+    {
       "id": "ml-final-exam",
       "title": "ML Final exam",
       "file": "final/ml-final-exam.json",

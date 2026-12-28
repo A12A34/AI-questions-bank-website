@@ -1,0 +1,2726 @@
+{
+  "id": "dl-final-exam",
+  "title": "DL Final Exam",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative II] An Artificial Neural Network is",
+      "choices": [
+        "A database management system",
+        "A Machine Learning model inspired by networks of biological neurons",
+        "A computer operating system",
+        "A data collection technique"
+      ],
+      "answer": 1,
+      "topic": "Introduction to Deep Learning and ANN",
+      "explanation": "ANNs are inspired by biological neurons."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "prompt": "Deep Learning is a part of",
+      "choices": [
+        "Database Management",
+        "Computer Networking",
+        "Machine Learning",
+        "Operating Systems"
+      ],
+      "answer": 2,
+      "topic": "Introduction to Deep Learning and ANN",
+      "explanation": "Deep Learning is a subset of Machine Learning."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "prompt": "ANN stands for",
+      "choices": [
+        "Artificial Neural Network",
+        "Automatic Network Node",
+        "Artificial Numerical Network",
+        "Advanced Neural Number"
+      ],
+      "answer": 0,
+      "topic": "Introduction to Deep Learning and ANN",
+      "explanation": "ANN means Artificial Neural Network."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "prompt": "Artificial Neural Networks are inspired by",
+      "choices": [
+        "Computer databases",
+        "Electrical switches only",
+        "Programming languages",
+        "Biological neural networks"
+      ],
+      "answer": 3,
+      "topic": "Introduction to Deep Learning and ANN",
+      "explanation": "Their design is inspired by biological neurons."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative II] Which industry helped ANNs become practical by driving mass production of powerful GPUs?",
+      "choices": [
+        "Agriculture industry",
+        "Gaming industry",
+        "Food industry",
+        "Printing industry"
+      ],
+      "answer": 1,
+      "topic": "Introduction to Deep Learning and ANN",
+      "explanation": "Gaming encouraged powerful GPU production."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "prompt": "GPU stands for",
+      "choices": [
+        "General Processing Utility",
+        "Global Programming Unit",
+        "Graphics Processing Unit",
+        "General Prediction Unit"
+      ],
+      "answer": 2,
+      "topic": "Introduction to Deep Learning and ANN",
+      "explanation": "GPUs provide powerful parallel processing."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "prompt": "Which hardware development contributed to the rise of ANNs?",
+      "choices": [
+        "More powerful GPUs",
+        "Slower processors",
+        "Smaller datasets",
+        "Fewer training examples"
+      ],
+      "answer": 0,
+      "topic": "Introduction to Deep Learning and ANN",
+      "explanation": "Powerful GPUs support neural network computations."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "prompt": "Which factor contributed to the rise of Deep Learning?",
+      "choices": [
+        "Decreased computational power",
+        "Removal of training data",
+        "Reduced processing capability",
+        "Availability of large amounts of data"
+      ],
+      "answer": 3,
+      "topic": "Introduction to Deep Learning and ANN",
+      "explanation": "Large datasets help train neural networks."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "prompt": "A basic ANN is inspired by the way",
+      "choices": [
+        "Databases store tables",
+        "Biological neurons process signals",
+        "Operating systems manage files",
+        "Printers process documents"
+      ],
+      "answer": 1,
+      "topic": "Introduction to Deep Learning and ANN",
+      "explanation": "ANNs imitate aspects of biological neural processing."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "prompt": "Which is an Artificial Neural Network?",
+      "choices": [
+        "Perceptron",
+        "Database table",
+        "Spreadsheet",
+        "File system"
+      ],
+      "answer": 0,
+      "topic": "Introduction to Deep Learning and ANN",
+      "explanation": "A Perceptron is a type of artificial neural network."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "prompt": "The McCulloch-Pitts artificial neuron mainly receives",
+      "choices": [
+        "Text inputs",
+        "Image inputs",
+        "Binary inputs",
+        "Database inputs"
+      ],
+      "answer": 2,
+      "topic": "Artificial Neuron and TLU",
+      "explanation": "The original neuron uses binary inputs."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "prompt": "TLU stands for",
+      "choices": [
+        "Training Learning Unit",
+        "Threshold Logic Unit",
+        "Total Linear Utility",
+        "Training Linear Update"
+      ],
+      "answer": 1,
+      "topic": "Artificial Neuron and TLU",
+      "explanation": "TLU means Threshold Logic Unit."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative II] Compared with the original McCulloch-Pitts neuron, the TLU used in the Perceptron differs because it",
+      "choices": [
+        "Has no output",
+        "Accepts only binary inputs",
+        "Cannot be combined with other neurons",
+        "Uses numeric inputs, each with its own weight"
+      ],
+      "answer": 3,
+      "topic": "Artificial Neuron and TLU",
+      "explanation": "A TLU accepts numerical inputs with individual weights."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "prompt": "What does a TLU calculate first?",
+      "choices": [
+        "Weighted sum",
+        "Training error",
+        "Gradient",
+        "Number of layers"
+      ],
+      "answer": 0,
+      "topic": "Artificial Neuron and TLU",
+      "explanation": "The weighted sum is computed first."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "prompt": "What does a TLU apply after calculating the weighted sum?",
+      "choices": [
+        "Database function",
+        "Sorting function",
+        "Step function",
+        "Random function"
+      ],
+      "answer": 2,
+      "topic": "Artificial Neuron and TLU",
+      "explanation": "The step function determines the output."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative I] Which two steps does a TLU perform, in order?",
+      "choices": [
+        "Step function then weighted sum",
+        "Weighted sum then step function",
+        "Multiply all inputs then subtract bias",
+        "Compare inputs then output largest"
+      ],
+      "answer": 1,
+      "topic": "Artificial Neuron and TLU",
+      "explanation": "The weighted sum comes before activation."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "prompt": "The weighted sum of a TLU is represented by",
+      "choices": [
+        "x+y",
+        "w+x",
+        "x/w",
+        "z=w1x1+w2x2+...+wnxn"
+      ],
+      "answer": 3,
+      "topic": "Artificial Neuron and TLU",
+      "explanation": "Each input is multiplied by its weight."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "prompt": "In a TLU, each input is associated with",
+      "choices": [
+        "Its own weight",
+        "Its own dataset",
+        "Its own output layer",
+        "Its own training algorithm"
+      ],
+      "answer": 0,
+      "topic": "Artificial Neuron and TLU",
+      "explanation": "Each input has a corresponding weight."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "prompt": "The output of a TLU depends on",
+      "choices": [
+        "Dataset name only",
+        "Number of files",
+        "Weighted sum and step function",
+        "Operating system"
+      ],
+      "answer": 2,
+      "topic": "Artificial Neuron and TLU",
+      "explanation": "The step function is applied to the weighted sum."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "prompt": "The weighted sum of x=[2,3] and w=[2,1] is",
+      "choices": [
+        "5",
+        "7",
+        "8",
+        "12"
+      ],
+      "answer": 1,
+      "topic": "Artificial Neuron and TLU",
+      "explanation": "z=(2×2)+(3×1)=7."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative II] Under Heaviside, what is the output when z=0 exactly?",
+      "choices": [
+        "−1",
+        "Undefined",
+        "0",
+        "1"
+      ],
+      "answer": 3,
+      "topic": "Step Functions",
+      "explanation": "Heaviside outputs 1 when z≥0."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative I] What does Heaviside output when z<0?",
+      "choices": [
+        "z",
+        "0",
+        "−1",
+        "1"
+      ],
+      "answer": 1,
+      "topic": "Step Functions",
+      "explanation": "Negative values produce 0."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "prompt": "What is Heaviside output when z=5?",
+      "choices": [
+        "1",
+        "0",
+        "−1",
+        "5"
+      ],
+      "answer": 0,
+      "topic": "Step Functions",
+      "explanation": "Positive values produce 1."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "prompt": "What is Heaviside output when z=−8?",
+      "choices": [
+        "−8",
+        "1",
+        "0",
+        "8"
+      ],
+      "answer": 2,
+      "topic": "Step Functions",
+      "explanation": "Negative values produce 0."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "prompt": "What is the sign function output when z>0?",
+      "choices": [
+        "−1",
+        "1",
+        "0",
+        "Undefined"
+      ],
+      "answer": 1,
+      "topic": "Step Functions",
+      "explanation": "Positive values produce 1."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "prompt": "What is the sign function output when z<0?",
+      "choices": [
+        "1",
+        "0",
+        "z",
+        "−1"
+      ],
+      "answer": 3,
+      "topic": "Step Functions",
+      "explanation": "Negative values produce −1."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "prompt": "Which function produces outputs 0 and 1?",
+      "choices": [
+        "Heaviside step function",
+        "Hyperbolic tangent",
+        "ReLU",
+        "Sigmoid"
+      ],
+      "answer": 0,
+      "topic": "Step Functions",
+      "explanation": "Heaviside is a binary step function."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "prompt": "Which step function can produce −1 for a negative weighted sum?",
+      "choices": [
+        "Sigmoid",
+        "ReLU",
+        "Sign function",
+        "Heaviside function"
+      ],
+      "answer": 2,
+      "topic": "Step Functions",
+      "explanation": "Sign produces −1 for negative values."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "prompt": "A TLU has z=0 and uses Heaviside. What is the output?",
+      "choices": [
+        "−1",
+        "1",
+        "0",
+        "Undefined"
+      ],
+      "answer": 1,
+      "topic": "Step Functions",
+      "explanation": "Zero belongs to the nonnegative side."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "prompt": "A TLU has z=−4 and uses the sign function. What is the output?",
+      "choices": [
+        "4",
+        "0",
+        "1",
+        "−1"
+      ],
+      "answer": 3,
+      "topic": "Step Functions",
+      "explanation": "Negative values produce −1."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative II] A bias neuron",
+      "choices": [
+        "Always outputs 1",
+        "Outputs whatever input it receives",
+        "Is only used in the output layer",
+        "Outputs 0 at all times"
+      ],
+      "answer": 0,
+      "topic": "Perceptron Architecture",
+      "explanation": "A bias neuron always outputs 1."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative I] What does a bias neuron do?",
+      "choices": [
+        "Outputs 0 all the time",
+        "Outputs 1 all the time",
+        "Computes the weighted sum of outputs",
+        "Outputs whatever input it is fed"
+      ],
+      "answer": 1,
+      "topic": "Perceptron Architecture",
+      "explanation": "A bias neuron provides a constant input of 1."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative I] A layer receives three features and has two TLUs. Which description shows that the layer is fully connected?",
+      "choices": [
+        "Each feature is connected to only one TLU",
+        "One TLU receives all features and the other only one",
+        "Each TLU receives all three features",
+        "Each TLU receives exactly one feature"
+      ],
+      "answer": 2,
+      "topic": "Perceptron Architecture",
+      "explanation": "Every TLU receives all input features."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "prompt": "A dense layer is also called",
+      "choices": [
+        "Empty layer",
+        "Random layer",
+        "Output-only layer",
+        "Fully connected layer"
+      ],
+      "answer": 3,
+      "topic": "Perceptron Architecture",
+      "explanation": "Dense means fully connected."
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "prompt": "A Perceptron is generally composed of",
+      "choices": [
+        "A single layer of TLUs",
+        "Multiple database tables",
+        "Multiple backward passes only",
+        "A single activation function without inputs"
+      ],
+      "answer": 0,
+      "topic": "Perceptron Architecture",
+      "explanation": "A Perceptron contains a layer of TLUs."
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "prompt": "Input neurons mainly",
+      "choices": [
+        "Calculate gradients",
+        "Pass input values to the next layer",
+        "Update weights",
+        "Calculate training loss"
+      ],
+      "answer": 1,
+      "topic": "Perceptron Architecture",
+      "explanation": "Input neurons pass values forward."
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative II] Which layer of an MLP passes values on without applying weights or an activation function?",
+      "choices": [
+        "Last hidden layer",
+        "Output layer",
+        "First hidden layer",
+        "Input layer"
+      ],
+      "answer": 3,
+      "topic": "Perceptron Architecture",
+      "explanation": "The input layer passes values forward."
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "prompt": "In a fully connected layer, every artificial neuron is connected to",
+      "choices": [
+        "One randomly selected feature",
+        "Only the bias neuron",
+        "All neurons in the previous layer",
+        "Only the output neuron"
+      ],
+      "answer": 2,
+      "topic": "Perceptron Architecture",
+      "explanation": "This defines a fully connected layer."
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "prompt": "A layer containing 5 artificial neurons has how many bias values?",
+      "choices": [
+        "5",
+        "1",
+        "10",
+        "25"
+      ],
+      "answer": 0,
+      "topic": "Perceptron Architecture",
+      "explanation": "Each neuron has one bias value."
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "prompt": "What is the purpose of a bias term?",
+      "choices": [
+        "Remove all input features",
+        "Allow the activation threshold to be adjusted",
+        "Replace the output layer",
+        "Stop all weight updates"
+      ],
+      "answer": 1,
+      "topic": "Perceptron Architecture",
+      "explanation": "Bias adjusts the neuron's activation."
+    },
+    {
+      "id": "q41",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative I] A fully connected layer has four input features and three TLUs. What is the shape of W excluding bias?",
+      "choices": [
+        "5 × 3",
+        "3 × 5",
+        "3 × 4",
+        "4 × 3"
+      ],
+      "answer": 3,
+      "topic": "Matrix Representation",
+      "explanation": "Four inputs and three neurons require a 4 × 3 matrix."
+    },
+    {
+      "id": "q42",
+      "type": "mcq",
+      "prompt": "A layer receives 3 features and contains 2 TLUs. What is the weight matrix shape?",
+      "choices": [
+        "2 × 3",
+        "3 × 2",
+        "3 × 3",
+        "2 × 2"
+      ],
+      "answer": 1,
+      "topic": "Matrix Representation",
+      "explanation": "Rows represent inputs and columns represent neurons here."
+    },
+    {
+      "id": "q43",
+      "type": "mcq",
+      "prompt": "What does X represent in the layer equation?",
+      "choices": [
+        "Input matrix",
+        "Weight matrix",
+        "Bias vector",
+        "Output matrix"
+      ],
+      "answer": 0,
+      "topic": "Matrix Representation",
+      "explanation": "X contains input features."
+    },
+    {
+      "id": "q44",
+      "type": "mcq",
+      "prompt": "What does W represent in the layer equation?",
+      "choices": [
+        "Training labels",
+        "Activation function",
+        "Weight matrix",
+        "Input matrix"
+      ],
+      "answer": 2,
+      "topic": "Matrix Representation",
+      "explanation": "W contains connection weights."
+    },
+    {
+      "id": "q45",
+      "type": "mcq",
+      "prompt": "What does b represent?",
+      "choices": [
+        "Input matrix",
+        "Bias vector",
+        "Output matrix",
+        "Training dataset"
+      ],
+      "answer": 1,
+      "topic": "Matrix Representation",
+      "explanation": "b contains bias values."
+    },
+    {
+      "id": "q46",
+      "type": "mcq",
+      "prompt": "What does φ represent in the layer equation?",
+      "choices": [
+        "Input feature",
+        "Weight matrix",
+        "Bias vector",
+        "Activation function"
+      ],
+      "answer": 3,
+      "topic": "Matrix Representation",
+      "explanation": "Phi represents the activation function."
+    },
+    {
+      "id": "q47",
+      "type": "mcq",
+      "prompt": "Which equation represents a layer's output?",
+      "choices": [
+        "h=φ(XW+b)",
+        "h=X+b",
+        "h=W−b",
+        "h=X/W"
+      ],
+      "answer": 0,
+      "topic": "Matrix Representation",
+      "explanation": "The layer computes weighted inputs, adds bias and applies activation."
+    },
+    {
+      "id": "q48",
+      "type": "mcq",
+      "prompt": "A layer has 6 input features and 4 neurons. What is the shape of W?",
+      "choices": [
+        "4 × 6",
+        "6 × 4",
+        "6 × 6",
+        "4 × 4"
+      ],
+      "answer": 1,
+      "topic": "Matrix Representation",
+      "explanation": "There are 6 inputs and 4 neurons."
+    },
+    {
+      "id": "q49",
+      "type": "mcq",
+      "prompt": "A layer has 8 artificial neurons. How many values are in its bias vector?",
+      "choices": [
+        "1",
+        "4",
+        "8",
+        "16"
+      ],
+      "answer": 2,
+      "topic": "Matrix Representation",
+      "explanation": "Each neuron has one bias."
+    },
+    {
+      "id": "q50",
+      "type": "mcq",
+      "prompt": "Before activation, the layer calculates",
+      "choices": [
+        "φ(b)",
+        "X+b",
+        "W+b",
+        "XW+b"
+      ],
+      "answer": 3,
+      "topic": "Matrix Representation",
+      "explanation": "Weighted inputs and bias are calculated first."
+    },
+    {
+      "id": "q51",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative II] If the Perceptron's prediction is correct, its weights are",
+      "choices": [
+        "Left unchanged",
+        "Reset to zero",
+        "Always increased",
+        "Always decreased"
+      ],
+      "answer": 0,
+      "topic": "Perceptron Training and Learning Rule",
+      "explanation": "Correct predictions require no update."
+    },
+    {
+      "id": "q52",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative II] A Perceptron outputs 0 when the correct answer is 1. Training should",
+      "choices": [
+        "Increase weights of active inputs",
+        "Do nothing",
+        "Decrease weights of active inputs",
+        "Delete input neurons"
+      ],
+      "answer": 0,
+      "topic": "Perceptron Training and Learning Rule",
+      "explanation": "Increasing active weights raises the weighted sum."
+    },
+    {
+      "id": "q53",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative I] During training the Perceptron predicts 0 when the correct answer is 1. What happens?",
+      "choices": [
+        "Weights are unchanged",
+        "Active weights decrease",
+        "All weights reset",
+        "Active weights increase"
+      ],
+      "answer": 3,
+      "topic": "Perceptron Training and Learning Rule",
+      "explanation": "Increasing active weights helps correct the prediction."
+    },
+    {
+      "id": "q54",
+      "type": "mcq",
+      "prompt": "A Perceptron predicts 1 when the correct answer is 0. Training should",
+      "choices": [
+        "Increase all weights",
+        "Decrease weights of active inputs",
+        "Delete the bias neuron",
+        "Add another output layer"
+      ],
+      "answer": 1,
+      "topic": "Perceptron Training and Learning Rule",
+      "explanation": "Decreasing active weights lowers the weighted sum."
+    },
+    {
+      "id": "q55",
+      "type": "mcq",
+      "prompt": "If a training example is classified correctly, prediction error is",
+      "choices": [
+        "1",
+        "−1",
+        "0",
+        "Undefined"
+      ],
+      "answer": 2,
+      "topic": "Perceptron Training and Learning Rule",
+      "explanation": "Target and prediction are equal."
+    },
+    {
+      "id": "q56",
+      "type": "mcq",
+      "prompt": "Which equation represents the Perceptron learning rule?",
+      "choices": [
+        "w_next=w+η(y−ŷ)x",
+        "w=x+y",
+        "w=y/x",
+        "w=η+x"
+      ],
+      "answer": 0,
+      "topic": "Perceptron Training and Learning Rule",
+      "explanation": "The update depends on learning rate, error and input."
+    },
+    {
+      "id": "q57",
+      "type": "mcq",
+      "prompt": "In the Perceptron learning rule, η represents",
+      "choices": [
+        "Bias",
+        "Prediction",
+        "Target",
+        "Learning rate"
+      ],
+      "answer": 3,
+      "topic": "Perceptron Training and Learning Rule",
+      "explanation": "Eta represents the learning rate."
+    },
+    {
+      "id": "q58",
+      "type": "mcq",
+      "prompt": "In the learning rule, y−ŷ represents",
+      "choices": [
+        "Input value",
+        "Prediction error",
+        "Weight matrix",
+        "Number of layers"
+      ],
+      "answer": 1,
+      "topic": "Perceptron Training and Learning Rule",
+      "explanation": "It measures the difference between target and prediction."
+    },
+    {
+      "id": "q59",
+      "type": "mcq",
+      "prompt": "Which weights are directly affected when an input is zero?",
+      "choices": [
+        "All weights",
+        "Bias weights only",
+        "No update from that input",
+        "Output layer weights only"
+      ],
+      "answer": 2,
+      "topic": "Perceptron Training and Learning Rule",
+      "explanation": "Multiplication by zero produces no change for that input."
+    },
+    {
+      "id": "q60",
+      "type": "mcq",
+      "prompt": "The Perceptron learning algorithm is mainly based on",
+      "choices": [
+        "Correcting prediction errors",
+        "Sorting input values",
+        "Deleting training examples",
+        "Increasing every weight"
+      ],
+      "answer": 0,
+      "topic": "Perceptron Training and Learning Rule",
+      "explanation": "Weights are adjusted according to classification errors."
+    },
+    {
+      "id": "q61",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative II] A student trains a Perceptron on randomly mixed classes. Training never settles. Best explanation?",
+      "choices": [
+        "Algorithm has a bug",
+        "Step function cannot output 0 or 1",
+        "Bias neuron is turned off",
+        "Data is not linearly separable"
+      ],
+      "answer": 3,
+      "topic": "Decision Boundary and Convergence",
+      "explanation": "A Perceptron may fail to converge on non-linearly separable data."
+    },
+    {
+      "id": "q62",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative I] A student trains a Perceptron on randomly mixed classes. Training never settles. Best explanation?",
+      "choices": [
+        "Bias neuron is turned off",
+        "Algorithm has a bug",
+        "Step function cannot output 0 or 1",
+        "Data is not linearly separable"
+      ],
+      "answer": 3,
+      "topic": "Decision Boundary and Convergence",
+      "explanation": "The classes cannot be separated by a linear boundary."
+    },
+    {
+      "id": "q63",
+      "type": "mcq",
+      "prompt": "A Perceptron produces a",
+      "choices": [
+        "Circular decision boundary",
+        "Linear decision boundary",
+        "Random decision boundary",
+        "Nonlinear decision boundary"
+      ],
+      "answer": 1,
+      "topic": "Decision Boundary and Convergence",
+      "explanation": "A simple Perceptron uses a linear boundary."
+    },
+    {
+      "id": "q64",
+      "type": "mcq",
+      "prompt": "The Perceptron convergence theorem applies when",
+      "choices": [
+        "Data is randomly labelled",
+        "Data has no features",
+        "Training data is linearly separable",
+        "All weights are zero"
+      ],
+      "answer": 2,
+      "topic": "Decision Boundary and Convergence",
+      "explanation": "Linear separability guarantees convergence under the theorem."
+    },
+    {
+      "id": "q65",
+      "type": "mcq",
+      "prompt": "A Perceptron cannot generally solve",
+      "choices": [
+        "Non-linearly separable classification problems",
+        "Linearly separable problems",
+        "Binary classification",
+        "Classification with numerical inputs"
+      ],
+      "answer": 0,
+      "topic": "Decision Boundary and Convergence",
+      "explanation": "A single linear boundary cannot separate nonlinear data."
+    },
+    {
+      "id": "q66",
+      "type": "mcq",
+      "prompt": "Why use an MLP instead of a simple Perceptron?",
+      "choices": [
+        "Remove weights",
+        "Remove activation functions",
+        "Reduce the number of inputs",
+        "Handle more complex non-linearly separable problems"
+      ],
+      "answer": 3,
+      "topic": "Decision Boundary and Convergence",
+      "explanation": "Multiple layers allow more complex relationships."
+    },
+    {
+      "id": "q67",
+      "type": "mcq",
+      "prompt": "A decision boundary separates",
+      "choices": [
+        "Input files",
+        "Different predicted classes",
+        "Training algorithms",
+        "Weight matrices"
+      ],
+      "answer": 1,
+      "topic": "Decision Boundary and Convergence",
+      "explanation": "It divides feature space into classes."
+    },
+    {
+      "id": "q68",
+      "type": "mcq",
+      "prompt": "If training data is linearly separable, a Perceptron can",
+      "choices": [
+        "Never converge",
+        "Only output −1",
+        "Find a separating decision boundary",
+        "Remove the bias neuron"
+      ],
+      "answer": 2,
+      "topic": "Decision Boundary and Convergence",
+      "explanation": "The learning algorithm can find suitable weights."
+    },
+    {
+      "id": "q69",
+      "type": "mcq",
+      "prompt": "Adding hidden layers allows a network to",
+      "choices": [
+        "Learn more complex decision boundaries",
+        "Remove all training data",
+        "Avoid activation functions",
+        "Stop using weights"
+      ],
+      "answer": 0,
+      "topic": "Decision Boundary and Convergence",
+      "explanation": "Hidden layers increase modelling ability."
+    },
+    {
+      "id": "q70",
+      "type": "mcq",
+      "prompt": "What may occur when training a simple Perceptron on non-linearly separable data?",
+      "choices": [
+        "Guaranteed convergence",
+        "No input values",
+        "No output values",
+        "Weights may never settle"
+      ],
+      "answer": 3,
+      "topic": "Decision Boundary and Convergence",
+      "explanation": "Training can continue updating without convergence."
+    },
+    {
+      "id": "q71",
+      "type": "mcq",
+      "prompt": "MLP stands for",
+      "choices": [
+        "Multiple Learning Process",
+        "Multilayer Perceptron",
+        "Maximum Linear Prediction",
+        "Machine Learning Parameter"
+      ],
+      "answer": 1,
+      "topic": "MLP, FNN and DNN",
+      "explanation": "MLP means Multilayer Perceptron."
+    },
+    {
+      "id": "q72",
+      "type": "mcq",
+      "prompt": "FNN stands for",
+      "choices": [
+        "Feedforward Neural Network",
+        "Fast Numerical Network",
+        "Fully Normal Network",
+        "Forward Node Number"
+      ],
+      "answer": 0,
+      "topic": "MLP, FNN and DNN",
+      "explanation": "FNN means Feedforward Neural Network."
+    },
+    {
+      "id": "q73",
+      "type": "mcq",
+      "prompt": "DNN stands for",
+      "choices": [
+        "Dense Numerical Node",
+        "Direct Neural Number",
+        "Deep Neural Network",
+        "Data Network Node"
+      ],
+      "answer": 2,
+      "topic": "MLP, FNN and DNN",
+      "explanation": "DNN means Deep Neural Network."
+    },
+    {
+      "id": "q74",
+      "type": "mcq",
+      "prompt": "A Multilayer Perceptron contains",
+      "choices": [
+        "Only input features",
+        "No output layer",
+        "Only bias neurons",
+        "One or more hidden layers"
+      ],
+      "answer": 3,
+      "topic": "MLP, FNN and DNN",
+      "explanation": "MLPs contain hidden layers between input and output."
+    },
+    {
+      "id": "q75",
+      "type": "mcq",
+      "prompt": "In a feedforward network signals move",
+      "choices": [
+        "From output to input only",
+        "From input towards output",
+        "Randomly between layers",
+        "Only inside output layer"
+      ],
+      "answer": 1,
+      "topic": "MLP, FNN and DNN",
+      "explanation": "Information flows forward."
+    },
+    {
+      "id": "q76",
+      "type": "mcq",
+      "prompt": "Layers between input and output are called",
+      "choices": [
+        "Hidden layers",
+        "Input layers",
+        "Bias layers",
+        "Data layers"
+      ],
+      "answer": 0,
+      "topic": "MLP, FNN and DNN",
+      "explanation": "Hidden layers perform intermediate computations."
+    },
+    {
+      "id": "q77",
+      "type": "mcq",
+      "prompt": "Which layer is closest to the input layer?",
+      "choices": [
+        "Output layer",
+        "Last hidden layer",
+        "Lower hidden layer",
+        "Final activation layer"
+      ],
+      "answer": 2,
+      "topic": "MLP, FNN and DNN",
+      "explanation": "Lower layers are closer to input."
+    },
+    {
+      "id": "q78",
+      "type": "mcq",
+      "prompt": "Which layer is closest to the output layer?",
+      "choices": [
+        "Input layer",
+        "Lower hidden layer",
+        "First hidden layer",
+        "Upper hidden layer"
+      ],
+      "answer": 3,
+      "topic": "MLP, FNN and DNN",
+      "explanation": "Upper layers are closer to output."
+    },
+    {
+      "id": "q79",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative III] A network has three hidden layers. Which are the lower layers?",
+      "choices": [
+        "All layers equally",
+        "Only output layer",
+        "Layers closest to output",
+        "Layers closest to input"
+      ],
+      "answer": 3,
+      "topic": "MLP, FNN and DNN",
+      "explanation": "Lower layers are nearest input."
+    },
+    {
+      "id": "q80",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative II] Why add layers to a simple perceptron?",
+      "choices": [
+        "Let signals flow in both directions and use fewer weights",
+        "Handle data that is not linearly separable",
+        "Train faster on simple linearly separable problems",
+        "Remove bias terms"
+      ],
+      "answer": 1,
+      "topic": "MLP, FNN and DNN",
+      "explanation": "Hidden layers help solve nonlinear problems."
+    },
+    {
+      "id": "q81",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative III] A network predicts then compares with the correct answer. Which stage is this?",
+      "choices": [
+        "Random initialization",
+        "Backward pass",
+        "Gradient descent",
+        "Forward pass"
+      ],
+      "answer": 3,
+      "topic": "Backpropagation and Training",
+      "explanation": "The forward pass produces predictions and their error."
+    },
+    {
+      "id": "q82",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative III] An MLP classifies spam, compares predictions with labels and adjusts weights. Which sequence is correct?",
+      "choices": [
+        "Random initialization → Prediction → Stop",
+        "Forward pass → Calculate error → Backward pass → Update parameters",
+        "Update parameters → Prediction → Remove hidden layers",
+        "Backward pass → Prediction → Forward pass"
+      ],
+      "answer": 1,
+      "topic": "Backpropagation and Training",
+      "explanation": "Training follows these four stages."
+    },
+    {
+      "id": "q83",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative III] A house price network predicts incorrectly. Which process identifies how to adjust parameters?",
+      "choices": [
+        "Backpropagation",
+        "Data collection",
+        "Random initialization",
+        "Input encoding"
+      ],
+      "answer": 0,
+      "topic": "Backpropagation and Training",
+      "explanation": "Backpropagation calculates parameter contributions to error."
+    },
+    {
+      "id": "q84",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative III] During the backward pass what does the algorithm calculate?",
+      "choices": [
+        "Input dataset size",
+        "Number of training examples",
+        "Number of hidden layers needed",
+        "How much each weight and bias contributed to error"
+      ],
+      "answer": 3,
+      "topic": "Backpropagation and Training",
+      "explanation": "The backward pass calculates gradients."
+    },
+    {
+      "id": "q85",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative II] How many passes does backpropagation need for gradients for one mini-batch?",
+      "choices": [
+        "As many as training instances",
+        "One per parameter",
+        "One forward pass, one backward pass",
+        "One per layer"
+      ],
+      "answer": 2,
+      "topic": "Backpropagation and Training",
+      "explanation": "Backpropagation requires a forward and backward pass."
+    },
+    {
+      "id": "q86",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative II] Which mathematical rule lets backpropagation calculate a hidden weight's contribution to error?",
+      "choices": [
+        "Product rule",
+        "L'Hôpital's rule",
+        "Chain rule",
+        "Quotient rule"
+      ],
+      "answer": 2,
+      "topic": "Backpropagation and Training",
+      "explanation": "Backpropagation uses the chain rule."
+    },
+    {
+      "id": "q87",
+      "type": "mcq",
+      "prompt": "During the forward pass the network calculates",
+      "choices": [
+        "Predictions",
+        "New training labels",
+        "New input features",
+        "Dataset size"
+      ],
+      "answer": 0,
+      "topic": "Backpropagation and Training",
+      "explanation": "Inputs are passed forward to produce predictions."
+    },
+    {
+      "id": "q88",
+      "type": "mcq",
+      "prompt": "During the backward pass the network calculates",
+      "choices": [
+        "Input files",
+        "Gradients",
+        "New training examples",
+        "Output classes only"
+      ],
+      "answer": 1,
+      "topic": "Backpropagation and Training",
+      "explanation": "Gradients show how parameters contributed to error."
+    },
+    {
+      "id": "q89",
+      "type": "mcq",
+      "prompt": "Which parameters are adjusted during training?",
+      "choices": [
+        "Input features and labels",
+        "Dataset names and files",
+        "Weights and biases",
+        "Number of training examples only"
+      ],
+      "answer": 2,
+      "topic": "Backpropagation and Training",
+      "explanation": "Training adjusts weights and bias terms."
+    },
+    {
+      "id": "q90",
+      "type": "mcq",
+      "prompt": "One epoch means",
+      "choices": [
+        "One individual weight update only",
+        "One forward pass only",
+        "One backward pass only",
+        "One complete pass through the training set"
+      ],
+      "answer": 3,
+      "topic": "Backpropagation and Training",
+      "explanation": "An epoch covers the complete training dataset."
+    },
+    {
+      "id": "q91",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative IV] Which activation function has an output range centered around zero?",
+      "choices": [
+        "ReLU",
+        "Hyperbolic tangent",
+        "All three activation functions",
+        "Sigmoid"
+      ],
+      "answer": 1,
+      "topic": "Gradient Descent and Activation Functions",
+      "explanation": "Tanh produces values between −1 and 1."
+    },
+    {
+      "id": "q92",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative IV] Which activation can produce negative output values?",
+      "choices": [
+        "ReLU",
+        "Hyperbolic tangent (tanh)",
+        "Sigmoid",
+        "Both sigmoid and ReLU"
+      ],
+      "answer": 1,
+      "topic": "Gradient Descent and Activation Functions",
+      "explanation": "Tanh can produce negative outputs."
+    },
+    {
+      "id": "q93",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative IV] A developer needs outputs strictly between 0 and 1. Which activation is most suitable?",
+      "choices": [
+        "Hyperbolic tangent",
+        "ReLU",
+        "All three activation functions",
+        "Sigmoid"
+      ],
+      "answer": 3,
+      "topic": "Gradient Descent and Activation Functions",
+      "explanation": "Sigmoid outputs values in (0,1)."
+    },
+    {
+      "id": "q94",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative IV] A neuron's output increases linearly as its positive input increases. Which activation is most likely?",
+      "choices": [
+        "Hyperbolic tangent",
+        "ReLU",
+        "Both sigmoid and tanh",
+        "Sigmoid"
+      ],
+      "answer": 1,
+      "topic": "Gradient Descent and Activation Functions",
+      "explanation": "ReLU outputs its positive input unchanged."
+    },
+    {
+      "id": "q95",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative IV] A sigmoid neuron receives zero. What is its output?",
+      "choices": [
+        "1",
+        "−1",
+        "0.5",
+        "0"
+      ],
+      "answer": 2,
+      "topic": "Gradient Descent and Activation Functions",
+      "explanation": "Sigmoid(0)=0.5."
+    },
+    {
+      "id": "q96",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative IV] A neuron uses sigmoid. Which could be its output?",
+      "choices": [
+        "−0.5",
+        "0.7",
+        "1.5",
+        "−2"
+      ],
+      "answer": 1,
+      "topic": "Gradient Descent and Activation Functions",
+      "explanation": "Sigmoid outputs values between 0 and 1."
+    },
+    {
+      "id": "q97",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative II] A developer wants positive and negative outputs between −1 and 1. Which function should be selected?",
+      "choices": [
+        "Sigmoid",
+        "ReLU",
+        "tanh",
+        "None of the mentioned"
+      ],
+      "answer": 2,
+      "topic": "Gradient Descent and Activation Functions",
+      "explanation": "Tanh produces outputs in (−1,1)."
+    },
+    {
+      "id": "q98",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative II] Training loss falls very slowly over thousands of iterations. What is the likely cause?",
+      "choices": [
+        "Loss is Mean Squared Error",
+        "No bias terms",
+        "Learning rate too large",
+        "Learning rate too small"
+      ],
+      "answer": 3,
+      "topic": "Gradient Descent and Activation Functions",
+      "explanation": "A small learning rate makes updates slow."
+    },
+    {
+      "id": "q99",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative II] For any real z, logistic sigmoid produces a value in which interval?",
+      "choices": [
+        " (−1,1)",
+        "(1,∞)",
+        "(0,1)",
+        "(0,∞)"
+      ],
+      "answer": 2,
+      "topic": "Gradient Descent and Activation Functions",
+      "explanation": "Sigmoid outputs are strictly between 0 and 1."
+    },
+    {
+      "id": "q100",
+      "type": "mcq",
+      "prompt": "Which function is defined by ReLU(z)=max(0,z)?",
+      "choices": [
+        "Sigmoid",
+        "ReLU",
+        "Heaviside",
+        "Tanh"
+      ],
+      "answer": 1,
+      "topic": "Gradient Descent and Activation Functions",
+      "explanation": "ReLU returns zero or the positive input."
+    },
+    {
+      "id": "q101",
+      "type": "mcq",
+      "prompt": "A researcher builds a model inspired by biological neurons to classify numerical data. Which model is being developed?",
+      "choices": [
+        "Database system",
+        "Artificial Neural Network",
+        "File management system",
+        "Spreadsheet system"
+      ],
+      "answer": 1,
+      "topic": "Scenario — ANN and TLU",
+      "explanation": "ANNs are inspired by biological neurons."
+    },
+    {
+      "id": "q102",
+      "type": "mcq",
+      "prompt": "A company needs powerful hardware for neural network computations. Which development helped?",
+      "choices": [
+        "Smaller storage devices",
+        "Slower CPUs",
+        "Powerful GPUs",
+        "Fewer datasets"
+      ],
+      "answer": 2,
+      "topic": "Scenario — ANN and TLU",
+      "explanation": "GPUs support intensive neural network calculations."
+    },
+    {
+      "id": "q103",
+      "type": "mcq",
+      "prompt": "A student builds a neuron accepting numerical inputs with separate weights. Which neuron is this?",
+      "choices": [
+        "TLU",
+        "Bias neuron",
+        "Input neuron",
+        "Biological neuron"
+      ],
+      "answer": 0,
+      "topic": "Scenario — ANN and TLU",
+      "explanation": "A TLU uses numerical inputs and individual weights."
+    },
+    {
+      "id": "q104",
+      "type": "mcq",
+      "prompt": "A TLU receives x=[1,2] and w=[3,2]. What weighted sum is calculated?",
+      "choices": [
+        "5",
+        "7",
+        "9",
+        "12"
+      ],
+      "answer": 1,
+      "topic": "Scenario — ANN and TLU",
+      "explanation": "1×3+2×2=7."
+    },
+    {
+      "id": "q105",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative II] A TLU with Heaviside has weights w=[2,-1,0,3] and inputs x=[1,1,5,0]. What is its output?",
+      "choices": [
+        "5",
+        "0",
+        "1",
+        "−1"
+      ],
+      "answer": 2,
+      "topic": "Scenario — ANN and TLU",
+      "explanation": "z=2−1+0+0=1, so the output is 1."
+    },
+    {
+      "id": "q106",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative I] A TLU with Heaviside has weights w=[2,-1,0,3] and inputs x=[1,1,5,0]. What is its output?",
+      "choices": [
+        "5",
+        "0",
+        "1",
+        "−1"
+      ],
+      "answer": 2,
+      "topic": "Scenario — ANN and TLU",
+      "explanation": "The weighted sum is 1."
+    },
+    {
+      "id": "q107",
+      "type": "mcq",
+      "prompt": "A TLU calculates a weighted sum of −6 and uses Heaviside. What will it output?",
+      "choices": [
+        "−6",
+        "1",
+        "−1",
+        "0"
+      ],
+      "answer": 3,
+      "topic": "Scenario — ANN and TLU",
+      "explanation": "Heaviside returns 0 for negative values."
+    },
+    {
+      "id": "q108",
+      "type": "mcq",
+      "prompt": "A TLU calculates a weighted sum of −6 and uses sign. What will it output?",
+      "choices": [
+        "−1",
+        "0",
+        "1",
+        "6"
+      ],
+      "answer": 0,
+      "topic": "Scenario — ANN and TLU",
+      "explanation": "Sign returns −1 for negative values."
+    },
+    {
+      "id": "q109",
+      "type": "mcq",
+      "prompt": "A student changes a TLU from Heaviside to sign while its weighted sum is −3. What changes?",
+      "choices": [
+        "From 0 to −1",
+        "From 1 to 0",
+        "From −1 to 1",
+        "No change"
+      ],
+      "answer": 0,
+      "topic": "Scenario — ANN and TLU",
+      "explanation": "Heaviside returns 0, while sign returns −1."
+    },
+    {
+      "id": "q110",
+      "type": "mcq",
+      "prompt": "A TLU calculates z=0 and uses Heaviside. What is its prediction?",
+      "choices": [
+        "−1",
+        "Undefined",
+        "0",
+        "1"
+      ],
+      "answer": 3,
+      "topic": "Scenario — ANN and TLU",
+      "explanation": "Heaviside includes zero on the nonnegative side."
+    },
+    {
+      "id": "q111",
+      "type": "mcq",
+      "prompt": "A layer contains 5 artificial neurons. How many bias values should it have?",
+      "choices": [
+        "1",
+        "5",
+        "10",
+        "25"
+      ],
+      "answer": 1,
+      "topic": "Scenario — Architecture and Matrix Representation",
+      "explanation": "Each neuron has one bias value."
+    },
+    {
+      "id": "q112",
+      "type": "mcq",
+      "prompt": "A student connects every input feature to every TLU. What type of layer is created?",
+      "choices": [
+        "Sparse layer",
+        "Input-only layer",
+        "Fully connected layer",
+        "Empty layer"
+      ],
+      "answer": 2,
+      "topic": "Scenario — Architecture and Matrix Representation",
+      "explanation": "Every neuron receives all features."
+    },
+    {
+      "id": "q113",
+      "type": "mcq",
+      "prompt": "A layer receives 4 features and contains 6 TLUs. What is the shape of W?",
+      "choices": [
+        "4 × 6",
+        "6 × 4",
+        "6 × 6",
+        "4 × 4"
+      ],
+      "answer": 0,
+      "topic": "Scenario — Architecture and Matrix Representation",
+      "explanation": "Four inputs connect to six neurons."
+    },
+    {
+      "id": "q114",
+      "type": "mcq",
+      "prompt": "A network receives 7 input features and has 3 artificial neurons. What is the shape of W?",
+      "choices": [
+        "3 × 7",
+        "7 × 7",
+        "3 × 3",
+        "7 × 3"
+      ],
+      "answer": 3,
+      "topic": "Scenario — Architecture and Matrix Representation",
+      "explanation": "The matrix contains 7 rows and 3 columns."
+    },
+    {
+      "id": "q115",
+      "type": "mcq",
+      "prompt": "A student wants to adjust a neuron's threshold without changing inputs. Which parameter can help?",
+      "choices": [
+        "Dataset size",
+        "Bias",
+        "Number of epochs",
+        "Input label"
+      ],
+      "answer": 1,
+      "topic": "Scenario — Architecture and Matrix Representation",
+      "explanation": "Bias shifts the neuron's weighted sum."
+    },
+    {
+      "id": "q116",
+      "type": "mcq",
+      "prompt": "An input neuron receives 5. What does it pass to the next layer?",
+      "choices": [
+        "0",
+        "1",
+        "5",
+        "−5"
+      ],
+      "answer": 2,
+      "topic": "Scenario — Architecture and Matrix Representation",
+      "explanation": "Input neurons pass values forward."
+    },
+    {
+      "id": "q117",
+      "type": "mcq",
+      "prompt": "A layer has three features and two TLUs. One TLU receives all features, the other only one. Is this fully connected?",
+      "choices": [
+        "Yes, because one receives all features",
+        "Yes, because there are two TLUs",
+        "No, because there are three features",
+        "No, because every TLU must receive all features"
+      ],
+      "answer": 3,
+      "topic": "Scenario — Architecture and Matrix Representation",
+      "explanation": "Every neuron must connect to all previous-layer neurons."
+    },
+    {
+      "id": "q118",
+      "type": "mcq",
+      "prompt": "A student calculates XW+b. What must be applied next to calculate layer output?",
+      "choices": [
+        "Activation function",
+        "Data collection",
+        "Weight initialization",
+        "Dataset splitting"
+      ],
+      "answer": 0,
+      "topic": "Scenario — Architecture and Matrix Representation",
+      "explanation": "Activation is applied to the weighted result."
+    },
+    {
+      "id": "q119",
+      "type": "mcq",
+      "prompt": "A Perceptron predicts 0 but the correct answer is 1. Which action helps?",
+      "choices": [
+        "Delete active inputs",
+        "Decrease active weights",
+        "Increase active weights",
+        "Remove output neuron"
+      ],
+      "answer": 2,
+      "topic": "Scenario — Perceptron Training",
+      "explanation": "Increasing active weights raises the weighted sum."
+    },
+    {
+      "id": "q120",
+      "type": "mcq",
+      "prompt": "A Perceptron predicts 1 but the correct answer is 0. What should training do?",
+      "choices": [
+        "Increase active weights",
+        "Decrease active weights",
+        "Increase all input values",
+        "Remove the example"
+      ],
+      "answer": 1,
+      "topic": "Scenario — Perceptron Training",
+      "explanation": "Decreasing active weights lowers the weighted sum."
+    },
+    {
+      "id": "q121",
+      "type": "mcq",
+      "prompt": "A Perceptron correctly classifies an example. What happens to its weights?",
+      "choices": [
+        "They double",
+        "They decrease",
+        "They increase",
+        "They remain unchanged"
+      ],
+      "answer": 3,
+      "topic": "Scenario — Perceptron Training",
+      "explanation": "There is no prediction error."
+    },
+    {
+      "id": "q122",
+      "type": "mcq",
+      "prompt": "A Perceptron receives an input of zero. How does it affect its weight update?",
+      "choices": [
+        "It produces no weight change",
+        "It always increases the weight",
+        "It always decreases the weight",
+        "It doubles the weight"
+      ],
+      "answer": 0,
+      "topic": "Scenario — Perceptron Training",
+      "explanation": "The learning rule multiplies the update by the input."
+    },
+    {
+      "id": "q123",
+      "type": "mcq",
+      "prompt": "A model predicts 0 while the target is 1. What is y−ŷ?",
+      "choices": [
+        "−1",
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": 1,
+      "topic": "Scenario — Perceptron Training",
+      "explanation": "1−0=1."
+    },
+    {
+      "id": "q124",
+      "type": "mcq",
+      "prompt": "A model predicts 1 while the target is 0. What is y−ŷ?",
+      "choices": [
+        "1",
+        "0",
+        "−1",
+        "2"
+      ],
+      "answer": 2,
+      "topic": "Scenario — Perceptron Training",
+      "explanation": "0−1=−1."
+    },
+    {
+      "id": "q125",
+      "type": "mcq",
+      "prompt": "A student wants to control the size of the Perceptron weight update. What should be adjusted?",
+      "choices": [
+        "Bias output",
+        "Input label",
+        "Number of neurons only",
+        "Learning rate"
+      ],
+      "answer": 3,
+      "topic": "Scenario — Perceptron Training",
+      "explanation": "The learning rate controls update size."
+    },
+    {
+      "id": "q126",
+      "type": "mcq",
+      "prompt": "A Perceptron repeatedly changes weights because classes cannot be separated by a straight line. What is the cause?",
+      "choices": [
+        "Data is not linearly separable",
+        "All predictions are correct",
+        "Bias always outputs 1",
+        "Step function is missing"
+      ],
+      "answer": 0,
+      "topic": "Scenario — Perceptron Training",
+      "explanation": "A single Perceptron uses a linear decision boundary."
+    },
+    {
+      "id": "q127",
+      "type": "mcq",
+      "prompt": "A student wants to solve a classification problem that a single Perceptron cannot separate linearly. What architecture should be considered?",
+      "choices": [
+        "Input layer only",
+        "Multilayer Perceptron",
+        "Bias neuron only",
+        "Single input neuron"
+      ],
+      "answer": 1,
+      "topic": "Scenario — MLP and Network Architecture",
+      "explanation": "MLPs can learn more complex boundaries."
+    },
+    {
+      "id": "q128",
+      "type": "mcq",
+      "prompt": "A network sends information from input towards output. What type is this?",
+      "choices": [
+        "Backward-only network",
+        "Random network",
+        "Feedforward Neural Network",
+        "Database network"
+      ],
+      "answer": 2,
+      "topic": "Scenario — MLP and Network Architecture",
+      "explanation": "Feedforward networks pass information forward."
+    },
+    {
+      "id": "q129",
+      "type": "mcq",
+      "prompt": "A network has 3 hidden layers. Which is the lowest hidden layer?",
+      "choices": [
+        "Layer closest to output",
+        "Middle hidden layer",
+        "Output layer",
+        "Layer closest to input"
+      ],
+      "answer": 3,
+      "topic": "Scenario — MLP and Network Architecture",
+      "explanation": "Lower layers are nearest input."
+    },
+    {
+      "id": "q130",
+      "type": "mcq",
+      "prompt": "A network has several hidden layers. Which is the upper layer?",
+      "choices": [
+        "Layer closest to output",
+        "Layer closest to input",
+        "Input layer",
+        "Bias neuron"
+      ],
+      "answer": 0,
+      "topic": "Scenario — MLP and Network Architecture",
+      "explanation": "Upper layers are nearer output."
+    },
+    {
+      "id": "q131",
+      "type": "mcq",
+      "prompt": "A neural network has an input layer, four hidden layers and an output layer. Which term describes it?",
+      "choices": [
+        "Simple Perceptron only",
+        "Multilayer Perceptron",
+        "Input-only model",
+        "Threshold function"
+      ],
+      "answer": 1,
+      "topic": "Scenario — MLP and Network Architecture",
+      "explanation": "It contains multiple layers of artificial neurons."
+    },
+    {
+      "id": "q132",
+      "type": "mcq",
+      "prompt": "A student wants to identify the layer that receives raw feature values and passes them forward without activation. Which layer is it?",
+      "choices": [
+        "Output layer",
+        "Hidden layer",
+        "Input layer",
+        "Last hidden layer"
+      ],
+      "answer": 2,
+      "topic": "Scenario — MLP and Network Architecture",
+      "explanation": "The input layer passes features forward."
+    },
+    {
+      "id": "q133",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative III] A company develops an MLP to classify emails as spam or not spam. Which training sequence is correct?",
+      "choices": [
+        "Random initialization → Prediction → Stop training",
+        "Forward pass → Calculate error → Backward pass → Update parameters",
+        "Update parameters → Prediction → Remove hidden layers",
+        "Backward pass → Prediction → Forward pass"
+      ],
+      "answer": 1,
+      "topic": "Scenario — Backpropagation",
+      "explanation": "Training follows these four stages."
+    },
+    {
+      "id": "q134",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative III] A house-price network predicts incorrectly. Which process identifies how to adjust parameters?",
+      "choices": [
+        "Backpropagation",
+        "Data collection",
+        "Random initialization",
+        "Input encoding"
+      ],
+      "answer": 0,
+      "topic": "Scenario — Backpropagation",
+      "explanation": "Backpropagation calculates parameter contributions to error."
+    },
+    {
+      "id": "q135",
+      "type": "mcq",
+      "prompt": "A network calculates a prediction from input features. Which stage is taking place?",
+      "choices": [
+        "Backward pass",
+        "Parameter update",
+        "Forward pass",
+        "Convergence"
+      ],
+      "answer": 2,
+      "topic": "Scenario — Backpropagation",
+      "explanation": "The forward pass produces predictions."
+    },
+    {
+      "id": "q136",
+      "type": "mcq",
+      "prompt": "A network has calculated error and now determines how much each weight contributed. Which stage is this?",
+      "choices": [
+        "Forward pass",
+        "Input collection",
+        "Random initialization",
+        "Backward pass"
+      ],
+      "answer": 3,
+      "topic": "Scenario — Backpropagation",
+      "explanation": "Gradients are calculated during the backward pass."
+    },
+    {
+      "id": "q137",
+      "type": "mcq",
+      "prompt": "A network calculates gradients for every parameter in a mini-batch. How many passes are needed?",
+      "choices": [
+        "One forward and one backward pass",
+        "One pass for each weight",
+        "One pass for each neuron",
+        "One backward pass only"
+      ],
+      "answer": 0,
+      "topic": "Scenario — Backpropagation",
+      "explanation": "Backpropagation calculates all parameter gradients efficiently."
+    },
+    {
+      "id": "q138",
+      "type": "mcq",
+      "prompt": "Which mathematical rule connects a first hidden-layer weight to final error?",
+      "choices": [
+        "Product rule",
+        "Chain rule",
+        "Quotient rule",
+        "L'Hôpital's rule"
+      ],
+      "answer": 1,
+      "topic": "Scenario — Backpropagation",
+      "explanation": "The chain rule connects derivatives through layers."
+    },
+    {
+      "id": "q139",
+      "type": "mcq",
+      "prompt": "A network completes the backward pass. What should happen next?",
+      "choices": [
+        "Delete training data",
+        "Remove hidden layers",
+        "Update parameters",
+        "Reset predictions"
+      ],
+      "answer": 2,
+      "topic": "Scenario — Backpropagation",
+      "explanation": "Gradient descent updates weights and biases."
+    },
+    {
+      "id": "q140",
+      "type": "mcq",
+      "prompt": "A network finishes one complete pass through the entire training set. What has it completed?",
+      "choices": [
+        "One neuron",
+        "One weight",
+        "One activation",
+        "One epoch"
+      ],
+      "answer": 3,
+      "topic": "Scenario — Backpropagation",
+      "explanation": "An epoch covers the entire training set."
+    },
+    {
+      "id": "q141",
+      "type": "mcq",
+      "prompt": "A network's loss decreases very slowly over thousands of iterations. Which learning-rate problem is most likely?",
+      "choices": [
+        "Learning rate too small",
+        "Learning rate too large",
+        "Learning rate is always zero",
+        "Learning rate is unnecessary"
+      ],
+      "answer": 0,
+      "topic": "Scenario — Gradient Descent and Learning Rate",
+      "explanation": "Small steps make convergence slow."
+    },
+    {
+      "id": "q142",
+      "type": "mcq",
+      "prompt": "Gradient descent repeatedly jumps across the minimum. What is the likely cause?",
+      "choices": [
+        "Learning rate too small",
+        "Learning rate too large",
+        "Input layer too small",
+        "Dataset contains labels"
+      ],
+      "answer": 1,
+      "topic": "Scenario — Gradient Descent and Learning Rate",
+      "explanation": "Large updates can overshoot the minimum."
+    },
+    {
+      "id": "q143",
+      "type": "mcq",
+      "prompt": "A student increases the learning rate extremely high. What may happen?",
+      "choices": [
+        "Guaranteed faster convergence",
+        "Guaranteed global minimum",
+        "Divergence",
+        "All gradients become zero"
+      ],
+      "answer": 2,
+      "topic": "Scenario — Gradient Descent and Learning Rate",
+      "explanation": "Very large updates can increase cost."
+    },
+    {
+      "id": "q144",
+      "type": "mcq",
+      "prompt": "A network reaches a flat region where cost changes very little. What is it called?",
+      "choices": [
+        "Maximum",
+        "Gradient",
+        "Weight",
+        "Plateau"
+      ],
+      "answer": 3,
+      "topic": "Scenario — Gradient Descent and Learning Rate",
+      "explanation": "Plateaus are relatively flat regions."
+    },
+    {
+      "id": "q145",
+      "type": "mcq",
+      "prompt": "A cost function contains narrow steep regions that make optimization difficult. What are they called?",
+      "choices": [
+        "Ridges",
+        "Biases",
+        "Epochs",
+        "Features"
+      ],
+      "answer": 0,
+      "topic": "Scenario — Gradient Descent and Learning Rate",
+      "explanation": "Ridges can make convergence difficult."
+    },
+    {
+      "id": "q146",
+      "type": "mcq",
+      "prompt": "A network reaches a minimum lower than nearby points but not the lowest possible cost. What is this?",
+      "choices": [
+        "Global minimum",
+        "Local minimum",
+        "Maximum",
+        "Learning rate"
+      ],
+      "answer": 1,
+      "topic": "Scenario — Gradient Descent and Learning Rate",
+      "explanation": "A local minimum may be higher than the global minimum."
+    },
+    {
+      "id": "q147",
+      "type": "mcq",
+      "prompt": "A student trains longer and the network eventually moves beyond a plateau. What does this demonstrate?",
+      "choices": [
+        "Longer training always guarantees global minimum",
+        "Plateaus always stop training permanently",
+        "Longer training can sometimes improve optimization",
+        "Learning rates are unnecessary"
+      ],
+      "answer": 2,
+      "topic": "Scenario — Gradient Descent and Learning Rate",
+      "explanation": "More training can sometimes overcome difficult regions."
+    },
+    {
+      "id": "q148",
+      "type": "mcq",
+      "prompt": "A network uses gradient descent to reduce cost. Which direction should the update move?",
+      "choices": [
+        "Towards higher cost",
+        "Randomly",
+        "Towards larger weights only",
+        "Opposite the gradient"
+      ],
+      "answer": 3,
+      "topic": "Scenario — Gradient Descent and Learning Rate",
+      "explanation": "Gradient descent moves opposite the gradient."
+    },
+    {
+      "id": "q149",
+      "type": "mcq",
+      "prompt": "Cost increases after a parameter update. What may be the reason?",
+      "choices": [
+        "The update overshot the minimum",
+        "Network reached global minimum",
+        "Learning rate is necessarily too small",
+        "Dataset has too many epochs"
+      ],
+      "answer": 0,
+      "topic": "Scenario — Gradient Descent and Learning Rate",
+      "explanation": "Overshooting can increase cost."
+    },
+    {
+      "id": "q150",
+      "type": "mcq",
+      "prompt": "A network struggles to converge because its cost function contains ridges and plateaus. What is the best explanation?",
+      "choices": [
+        "Input layer cannot receive values",
+        "Cost surface contains difficult optimization regions",
+        "Output layer has no predictions",
+        "Weights cannot change"
+      ],
+      "answer": 1,
+      "topic": "Scenario — Gradient Descent and Learning Rate",
+      "explanation": "Irregular cost regions can slow convergence."
+    },
+    {
+      "id": "q151",
+      "type": "mcq",
+      "prompt": "[Past Exam – Formative IV] A developer needs outputs strictly between 0 and 1. Which activation is suitable?",
+      "choices": [
+        "Hyperbolic tangent",
+        "ReLU",
+        "All three activation functions",
+        "Sigmoid"
+      ],
+      "answer": 3,
+      "topic": "Scenario — Activation Functions",
+      "explanation": "Sigmoid produces values in (0,1)."
+    },
+    {
+      "id": "q152",
+      "type": "mcq",
+      "prompt": "[Past Exam – Summative II] A developer wants positive and negative outputs between −1 and 1. Which function should be selected?",
+      "choices": [
+        "Sigmoid",
+        "ReLU",
+        "tanh",
+        "None"
+      ],
+      "answer": 2,
+      "topic": "Scenario — Activation Functions",
+      "explanation": "Tanh produces positive and negative values."
+    },
+    {
+      "id": "q153",
+      "type": "mcq",
+      "prompt": "A neuron receives z=0 and uses sigmoid. What is its output?",
+      "choices": [
+        "0.5",
+        "0",
+        "1",
+        "−1"
+      ],
+      "answer": 0,
+      "topic": "Scenario — Activation Functions",
+      "explanation": "Sigmoid(0)=0.5."
+    },
+    {
+      "id": "q154",
+      "type": "mcq",
+      "prompt": "A neuron receives z=−5 and uses ReLU. What is its output?",
+      "choices": [
+        "−5",
+        "5",
+        "1",
+        "0"
+      ],
+      "answer": 3,
+      "topic": "Scenario — Activation Functions",
+      "explanation": "ReLU returns zero for negative inputs."
+    },
+    {
+      "id": "q155",
+      "type": "mcq",
+      "prompt": "A neuron receives z=8 and uses ReLU. What is its output?",
+      "choices": [
+        "0",
+        "8",
+        "1",
+        "0.8"
+      ],
+      "answer": 1,
+      "topic": "Scenario — Activation Functions",
+      "explanation": "ReLU returns positive input unchanged."
+    },
+    {
+      "id": "q156",
+      "type": "mcq",
+      "prompt": "A neuron receives z=0 and uses tanh. What is its output?",
+      "choices": [
+        "1",
+        "−1",
+        "0",
+        "0.5"
+      ],
+      "answer": 2,
+      "topic": "Scenario — Activation Functions",
+      "explanation": "Tanh(0)=0."
+    },
+    {
+      "id": "q157",
+      "type": "mcq",
+      "prompt": "A student needs an activation with no fixed upper limit. Which should be selected?",
+      "choices": [
+        "ReLU",
+        "Sigmoid",
+        "Tanh",
+        "Heaviside"
+      ],
+      "answer": 0,
+      "topic": "Scenario — Activation Functions",
+      "explanation": "Positive ReLU outputs can increase without a fixed limit."
+    },
+    {
+      "id": "q158",
+      "type": "mcq",
+      "prompt": "A ReLU neuron always produces zero during training and stops learning. What problem may have occurred?",
+      "choices": [
+        "Global minimum",
+        "Vanishing dataset",
+        "Positive saturation",
+        "Dying ReLU"
+      ],
+      "answer": 3,
+      "topic": "Scenario — Activation Functions",
+      "explanation": "A ReLU neuron can become inactive."
+    },
+    {
+      "id": "q159",
+      "type": "mcq",
+      "prompt": "A student observes an S-shaped activation graph with only positive outputs. Which function is it?",
+      "choices": [
+        "ReLU",
+        "Sigmoid",
+        "Tanh",
+        "Heaviside"
+      ],
+      "answer": 1,
+      "topic": "Scenario — Activation Functions",
+      "explanation": "Sigmoid is S-shaped with outputs between 0 and 1."
+    },
+    {
+      "id": "q160",
+      "type": "mcq",
+      "prompt": "A student observes an S-shaped activation centered around zero. Which function is it?",
+      "choices": [
+        "Sigmoid",
+        "ReLU",
+        "Tanh",
+        "Heaviside"
+      ],
+      "answer": 2,
+      "topic": "Scenario — Activation Functions",
+      "explanation": "Tanh is centered around zero."
+    },
+    {
+      "id": "q161",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative II] An ANN is a Machine Learning model inspired by networks of biological neurons.",
+      "answer": true,
+      "topic": "True/False — ANN and TLU",
+      "explanation": "ANNs are inspired by biological neural networks."
+    },
+    {
+      "id": "q162",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative II] The gaming industry helped ANNs become practical by driving mass production of powerful GPUs.",
+      "answer": true,
+      "topic": "True/False — ANN and TLU",
+      "explanation": "Gaming encouraged powerful GPU production."
+    },
+    {
+      "id": "q163",
+      "type": "tf",
+      "prompt": "Deep Learning is completely unrelated to Machine Learning.",
+      "answer": false,
+      "topic": "True/False — ANN and TLU",
+      "explanation": "Deep Learning is part of Machine Learning."
+    },
+    {
+      "id": "q164",
+      "type": "tf",
+      "prompt": "A TLU accepts numerical inputs with individual weights.",
+      "answer": true,
+      "topic": "True/False — ANN and TLU",
+      "explanation": "Each numerical input has a corresponding weight."
+    },
+    {
+      "id": "q165",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative II] The output of a TLU after applying a step function can be any real number.",
+      "answer": false,
+      "topic": "True/False — ANN and TLU",
+      "explanation": "Step functions produce specific discrete outputs."
+    },
+    {
+      "id": "q166",
+      "type": "tf",
+      "prompt": "A TLU calculates its weighted sum before applying the step function.",
+      "answer": true,
+      "topic": "True/False — ANN and TLU",
+      "explanation": "The weighted sum is calculated first."
+    },
+    {
+      "id": "q167",
+      "type": "tf",
+      "prompt": "Heaviside outputs 0 when z=0.",
+      "answer": false,
+      "topic": "True/False — ANN and TLU",
+      "explanation": "Under the convention used here, Heaviside outputs 1 at zero."
+    },
+    {
+      "id": "q168",
+      "type": "tf",
+      "prompt": "Heaviside outputs 0 when z<0.",
+      "answer": true,
+      "topic": "True/False — ANN and TLU",
+      "explanation": "Negative values produce 0."
+    },
+    {
+      "id": "q169",
+      "type": "tf",
+      "prompt": "The sign function produces −1 when its input is negative.",
+      "answer": true,
+      "topic": "True/False — ANN and TLU",
+      "explanation": "Negative inputs produce −1."
+    },
+    {
+      "id": "q170",
+      "type": "tf",
+      "prompt": "A TLU using Heaviside can output 5 directly after the step function.",
+      "answer": false,
+      "topic": "True/False — ANN and TLU",
+      "explanation": "Heaviside outputs either 0 or 1."
+    },
+    {
+      "id": "q171",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative II] A layer in which every neuron connects to all neurons in the previous layer is called dense.",
+      "answer": true,
+      "topic": "True/False — Architecture and Matrix Representation",
+      "explanation": "This defines a dense layer."
+    },
+    {
+      "id": "q172",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative II] For a layer of 5 artificial neurons, the bias vector contains 5 values.",
+      "answer": true,
+      "topic": "True/False — Architecture and Matrix Representation",
+      "explanation": "Each neuron has one bias value."
+    },
+    {
+      "id": "q173",
+      "type": "tf",
+      "prompt": "[Past Exam – Summative I] For a layer of 5 artificial neurons, the bias vector contains 5 values.",
+      "answer": true,
+      "topic": "True/False — Architecture and Matrix Representation",
+      "explanation": "The bias vector has one value per neuron."
+    },
+    {
+      "id": "q174",
+      "type": "tf",
+      "prompt": "A bias neuron always outputs 0.",
+      "answer": false,
+      "topic": "True/False — Architecture and Matrix Representation",
+      "explanation": "A bias neuron outputs 1."
+    },
+    {
+      "id": "q175",
+      "type": "tf",
+      "prompt": "Input neurons apply a weighted sum and activation function before passing values forward.",
+      "answer": false,
+      "topic": "True/False — Architecture and Matrix Representation",
+      "explanation": "Input neurons pass their values forward."
+    },
+    {
+      "id": "q176",
+      "type": "tf",
+      "prompt": "A layer with 4 input features and 3 neurons has a weight matrix of shape 4 × 3.",
+      "answer": true,
+      "topic": "True/False — Architecture and Matrix Representation",
+      "explanation": "In this notation there are four input rows and three neuron columns."
+    },
+    {
+      "id": "q177",
+      "type": "tf",
+      "prompt": "A dense layer requires every neuron to receive all features from the previous layer.",
+      "answer": true,
+      "topic": "True/False — Architecture and Matrix Representation",
+      "explanation": "Dense layers are fully connected."
+    },
+    {
+      "id": "q178",
+      "type": "tf",
+      "prompt": "h=φ(XW+b) applies activation before calculating the weighted sum.",
+      "answer": false,
+      "topic": "True/False — Architecture and Matrix Representation",
+      "explanation": "Weighted inputs and bias are calculated first."
+    },
+    {
+      "id": "q179",
+      "type": "tf",
+      "prompt": "A layer with 10 neurons requires 10 bias values.",
+      "answer": true,
+      "topic": "True/False — Architecture and Matrix Representation",
+      "explanation": "There is one bias value per neuron."
+    },
+    {
+      "id": "q180",
+      "type": "tf",
+      "prompt": "A simple Perceptron can always separate non-linearly separable data.",
+      "answer": false,
+      "topic": "True/False — Architecture and Matrix Representation",
+      "explanation": "A simple Perceptron uses a linear decision boundary."
+    },
+    {
+      "id": "q181",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative II] If a Perceptron's prediction is correct, its weights are left unchanged.",
+      "answer": true,
+      "topic": "True/False — Perceptron Training",
+      "explanation": "Correct predictions produce no update."
+    },
+    {
+      "id": "q182",
+      "type": "tf",
+      "prompt": "When a Perceptron predicts 0 instead of 1, decreasing active weights is correct.",
+      "answer": false,
+      "topic": "True/False — Perceptron Training",
+      "explanation": "For binary active inputs, weights should increase."
+    },
+    {
+      "id": "q183",
+      "type": "tf",
+      "prompt": "When a Perceptron predicts 1 instead of 0, active weights should decrease.",
+      "answer": true,
+      "topic": "True/False — Perceptron Training",
+      "explanation": "Decreasing active weights lowers the weighted sum."
+    },
+    {
+      "id": "q184",
+      "type": "tf",
+      "prompt": "An input equal to zero produces a weight update from that input.",
+      "answer": false,
+      "topic": "True/False — Perceptron Training",
+      "explanation": "Zero input produces zero update."
+    },
+    {
+      "id": "q185",
+      "type": "tf",
+      "prompt": "The Perceptron convergence theorem guarantees convergence for linearly separable training data.",
+      "answer": true,
+      "topic": "True/False — Perceptron Training",
+      "explanation": "Linear separability is the key condition under the theorem."
+    },
+    {
+      "id": "q186",
+      "type": "tf",
+      "prompt": "A Perceptron may fail to converge when training classes are not linearly separable.",
+      "answer": true,
+      "topic": "True/False — Perceptron Training",
+      "explanation": "No suitable linear boundary may exist."
+    },
+    {
+      "id": "q187",
+      "type": "tf",
+      "prompt": "Adding hidden layers can help solve more complex classification problems.",
+      "answer": true,
+      "topic": "True/False — Perceptron Training",
+      "explanation": "Hidden layers with nonlinear activations support nonlinear boundaries."
+    },
+    {
+      "id": "q188",
+      "type": "tf",
+      "prompt": "A feedforward network passes prediction signals from output to input.",
+      "answer": false,
+      "topic": "True/False — Perceptron Training",
+      "explanation": "Information moves from input towards output."
+    },
+    {
+      "id": "q189",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative III] Allowing a network to train longer can sometimes help it move beyond a plateau and reach a better minimum.",
+      "answer": true,
+      "topic": "True/False — Perceptron Training",
+      "explanation": "Additional training can sometimes improve optimization."
+    },
+    {
+      "id": "q190",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative III] A network may struggle to converge when its cost function contains ridges and plateaus.",
+      "answer": true,
+      "topic": "True/False — Perceptron Training",
+      "explanation": "These regions can make optimization difficult."
+    },
+    {
+      "id": "q191",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative III] Increasing the learning rate indefinitely always makes Gradient Descent converge faster.",
+      "answer": false,
+      "topic": "True/False — Backpropagation and Gradient Descent",
+      "explanation": "Very large learning rates can cause divergence."
+    },
+    {
+      "id": "q192",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative III] Reaching a local minimum always means the lowest possible cost has been found.",
+      "answer": false,
+      "topic": "True/False — Backpropagation and Gradient Descent",
+      "explanation": "A local minimum may be higher than the global minimum."
+    },
+    {
+      "id": "q193",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative III] If the learning rate is too large, the algorithm may jump across the minimum towards higher cost.",
+      "answer": true,
+      "topic": "True/False — Backpropagation and Gradient Descent",
+      "explanation": "Large updates can overshoot the minimum."
+    },
+    {
+      "id": "q194",
+      "type": "tf",
+      "prompt": "[Past Exam – Summative II] When an MLP is trained, its connection weights and bias terms change.",
+      "answer": true,
+      "topic": "True/False — Backpropagation and Gradient Descent",
+      "explanation": "Training updates weights and biases."
+    },
+    {
+      "id": "q195",
+      "type": "tf",
+      "prompt": "[Past Exam – Summative II] In an MLP, every layer including the output layer has a bias neuron connecting to the layer after it.",
+      "answer": false,
+      "topic": "True/False — Backpropagation and Gradient Descent",
+      "explanation": "The output layer has no following layer."
+    },
+    {
+      "id": "q196",
+      "type": "tf",
+      "prompt": "[Past Exam – Summative II] An epoch is one pass of a single mini-batch through the MLP.",
+      "answer": false,
+      "topic": "True/False — Backpropagation and Gradient Descent",
+      "explanation": "An epoch covers the entire training set."
+    },
+    {
+      "id": "q197",
+      "type": "tf",
+      "prompt": "Backpropagation uses the chain rule to calculate gradients.",
+      "answer": true,
+      "topic": "True/False — Backpropagation and Gradient Descent",
+      "explanation": "The chain rule connects derivatives through layers."
+    },
+    {
+      "id": "q198",
+      "type": "tf",
+      "prompt": "Gradient Descent aims to increase the cost function.",
+      "answer": false,
+      "topic": "True/False — Backpropagation and Gradient Descent",
+      "explanation": "Gradient Descent aims to reduce cost."
+    },
+    {
+      "id": "q199",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative IV] Unlike sigmoid and tanh, ReLU has no fixed upper output limit.",
+      "answer": true,
+      "topic": "True/False — Backpropagation and Gradient Descent",
+      "explanation": "Positive ReLU outputs can increase indefinitely."
+    },
+    {
+      "id": "q200",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative IV] If a network uses ReLU, it is impossible for any neurons to die during training.",
+      "answer": false,
+      "topic": "True/False — Backpropagation and Gradient Descent",
+      "explanation": "The dying ReLU problem can occur."
+    },
+    {
+      "id": "q201",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative IV] If a ReLU neuron receives positive input, its output equals its input.",
+      "answer": true,
+      "topic": "True/False — Activation Functions",
+      "explanation": "ReLU returns positive inputs unchanged."
+    },
+    {
+      "id": "q202",
+      "type": "tf",
+      "prompt": "[Past Exam – Formative IV] Sigmoid and tanh both have S-shaped graphs.",
+      "answer": true,
+      "topic": "True/False — Activation Functions",
+      "explanation": "Both functions have S-shaped curves."
+    },
+    {
+      "id": "q203",
+      "type": "tf",
+      "prompt": "[Past Exam – Summative II] ReLU can produce negative outputs when it receives negative input.",
+      "answer": false,
+      "topic": "True/False — Activation Functions",
+      "explanation": "ReLU returns zero for negative inputs."
+    },
+    {
+      "id": "q204",
+      "type": "tf",
+      "prompt": "[Past Exam – Summative II] Unlike sigmoid and tanh, ReLU has no fixed upper output limit.",
+      "answer": true,
+      "topic": "True/False — Activation Functions",
+      "explanation": "ReLU is unbounded above."
+    },
+    {
+      "id": "q205",
+      "type": "tf",
+      "prompt": "Sigmoid produces values strictly between 0 and 1.",
+      "answer": true,
+      "topic": "True/False — Activation Functions",
+      "explanation": "Its mathematical output range is (0,1)."
+    },
+    {
+      "id": "q206",
+      "type": "tf",
+      "prompt": "Tanh can produce negative values.",
+      "answer": true,
+      "topic": "True/False — Activation Functions",
+      "explanation": "Its output range is (−1,1)."
+    },
+    {
+      "id": "q207",
+      "type": "tf",
+      "prompt": "ReLU produces 0 when its input is 0.",
+      "answer": true,
+      "topic": "True/False — Activation Functions",
+      "explanation": "ReLU(0)=0."
+    },
+    {
+      "id": "q208",
+      "type": "tf",
+      "prompt": "Sigmoid produces 0.5 when its input is 0.",
+      "answer": true,
+      "topic": "True/False — Activation Functions",
+      "explanation": "Sigmoid(0)=0.5."
+    },
+    {
+      "id": "q209",
+      "type": "tf",
+      "prompt": "Tanh is centered around zero.",
+      "answer": true,
+      "topic": "True/False — Activation Functions",
+      "explanation": "Its output range is symmetric around zero."
+    },
+    {
+      "id": "q210",
+      "type": "tf",
+      "prompt": "ReLU has an S-shaped graph.",
+      "answer": false,
+      "topic": "True/False — Activation Functions",
+      "explanation": "ReLU is flat for negative inputs and linear for positive inputs."
+    },
+    {
+      "id": "c1",
+      "type": "code",
+      "prompt": "[Past Exam – Formative II] Write a line of code that initializes a Perceptron classifier.",
+      "modelAnswer": "perceptron = Perceptron()",
+      "topic": "Coding — Perceptron",
+      "explanation": "Creates a Perceptron classifier."
+    },
+    {
+      "id": "c2",
+      "type": "code",
+      "prompt": "[Past Exam – Summative I] Initialize a Perceptron classifier using the variable per.",
+      "modelAnswer": "per = Perceptron()",
+      "topic": "Coding — Perceptron",
+      "explanation": "Initializes the classifier."
+    },
+    {
+      "id": "c3",
+      "type": "code",
+      "prompt": "[Past Exam – Formative II] Train a Perceptron classifier using X and y.",
+      "modelAnswer": "perceptron.fit(X, y)",
+      "topic": "Coding — Perceptron",
+      "explanation": "fit() trains the classifier."
+    },
+    {
+      "id": "c4",
+      "type": "code",
+      "prompt": "[Past Exam – Summative I] Train a Perceptron classifier named per.",
+      "modelAnswer": "per.fit(X, y)",
+      "topic": "Coding — Perceptron",
+      "explanation": "The classifier learns from features and targets."
+    },
+    {
+      "id": "c5",
+      "type": "code",
+      "prompt": "[Past Exam – Formative II] Use a trained Perceptron to predict one unseen example with three features.",
+      "modelAnswer": "y_predict = perceptron.predict([[0.1, 0.2, 0.3]])",
+      "topic": "Coding — Perceptron",
+      "explanation": "predict() returns the class of the unseen example."
+    },
+    {
+      "id": "c6",
+      "type": "code",
+      "prompt": "[Past Exam – Summative I] Use a trained Perceptron named per to predict one unseen example with three features.",
+      "modelAnswer": "y_predict = per.predict([[0.1, 0.2, 0.3]])",
+      "topic": "Coding — Perceptron",
+      "explanation": "The input contains one example with three features."
+    },
+    {
+      "id": "c7",
+      "type": "code",
+      "prompt": "Calculate the weighted sum for x=[2,3] and w=[2,1].",
+      "modelAnswer": "z = 2*2 + 3*1",
+      "topic": "Coding — Activations and Weighted Sum",
+      "explanation": "The weighted sum is 7."
+    },
+    {
+      "id": "c8",
+      "type": "code",
+      "prompt": "Write a Python function applying Heaviside to z.",
+      "modelAnswer": "def heaviside(z):\n    return 1 if z >= 0 else 0",
+      "topic": "Coding — Activations and Weighted Sum",
+      "explanation": "Returns 1 for non-negative values and 0 otherwise."
+    },
+    {
+      "id": "c9",
+      "type": "code",
+      "prompt": "Write a Python function applying ReLU to z.",
+      "modelAnswer": "def relu(z):\n    return max(0, z)",
+      "topic": "Coding — Activations and Weighted Sum",
+      "explanation": "Returns zero or the positive input."
+    },
+    {
+      "id": "c10",
+      "type": "code",
+      "prompt": "Write a Python function applying sigmoid to z, using NumPy as np.",
+      "modelAnswer": "def sigmoid(z):\n    return 1 / (1 + np.exp(-z))",
+      "topic": "Coding — Activations and Weighted Sum",
+      "explanation": "Calculates sigmoid using NumPy."
+    }
+  ]
+}
