@@ -2755,38 +2755,6 @@
       "topic": "Past Exam Questions",
       "explanation": "The input contains one example with three features.",
       "originalTopic": "Coding — Perceptron"
-    },
-    {
-      "id": "c7",
-      "type": "code",
-      "prompt": "Calculate the weighted sum for x=[2,3] and w=[2,1].",
-      "modelAnswer": "z = 2*2 + 3*1",
-      "topic": "Coding — Activations and Weighted Sum",
-      "explanation": "The weighted sum is 7."
-    },
-    {
-      "id": "c8",
-      "type": "code",
-      "prompt": "Write a Python function applying Heaviside to z.",
-      "modelAnswer": "def heaviside(z):\n    return 1 if z >= 0 else 0",
-      "topic": "Coding — Activations and Weighted Sum",
-      "explanation": "Returns 1 for non-negative values and 0 otherwise."
-    },
-    {
-      "id": "c9",
-      "type": "code",
-      "prompt": "Write a Python function applying ReLU to z.",
-      "modelAnswer": "def relu(z):\n    return max(0, z)",
-      "topic": "Coding — Activations and Weighted Sum",
-      "explanation": "Returns zero or the positive input."
-    },
-    {
-      "id": "c10",
-      "type": "code",
-      "prompt": "Write a Python function applying sigmoid to z, using NumPy as np.",
-      "modelAnswer": "def sigmoid(z):\n    return 1 / (1 + np.exp(-z))",
-      "topic": "Coding — Activations and Weighted Sum",
-      "explanation": "Calculates sigmoid using NumPy."
     }
   ]
 }
