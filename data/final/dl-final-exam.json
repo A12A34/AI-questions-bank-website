@@ -13,8 +13,9 @@
         "A data collection technique"
       ],
       "answer": 1,
-      "topic": "Introduction to Deep Learning and ANN",
-      "explanation": "ANNs are inspired by biological neurons."
+      "topic": "Past Exam Questions",
+      "explanation": "ANNs are inspired by biological neurons.",
+      "originalTopic": "Introduction to Deep Learning and ANN"
     },
     {
       "id": "q2",
@@ -69,8 +70,9 @@
         "Printing industry"
       ],
       "answer": 1,
-      "topic": "Introduction to Deep Learning and ANN",
-      "explanation": "Gaming encouraged powerful GPU production."
+      "topic": "Past Exam Questions",
+      "explanation": "Gaming encouraged powerful GPU production.",
+      "originalTopic": "Introduction to Deep Learning and ANN"
     },
     {
       "id": "q6",
@@ -181,8 +183,9 @@
         "Uses numeric inputs, each with its own weight"
       ],
       "answer": 3,
-      "topic": "Artificial Neuron and TLU",
-      "explanation": "A TLU accepts numerical inputs with individual weights."
+      "topic": "Past Exam Questions",
+      "explanation": "A TLU accepts numerical inputs with individual weights.",
+      "originalTopic": "Artificial Neuron and TLU"
     },
     {
       "id": "q14",
@@ -223,8 +226,9 @@
         "Compare inputs then output largest"
       ],
       "answer": 1,
-      "topic": "Artificial Neuron and TLU",
-      "explanation": "The weighted sum comes before activation."
+      "topic": "Past Exam Questions",
+      "explanation": "The weighted sum comes before activation.",
+      "originalTopic": "Artificial Neuron and TLU"
     },
     {
       "id": "q17",
@@ -293,8 +297,9 @@
         "1"
       ],
       "answer": 3,
-      "topic": "Step Functions",
-      "explanation": "Heaviside outputs 1 when z≥0."
+      "topic": "Past Exam Questions",
+      "explanation": "Heaviside outputs 1 when z≥0.",
+      "originalTopic": "Step Functions"
     },
     {
       "id": "q22",
@@ -307,8 +312,9 @@
         "1"
       ],
       "answer": 1,
-      "topic": "Step Functions",
-      "explanation": "Negative values produce 0."
+      "topic": "Past Exam Questions",
+      "explanation": "Negative values produce 0.",
+      "originalTopic": "Step Functions"
     },
     {
       "id": "q23",
@@ -433,8 +439,9 @@
         "Outputs 0 at all times"
       ],
       "answer": 0,
-      "topic": "Perceptron Architecture",
-      "explanation": "A bias neuron always outputs 1."
+      "topic": "Past Exam Questions",
+      "explanation": "A bias neuron always outputs 1.",
+      "originalTopic": "Perceptron Architecture"
     },
     {
       "id": "q32",
@@ -447,8 +454,9 @@
         "Outputs whatever input it is fed"
       ],
       "answer": 1,
-      "topic": "Perceptron Architecture",
-      "explanation": "A bias neuron provides a constant input of 1."
+      "topic": "Past Exam Questions",
+      "explanation": "A bias neuron provides a constant input of 1.",
+      "originalTopic": "Perceptron Architecture"
     },
     {
       "id": "q33",
@@ -461,8 +469,9 @@
         "Each TLU receives exactly one feature"
       ],
       "answer": 2,
-      "topic": "Perceptron Architecture",
-      "explanation": "Every TLU receives all input features."
+      "topic": "Past Exam Questions",
+      "explanation": "Every TLU receives all input features.",
+      "originalTopic": "Perceptron Architecture"
     },
     {
       "id": "q34",
@@ -517,8 +526,9 @@
         "Input layer"
       ],
       "answer": 3,
-      "topic": "Perceptron Architecture",
-      "explanation": "The input layer passes values forward."
+      "topic": "Past Exam Questions",
+      "explanation": "The input layer passes values forward.",
+      "originalTopic": "Perceptron Architecture"
     },
     {
       "id": "q38",
@@ -573,8 +583,9 @@
         "4 × 3"
       ],
       "answer": 3,
-      "topic": "Matrix Representation",
-      "explanation": "Four inputs and three neurons require a 4 × 3 matrix."
+      "topic": "Past Exam Questions",
+      "explanation": "Four inputs and three neurons require a 4 × 3 matrix.",
+      "originalTopic": "Matrix Representation"
     },
     {
       "id": "q42",
@@ -713,8 +724,9 @@
         "Always decreased"
       ],
       "answer": 0,
-      "topic": "Perceptron Training and Learning Rule",
-      "explanation": "Correct predictions require no update."
+      "topic": "Past Exam Questions",
+      "explanation": "Correct predictions require no update.",
+      "originalTopic": "Perceptron Training and Learning Rule"
     },
     {
       "id": "q52",
@@ -727,8 +739,9 @@
         "Delete input neurons"
       ],
       "answer": 0,
-      "topic": "Perceptron Training and Learning Rule",
-      "explanation": "Increasing active weights raises the weighted sum."
+      "topic": "Past Exam Questions",
+      "explanation": "Increasing active weights raises the weighted sum.",
+      "originalTopic": "Perceptron Training and Learning Rule"
     },
     {
       "id": "q53",
@@ -741,8 +754,9 @@
         "Active weights increase"
       ],
       "answer": 3,
-      "topic": "Perceptron Training and Learning Rule",
-      "explanation": "Increasing active weights helps correct the prediction."
+      "topic": "Past Exam Questions",
+      "explanation": "Increasing active weights helps correct the prediction.",
+      "originalTopic": "Perceptron Training and Learning Rule"
     },
     {
       "id": "q54",
@@ -853,8 +867,9 @@
         "Data is not linearly separable"
       ],
       "answer": 3,
-      "topic": "Decision Boundary and Convergence",
-      "explanation": "A Perceptron may fail to converge on non-linearly separable data."
+      "topic": "Past Exam Questions",
+      "explanation": "A Perceptron may fail to converge on non-linearly separable data.",
+      "originalTopic": "Decision Boundary and Convergence"
     },
     {
       "id": "q62",
@@ -867,8 +882,9 @@
         "Data is not linearly separable"
       ],
       "answer": 3,
-      "topic": "Decision Boundary and Convergence",
-      "explanation": "The classes cannot be separated by a linear boundary."
+      "topic": "Past Exam Questions",
+      "explanation": "The classes cannot be separated by a linear boundary.",
+      "originalTopic": "Decision Boundary and Convergence"
     },
     {
       "id": "q63",
@@ -1105,8 +1121,9 @@
         "Layers closest to input"
       ],
       "answer": 3,
-      "topic": "MLP, FNN and DNN",
-      "explanation": "Lower layers are nearest input."
+      "topic": "Past Exam Questions",
+      "explanation": "Lower layers are nearest input.",
+      "originalTopic": "MLP, FNN and DNN"
     },
     {
       "id": "q80",
@@ -1119,8 +1136,9 @@
         "Remove bias terms"
       ],
       "answer": 1,
-      "topic": "MLP, FNN and DNN",
-      "explanation": "Hidden layers help solve nonlinear problems."
+      "topic": "Past Exam Questions",
+      "explanation": "Hidden layers help solve nonlinear problems.",
+      "originalTopic": "MLP, FNN and DNN"
     },
     {
       "id": "q81",
@@ -1133,8 +1151,9 @@
         "Forward pass"
       ],
       "answer": 3,
-      "topic": "Backpropagation and Training",
-      "explanation": "The forward pass produces predictions and their error."
+      "topic": "Past Exam Questions",
+      "explanation": "The forward pass produces predictions and their error.",
+      "originalTopic": "Backpropagation and Training"
     },
     {
       "id": "q82",
@@ -1147,8 +1166,9 @@
         "Backward pass → Prediction → Forward pass"
       ],
       "answer": 1,
-      "topic": "Backpropagation and Training",
-      "explanation": "Training follows these four stages."
+      "topic": "Past Exam Questions",
+      "explanation": "Training follows these four stages.",
+      "originalTopic": "Backpropagation and Training"
     },
     {
       "id": "q83",
@@ -1161,8 +1181,9 @@
         "Input encoding"
       ],
       "answer": 0,
-      "topic": "Backpropagation and Training",
-      "explanation": "Backpropagation calculates parameter contributions to error."
+      "topic": "Past Exam Questions",
+      "explanation": "Backpropagation calculates parameter contributions to error.",
+      "originalTopic": "Backpropagation and Training"
     },
     {
       "id": "q84",
@@ -1175,8 +1196,9 @@
         "How much each weight and bias contributed to error"
       ],
       "answer": 3,
-      "topic": "Backpropagation and Training",
-      "explanation": "The backward pass calculates gradients."
+      "topic": "Past Exam Questions",
+      "explanation": "The backward pass calculates gradients.",
+      "originalTopic": "Backpropagation and Training"
     },
     {
       "id": "q85",
@@ -1189,8 +1211,9 @@
         "One per layer"
       ],
       "answer": 2,
-      "topic": "Backpropagation and Training",
-      "explanation": "Backpropagation requires a forward and backward pass."
+      "topic": "Past Exam Questions",
+      "explanation": "Backpropagation requires a forward and backward pass.",
+      "originalTopic": "Backpropagation and Training"
     },
     {
       "id": "q86",
@@ -1203,8 +1226,9 @@
         "Quotient rule"
       ],
       "answer": 2,
-      "topic": "Backpropagation and Training",
-      "explanation": "Backpropagation uses the chain rule."
+      "topic": "Past Exam Questions",
+      "explanation": "Backpropagation uses the chain rule.",
+      "originalTopic": "Backpropagation and Training"
     },
     {
       "id": "q87",
@@ -1273,8 +1297,9 @@
         "Sigmoid"
       ],
       "answer": 1,
-      "topic": "Gradient Descent and Activation Functions",
-      "explanation": "Tanh produces values between −1 and 1."
+      "topic": "Past Exam Questions",
+      "explanation": "Tanh produces values between −1 and 1.",
+      "originalTopic": "Gradient Descent and Activation Functions"
     },
     {
       "id": "q92",
@@ -1287,8 +1312,9 @@
         "Both sigmoid and ReLU"
       ],
       "answer": 1,
-      "topic": "Gradient Descent and Activation Functions",
-      "explanation": "Tanh can produce negative outputs."
+      "topic": "Past Exam Questions",
+      "explanation": "Tanh can produce negative outputs.",
+      "originalTopic": "Gradient Descent and Activation Functions"
     },
     {
       "id": "q93",
@@ -1301,8 +1327,9 @@
         "Sigmoid"
       ],
       "answer": 3,
-      "topic": "Gradient Descent and Activation Functions",
-      "explanation": "Sigmoid outputs values in (0,1)."
+      "topic": "Past Exam Questions",
+      "explanation": "Sigmoid outputs values in (0,1).",
+      "originalTopic": "Gradient Descent and Activation Functions"
     },
     {
       "id": "q94",
@@ -1315,8 +1342,9 @@
         "Sigmoid"
       ],
       "answer": 1,
-      "topic": "Gradient Descent and Activation Functions",
-      "explanation": "ReLU outputs its positive input unchanged."
+      "topic": "Past Exam Questions",
+      "explanation": "ReLU outputs its positive input unchanged.",
+      "originalTopic": "Gradient Descent and Activation Functions"
     },
     {
       "id": "q95",
@@ -1329,8 +1357,9 @@
         "0"
       ],
       "answer": 2,
-      "topic": "Gradient Descent and Activation Functions",
-      "explanation": "Sigmoid(0)=0.5."
+      "topic": "Past Exam Questions",
+      "explanation": "Sigmoid(0)=0.5.",
+      "originalTopic": "Gradient Descent and Activation Functions"
     },
     {
       "id": "q96",
@@ -1343,8 +1372,9 @@
         "−2"
       ],
       "answer": 1,
-      "topic": "Gradient Descent and Activation Functions",
-      "explanation": "Sigmoid outputs values between 0 and 1."
+      "topic": "Past Exam Questions",
+      "explanation": "Sigmoid outputs values between 0 and 1.",
+      "originalTopic": "Gradient Descent and Activation Functions"
     },
     {
       "id": "q97",
@@ -1357,8 +1387,9 @@
         "None of the mentioned"
       ],
       "answer": 2,
-      "topic": "Gradient Descent and Activation Functions",
-      "explanation": "Tanh produces outputs in (−1,1)."
+      "topic": "Past Exam Questions",
+      "explanation": "Tanh produces outputs in (−1,1).",
+      "originalTopic": "Gradient Descent and Activation Functions"
     },
     {
       "id": "q98",
@@ -1371,8 +1402,9 @@
         "Learning rate too small"
       ],
       "answer": 3,
-      "topic": "Gradient Descent and Activation Functions",
-      "explanation": "A small learning rate makes updates slow."
+      "topic": "Past Exam Questions",
+      "explanation": "A small learning rate makes updates slow.",
+      "originalTopic": "Gradient Descent and Activation Functions"
     },
     {
       "id": "q99",
@@ -1385,8 +1417,9 @@
         "(0,∞)"
       ],
       "answer": 2,
-      "topic": "Gradient Descent and Activation Functions",
-      "explanation": "Sigmoid outputs are strictly between 0 and 1."
+      "topic": "Past Exam Questions",
+      "explanation": "Sigmoid outputs are strictly between 0 and 1.",
+      "originalTopic": "Gradient Descent and Activation Functions"
     },
     {
       "id": "q100",
@@ -1469,8 +1502,9 @@
         "−1"
       ],
       "answer": 2,
-      "topic": "Scenario — ANN and TLU",
-      "explanation": "z=2−1+0+0=1, so the output is 1."
+      "topic": "Past Exam Questions",
+      "explanation": "z=2−1+0+0=1, so the output is 1.",
+      "originalTopic": "Scenario — ANN and TLU"
     },
     {
       "id": "q106",
@@ -1483,8 +1517,9 @@
         "−1"
       ],
       "answer": 2,
-      "topic": "Scenario — ANN and TLU",
-      "explanation": "The weighted sum is 1."
+      "topic": "Past Exam Questions",
+      "explanation": "The weighted sum is 1.",
+      "originalTopic": "Scenario — ANN and TLU"
     },
     {
       "id": "q107",
@@ -1861,8 +1896,9 @@
         "Backward pass → Prediction → Forward pass"
       ],
       "answer": 1,
-      "topic": "Scenario — Backpropagation",
-      "explanation": "Training follows these four stages."
+      "topic": "Past Exam Questions",
+      "explanation": "Training follows these four stages.",
+      "originalTopic": "Scenario — Backpropagation"
     },
     {
       "id": "q134",
@@ -1875,8 +1911,9 @@
         "Input encoding"
       ],
       "answer": 0,
-      "topic": "Scenario — Backpropagation",
-      "explanation": "Backpropagation calculates parameter contributions to error."
+      "topic": "Past Exam Questions",
+      "explanation": "Backpropagation calculates parameter contributions to error.",
+      "originalTopic": "Scenario — Backpropagation"
     },
     {
       "id": "q135",
@@ -2113,8 +2150,9 @@
         "Sigmoid"
       ],
       "answer": 3,
-      "topic": "Scenario — Activation Functions",
-      "explanation": "Sigmoid produces values in (0,1)."
+      "topic": "Past Exam Questions",
+      "explanation": "Sigmoid produces values in (0,1).",
+      "originalTopic": "Scenario — Activation Functions"
     },
     {
       "id": "q152",
@@ -2127,8 +2165,9 @@
         "None"
       ],
       "answer": 2,
-      "topic": "Scenario — Activation Functions",
-      "explanation": "Tanh produces positive and negative values."
+      "topic": "Past Exam Questions",
+      "explanation": "Tanh produces positive and negative values.",
+      "originalTopic": "Scenario — Activation Functions"
     },
     {
       "id": "q153",
@@ -2247,16 +2286,18 @@
       "type": "tf",
       "prompt": "[Past Exam – Formative II] An ANN is a Machine Learning model inspired by networks of biological neurons.",
       "answer": true,
-      "topic": "True/False — ANN and TLU",
-      "explanation": "ANNs are inspired by biological neural networks."
+      "topic": "Past Exam Questions",
+      "explanation": "ANNs are inspired by biological neural networks.",
+      "originalTopic": "True/False — ANN and TLU"
     },
     {
       "id": "q162",
       "type": "tf",
       "prompt": "[Past Exam – Formative II] The gaming industry helped ANNs become practical by driving mass production of powerful GPUs.",
       "answer": true,
-      "topic": "True/False — ANN and TLU",
-      "explanation": "Gaming encouraged powerful GPU production."
+      "topic": "Past Exam Questions",
+      "explanation": "Gaming encouraged powerful GPU production.",
+      "originalTopic": "True/False — ANN and TLU"
     },
     {
       "id": "q163",
@@ -2279,8 +2320,9 @@
       "type": "tf",
       "prompt": "[Past Exam – Formative II] The output of a TLU after applying a step function can be any real number.",
       "answer": false,
-      "topic": "True/False — ANN and TLU",
-      "explanation": "Step functions produce specific discrete outputs."
+      "topic": "Past Exam Questions",
+      "explanation": "Step functions produce specific discrete outputs.",
+      "originalTopic": "True/False — ANN and TLU"
     },
     {
       "id": "q166",
@@ -2327,24 +2369,27 @@
       "type": "tf",
       "prompt": "[Past Exam – Formative II] A layer in which every neuron connects to all neurons in the previous layer is called dense.",
       "answer": true,
-      "topic": "True/False — Architecture and Matrix Representation",
-      "explanation": "This defines a dense layer."
+      "topic": "Past Exam Questions",
+      "explanation": "This defines a dense layer.",
+      "originalTopic": "True/False — Architecture and Matrix Representation"
     },
     {
       "id": "q172",
       "type": "tf",
       "prompt": "[Past Exam – Formative II] For a layer of 5 artificial neurons, the bias vector contains 5 values.",
       "answer": true,
-      "topic": "True/False — Architecture and Matrix Representation",
-      "explanation": "Each neuron has one bias value."
+      "topic": "Past Exam Questions",
+      "explanation": "Each neuron has one bias value.",
+      "originalTopic": "True/False — Architecture and Matrix Representation"
     },
     {
       "id": "q173",
       "type": "tf",
       "prompt": "[Past Exam – Summative I] For a layer of 5 artificial neurons, the bias vector contains 5 values.",
       "answer": true,
-      "topic": "True/False — Architecture and Matrix Representation",
-      "explanation": "The bias vector has one value per neuron."
+      "topic": "Past Exam Questions",
+      "explanation": "The bias vector has one value per neuron.",
+      "originalTopic": "True/False — Architecture and Matrix Representation"
     },
     {
       "id": "q174",
@@ -2407,8 +2452,9 @@
       "type": "tf",
       "prompt": "[Past Exam – Formative II] If a Perceptron's prediction is correct, its weights are left unchanged.",
       "answer": true,
-      "topic": "True/False — Perceptron Training",
-      "explanation": "Correct predictions produce no update."
+      "topic": "Past Exam Questions",
+      "explanation": "Correct predictions produce no update.",
+      "originalTopic": "True/False — Perceptron Training"
     },
     {
       "id": "q182",
@@ -2471,64 +2517,72 @@
       "type": "tf",
       "prompt": "[Past Exam – Formative III] Allowing a network to train longer can sometimes help it move beyond a plateau and reach a better minimum.",
       "answer": true,
-      "topic": "True/False — Perceptron Training",
-      "explanation": "Additional training can sometimes improve optimization."
+      "topic": "Past Exam Questions",
+      "explanation": "Additional training can sometimes improve optimization.",
+      "originalTopic": "True/False — Perceptron Training"
     },
     {
       "id": "q190",
       "type": "tf",
       "prompt": "[Past Exam – Formative III] A network may struggle to converge when its cost function contains ridges and plateaus.",
       "answer": true,
-      "topic": "True/False — Perceptron Training",
-      "explanation": "These regions can make optimization difficult."
+      "topic": "Past Exam Questions",
+      "explanation": "These regions can make optimization difficult.",
+      "originalTopic": "True/False — Perceptron Training"
     },
     {
       "id": "q191",
       "type": "tf",
       "prompt": "[Past Exam – Formative III] Increasing the learning rate indefinitely always makes Gradient Descent converge faster.",
       "answer": false,
-      "topic": "True/False — Backpropagation and Gradient Descent",
-      "explanation": "Very large learning rates can cause divergence."
+      "topic": "Past Exam Questions",
+      "explanation": "Very large learning rates can cause divergence.",
+      "originalTopic": "True/False — Backpropagation and Gradient Descent"
     },
     {
       "id": "q192",
       "type": "tf",
       "prompt": "[Past Exam – Formative III] Reaching a local minimum always means the lowest possible cost has been found.",
       "answer": false,
-      "topic": "True/False — Backpropagation and Gradient Descent",
-      "explanation": "A local minimum may be higher than the global minimum."
+      "topic": "Past Exam Questions",
+      "explanation": "A local minimum may be higher than the global minimum.",
+      "originalTopic": "True/False — Backpropagation and Gradient Descent"
     },
     {
       "id": "q193",
       "type": "tf",
       "prompt": "[Past Exam – Formative III] If the learning rate is too large, the algorithm may jump across the minimum towards higher cost.",
       "answer": true,
-      "topic": "True/False — Backpropagation and Gradient Descent",
-      "explanation": "Large updates can overshoot the minimum."
+      "topic": "Past Exam Questions",
+      "explanation": "Large updates can overshoot the minimum.",
+      "originalTopic": "True/False — Backpropagation and Gradient Descent"
     },
     {
       "id": "q194",
       "type": "tf",
       "prompt": "[Past Exam – Summative II] When an MLP is trained, its connection weights and bias terms change.",
       "answer": true,
-      "topic": "True/False — Backpropagation and Gradient Descent",
-      "explanation": "Training updates weights and biases."
+      "topic": "Past Exam Questions",
+      "explanation": "Training updates weights and biases.",
+      "originalTopic": "True/False — Backpropagation and Gradient Descent"
     },
     {
       "id": "q195",
       "type": "tf",
       "prompt": "[Past Exam – Summative II] In an MLP, every layer including the output layer has a bias neuron connecting to the layer after it.",
       "answer": false,
-      "topic": "True/False — Backpropagation and Gradient Descent",
-      "explanation": "The output layer has no following layer."
+      "topic": "Past Exam Questions",
+      "explanation": "The output layer has no following layer.",
+      "originalTopic": "True/False — Backpropagation and Gradient Descent"
     },
     {
       "id": "q196",
       "type": "tf",
       "prompt": "[Past Exam – Summative II] An epoch is one pass of a single mini-batch through the MLP.",
       "answer": false,
-      "topic": "True/False — Backpropagation and Gradient Descent",
-      "explanation": "An epoch covers the entire training set."
+      "topic": "Past Exam Questions",
+      "explanation": "An epoch covers the entire training set.",
+      "originalTopic": "True/False — Backpropagation and Gradient Descent"
     },
     {
       "id": "q197",
@@ -2551,48 +2605,54 @@
       "type": "tf",
       "prompt": "[Past Exam – Formative IV] Unlike sigmoid and tanh, ReLU has no fixed upper output limit.",
       "answer": true,
-      "topic": "True/False — Backpropagation and Gradient Descent",
-      "explanation": "Positive ReLU outputs can increase indefinitely."
+      "topic": "Past Exam Questions",
+      "explanation": "Positive ReLU outputs can increase indefinitely.",
+      "originalTopic": "True/False — Backpropagation and Gradient Descent"
     },
     {
       "id": "q200",
       "type": "tf",
       "prompt": "[Past Exam – Formative IV] If a network uses ReLU, it is impossible for any neurons to die during training.",
       "answer": false,
-      "topic": "True/False — Backpropagation and Gradient Descent",
-      "explanation": "The dying ReLU problem can occur."
+      "topic": "Past Exam Questions",
+      "explanation": "The dying ReLU problem can occur.",
+      "originalTopic": "True/False — Backpropagation and Gradient Descent"
     },
     {
       "id": "q201",
       "type": "tf",
       "prompt": "[Past Exam – Formative IV] If a ReLU neuron receives positive input, its output equals its input.",
       "answer": true,
-      "topic": "True/False — Activation Functions",
-      "explanation": "ReLU returns positive inputs unchanged."
+      "topic": "Past Exam Questions",
+      "explanation": "ReLU returns positive inputs unchanged.",
+      "originalTopic": "True/False — Activation Functions"
     },
     {
       "id": "q202",
       "type": "tf",
       "prompt": "[Past Exam – Formative IV] Sigmoid and tanh both have S-shaped graphs.",
       "answer": true,
-      "topic": "True/False — Activation Functions",
-      "explanation": "Both functions have S-shaped curves."
+      "topic": "Past Exam Questions",
+      "explanation": "Both functions have S-shaped curves.",
+      "originalTopic": "True/False — Activation Functions"
     },
     {
       "id": "q203",
       "type": "tf",
       "prompt": "[Past Exam – Summative II] ReLU can produce negative outputs when it receives negative input.",
       "answer": false,
-      "topic": "True/False — Activation Functions",
-      "explanation": "ReLU returns zero for negative inputs."
+      "topic": "Past Exam Questions",
+      "explanation": "ReLU returns zero for negative inputs.",
+      "originalTopic": "True/False — Activation Functions"
     },
     {
       "id": "q204",
       "type": "tf",
       "prompt": "[Past Exam – Summative II] Unlike sigmoid and tanh, ReLU has no fixed upper output limit.",
       "answer": true,
-      "topic": "True/False — Activation Functions",
-      "explanation": "ReLU is unbounded above."
+      "topic": "Past Exam Questions",
+      "explanation": "ReLU is unbounded above.",
+      "originalTopic": "True/False — Activation Functions"
     },
     {
       "id": "q205",
@@ -2647,48 +2707,54 @@
       "type": "code",
       "prompt": "[Past Exam – Formative II] Write a line of code that initializes a Perceptron classifier.",
       "modelAnswer": "perceptron = Perceptron()",
-      "topic": "Coding — Perceptron",
-      "explanation": "Creates a Perceptron classifier."
+      "topic": "Past Exam Questions",
+      "explanation": "Creates a Perceptron classifier.",
+      "originalTopic": "Coding — Perceptron"
     },
     {
       "id": "c2",
       "type": "code",
       "prompt": "[Past Exam – Summative I] Initialize a Perceptron classifier using the variable per.",
       "modelAnswer": "per = Perceptron()",
-      "topic": "Coding — Perceptron",
-      "explanation": "Initializes the classifier."
+      "topic": "Past Exam Questions",
+      "explanation": "Initializes the classifier.",
+      "originalTopic": "Coding — Perceptron"
     },
     {
       "id": "c3",
       "type": "code",
       "prompt": "[Past Exam – Formative II] Train a Perceptron classifier using X and y.",
       "modelAnswer": "perceptron.fit(X, y)",
-      "topic": "Coding — Perceptron",
-      "explanation": "fit() trains the classifier."
+      "topic": "Past Exam Questions",
+      "explanation": "fit() trains the classifier.",
+      "originalTopic": "Coding — Perceptron"
     },
     {
       "id": "c4",
       "type": "code",
       "prompt": "[Past Exam – Summative I] Train a Perceptron classifier named per.",
       "modelAnswer": "per.fit(X, y)",
-      "topic": "Coding — Perceptron",
-      "explanation": "The classifier learns from features and targets."
+      "topic": "Past Exam Questions",
+      "explanation": "The classifier learns from features and targets.",
+      "originalTopic": "Coding — Perceptron"
     },
     {
       "id": "c5",
       "type": "code",
       "prompt": "[Past Exam – Formative II] Use a trained Perceptron to predict one unseen example with three features.",
       "modelAnswer": "y_predict = perceptron.predict([[0.1, 0.2, 0.3]])",
-      "topic": "Coding — Perceptron",
-      "explanation": "predict() returns the class of the unseen example."
+      "topic": "Past Exam Questions",
+      "explanation": "predict() returns the class of the unseen example.",
+      "originalTopic": "Coding — Perceptron"
     },
     {
       "id": "c6",
       "type": "code",
       "prompt": "[Past Exam – Summative I] Use a trained Perceptron named per to predict one unseen example with three features.",
       "modelAnswer": "y_predict = per.predict([[0.1, 0.2, 0.3]])",
-      "topic": "Coding — Perceptron",
-      "explanation": "The input contains one example with three features."
+      "topic": "Past Exam Questions",
+      "explanation": "The input contains one example with three features.",
+      "originalTopic": "Coding — Perceptron"
     },
     {
       "id": "c7",
