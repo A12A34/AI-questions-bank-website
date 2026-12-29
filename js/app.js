@@ -1,3 +1,4 @@
+import { initPreferences, getPreferences, restorePreferences } from "./preferences.mjs";
 import { mountAuthoring } from "./quiz-editor.mjs";
 import { api, dashboard, placementFields, node } from "./platform.js";
 import { downloadOfflineQuizHtml } from "./offline-export.js?v=2";
@@ -307,6 +308,7 @@ function saveJson(key, value) {
   async function loadAccountState(prefetched) {
     const result = prefetched || await api("me");
     state.user = result.user;
+    restorePreferences(result.state?.home?.appearance, result.user?.id);
     if (result.state) {
       if (result.state.home?.semester) semester = result.state.home.semester;
       for (const [key, value] of Object.entries(result.state.bookmarks || {}))
@@ -316,7 +318,7 @@ function saveJson(key, value) {
     }
     if (state.user) {
       for (const item of Object.values(readJson(pendingKey(), {}))) {
-        if (item.kind === "home") semester = item.value.semester;
+        if (item.kind === "home") { semester = item.value.semester; if (item.value.appearance) restorePreferences(item.value.appearance, state.user?.id); }
         if (item.kind === "bookmarks") persist(scopedKey("qb-bookmarks:" + item.key), JSON.stringify(item.value));
         if (item.kind === "progress") persist(scopedKey(STORAGE_KEYS.progress + ":" + item.key), JSON.stringify(item.value));
         syncState(item.kind, item.key, item.value);
@@ -365,7 +367,7 @@ function saveJson(key, value) {
       }
       const bootstrap = await api("bootstrap");
       await loadAccountState(bootstrap);
-      if (state.user && semester) syncState("home", "", { semester });
+      if (state.user && semester) syncState("home", "", { semester, appearance: getPreferences() });
       await loadBanks(bootstrap);
       els.authDialog.close(); renderAccountBar(); renderHome();
     } catch (e) { els.authStatus.textContent = e.message; }
@@ -374,7 +376,7 @@ function saveJson(key, value) {
     try {
       await Promise.allSettled([...syncQueues.values()]);
       await api("auth/logout", "POST");
-      state.user = null; els.creator.hidden = true; els.admin.hidden = true;
+      state.user = null; restorePreferences(null); els.creator.hidden = true; els.admin.hidden = true;
       await loadBanks(); renderAccountBar(); renderHome();
     } catch (e) { alert(e.message); }
   }
@@ -1080,7 +1082,7 @@ function showHomeError(message) {
       const btn = node("button", sem.name, { type: "button", className: "btn " + (semester === sem.id ? "btn-primary" : "btn-secondary") });
       btn.setAttribute("aria-pressed", String(semester === sem.id));
       btn.addEventListener("click", () => {
-        semester = sem.id; persist("qb-home", semester); syncState("home", "", { semester });
+        semester = sem.id; persist("qb-home", semester); syncState("home", "", { semester, appearance: getPreferences() });
         state.folders = catalog.folders.filter(f => f.semester_id === semester)
           .map(f => ({ name: f.name, permission: f.visible ? "public" : "private" }));
         state.searchTerm = ""; els.search.value = ""; els.creator.hidden = true; els.admin.hidden = true;
@@ -1102,6 +1104,7 @@ function showHomeError(message) {
 
 function renderHome() {
   setView("home");
+  const expanded = new Set([...els.bankList.querySelectorAll("details[open] .folder-name")].map(el => el.textContent));
   els.bankList.innerHTML = "";
   const search = state.searchTerm.trim().toLocaleLowerCase();
   const banks = allQuizMetadata().filter(bank => bank.semester_id === semester).filter((bank) => {
@@ -1123,7 +1126,7 @@ function renderHome() {
   [...folders.entries()].filter(([, folderBanks]) => folderBanks.length).forEach(([subject, banks]) => {
       const folder = document.createElement("details");
       folder.className = "bank-folder";
-      folder.open = Boolean(search);
+      folder.open = Boolean(search) || expanded.has(subject);
 
       const summary = document.createElement("summary");
       summary.innerHTML = `<span class="folder-name">${escapeHtml(subject)}</span><span class="folder-count">${banks.length} ${banks.length === 1 ? "quiz" : "quizzes"}</span>`;
@@ -1135,8 +1138,7 @@ function renderHome() {
         .sort((left, right) => left.title.localeCompare(right.title))
         .forEach((bank) => {
           const button = document.createElement("button");
-          button.type = "button";
-          button.className = "quiz-link";
+          button.type = "button"; button.className = "quiz-link";
           const metadata = bank.subject || "";
           const attempts = getProgress(bank.id);
           const history = attempts.length
@@ -1144,7 +1146,14 @@ function renderHome() {
             : "";
           button.innerHTML = `<strong>${escapeHtml(bank.title)}</strong><span class="count">${escapeHtml((metadata || "Open this set") + history)}</span>`;
           button.addEventListener("click", () => openBank(bank));
-          list.append(button);
+          const entry = document.createElement("div"); entry.className = "quiz-entry"; entry.append(button);
+          const download = document.createElement("button"); download.type = "button"; download.className = "btn btn-secondary download-quiz"; download.textContent = "Download"; download.setAttribute("aria-label", "Download " + bank.title);
+          download.addEventListener("click", async () => {
+            download.disabled = true; download.textContent = "Downloading…";
+            try { const result = await api("quizzes/" + encodeURIComponent(bank.id)); await downloadOfflineQuizHtml({ ...result.quiz.content, id:bank.id }); }
+            catch(error) { showHomeError("Could not download quiz: " + error.message); }
+            finally { download.disabled = false; download.textContent = "Download"; }
+          }); entry.append(download); list.append(entry);
         });
       folder.append(list);
       els.bankList.append(folder);
@@ -2561,21 +2570,6 @@ function observeQuestions() {
   els.list.querySelectorAll(".question-card").forEach((card) => observer.observe(card));
 }
 
-function bindThemeToggle() {
-  const updateThemeToggle = () => {
-    const isLight = document.documentElement.dataset.theme === "light";
-    els.themeToggleIcon.textContent = isLight ? "☾" : "☀";
-    els.themeToggleLabel.textContent = isLight ? "Dark mode" : "Light mode";
-    els.themeToggle.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} mode`);
-  };
-  updateThemeToggle();
-  els.themeToggle.addEventListener("click", () => {
-    const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = theme;
-    persist(STORAGE_KEYS.theme, theme);
-    updateThemeToggle();
-  });
-}
 
 function bindControls() {
   els.shuffleQuestions.checked = state.shuffleQuestions;
@@ -2773,7 +2767,10 @@ function bindControls() {
 }
 
 async function init() {
-  bindThemeToggle();
+  initPreferences(appearance => {
+    if (state.user && semester) syncState("home", "", { semester, appearance });
+    if (!els.home.hidden) renderHome();
+  });
   bindControls();
   try {
     const bootstrap = await api("bootstrap");

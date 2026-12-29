@@ -11,6 +11,7 @@ test("home initializes and remembers the selected semester", async () => {
       this.children = []; this.listeners = {}; this.dataset = {}; this.style = {};
       this.classList = { add() {}, remove() {}, toggle() {}, contains() { return false; } };
     }
+    querySelectorAll() { return []; }
     addEventListener(name, fn) { (this.listeners[name] ||= []).push(fn); }
     setAttribute(name, value) { this[name] = value; }
     append(...children) { this.children.push(...children); }
@@ -32,6 +33,7 @@ test("home initializes and remembers the selected semester", async () => {
     },
     localStorage: { getItem: k => storage.get(k) ?? null, setItem: (k,v) => storage.set(k,v), removeItem: k => storage.delete(k) },
     api: async path => path === "me" ? { user: null, state: null } : catalog,
+    initPreferences() {}, getPreferences: () => ({theme:"light",accent:"#175bb5",size:"medium",view:"list"}), restorePreferences() {},
     node: () => new Element(), dashboard() {}, placementFields() {}, downloadOfflineQuizHtml() {},
     addEventListener() {}, console, setTimeout, clearTimeout,
   };
