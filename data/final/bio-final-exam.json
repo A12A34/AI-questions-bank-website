@@ -1,0 +1,2947 @@
+{
+  "id": "bio-final-exam",
+  "title": "BIO Final Exam",
+  "subject": "Final",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Which statement best describes biotic factors?",
+      "choices": [
+        "Non-living chemical conditions",
+        "Living components and their interactions",
+        "Physical conditions only",
+        "Underground water resources"
+      ],
+      "answer": 1,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "Biotic factors are living components."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "prompt": "Which is an abiotic factor?",
+      "choices": [
+        "Predator",
+        "Competitor",
+        "Microbe",
+        "Salinity"
+      ],
+      "answer": 3,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "Salinity is a non-living chemical condition."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "prompt": "A population consists of:",
+      "choices": [
+        "Individuals of the same species in an area",
+        "All physical conditions in an area",
+        "Interacting organisms of different species only",
+        "Several ecosystems connected together"
+      ],
+      "answer": 0,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "A population contains one species."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "prompt": "A community contains:",
+      "choices": [
+        "Non-living conditions",
+        "Individuals of one species only",
+        "Interacting populations",
+        "Physical and chemical conditions only"
+      ],
+      "answer": 2,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "Communities contain interacting populations."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "prompt": "An ecosystem includes:",
+      "choices": [
+        "A population and its predators only",
+        "A community, its physical environment and their interactions",
+        "Only living organisms",
+        "Only physical conditions"
+      ],
+      "answer": 1,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "Ecosystems include living and non-living components."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "prompt": "Environmental education develops:",
+      "choices": [
+        "Knowledge, awareness, skills and responsible actions",
+        "Economic growth only",
+        "Industrial development only",
+        "Natural resource consumption"
+      ],
+      "answer": 0,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "It helps people understand and protect the environment."
+    },
+    {
+      "id": "q7",
+      "type": "mcq",
+      "prompt": "The environment refers to:",
+      "choices": [
+        "All predators in an ecosystem",
+        "Only living components",
+        "Only atmospheric conditions",
+        "Surroundings and conditions affecting an organism"
+      ],
+      "answer": 3,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "The environment includes surrounding conditions."
+    },
+    {
+      "id": "q8",
+      "type": "mcq",
+      "prompt": "An individual living thing is called a(n):",
+      "choices": [
+        "Community",
+        "Ecosystem",
+        "Organism",
+        "Population"
+      ],
+      "answer": 2,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "An organism is one living thing."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "prompt": "Salinity refers to:",
+      "choices": [
+        "The acidity of soil",
+        "The salt content of water or soil",
+        "The temperature of water",
+        "The mineral content of air"
+      ],
+      "answer": 1,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "Salinity measures salt content."
+    },
+    {
+      "id": "q10",
+      "type": "mcq",
+      "prompt": "Light, temperature and pH are examples of:",
+      "choices": [
+        "Abiotic factors",
+        "Biotic interactions",
+        "Populations",
+        "Communities"
+      ],
+      "answer": 0,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "They are non-living conditions."
+    },
+    {
+      "id": "q11",
+      "type": "mcq",
+      "prompt": "Plants, microbes and competitors are examples of:",
+      "choices": [
+        "Abiotic conditions",
+        "Physical resources",
+        "Chemical conditions",
+        "Biotic factors"
+      ],
+      "answer": 3,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "They are living components."
+    },
+    {
+      "id": "q12",
+      "type": "mcq",
+      "prompt": "A shaded pond supports different organisms from a sunny pond because:",
+      "choices": [
+        "Both ponds contain identical communities",
+        "Predators control all abiotic conditions",
+        "Light and temperature influence photosynthesis and growth",
+        "Salinity always remains unchanged"
+      ],
+      "answer": 2,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "Abiotic conditions affect living organisms."
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "prompt": "Which level contains interacting populations?",
+      "choices": [
+        "Organism",
+        "Community",
+        "Abiotic factor",
+        "Individual"
+      ],
+      "answer": 1,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "A community contains populations of different species."
+    },
+    {
+      "id": "q14",
+      "type": "mcq",
+      "prompt": "Which includes the physical environment and interactions between living and non-living components?",
+      "choices": [
+        "Ecosystem",
+        "Population",
+        "Organism",
+        "Species"
+      ],
+      "answer": 0,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "This is the ecosystem level."
+    },
+    {
+      "id": "q15",
+      "type": "mcq",
+      "prompt": "Environmental education aims to encourage:",
+      "choices": [
+        "Increased resource consumption",
+        "Reduced environmental awareness",
+        "Removal of all natural resources",
+        "Responsible environmental actions"
+      ],
+      "answer": 3,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "Responsible action is an educational goal."
+    },
+    {
+      "id": "q16",
+      "type": "mcq",
+      "prompt": "Which pair contains only abiotic factors?",
+      "choices": [
+        "Plants and microbes",
+        "Predators and competitors",
+        "Temperature and salinity",
+        "Plants and water"
+      ],
+      "answer": 2,
+      "topic": "LO1-1.1 Environment and Environmental Education",
+      "explanation": "Both are non-living conditions."
+    },
+    {
+      "id": "q17",
+      "type": "mcq",
+      "prompt": "Sustainable development meets present needs while:",
+      "choices": [
+        "Increasing resource consumption",
+        "Protecting future generations’ ability to meet their needs",
+        "Removing environmental protection",
+        "Limiting all economic activity"
+      ],
+      "answer": 1,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "Sustainable development considers present and future needs."
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "prompt": "Which dimension concerns resource use and ecosystem health?",
+      "choices": [
+        "Social dimension",
+        "Economic dimension",
+        "Political dimension",
+        "Environmental dimension"
+      ],
+      "answer": 3,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "It focuses on resources and ecosystem health."
+    },
+    {
+      "id": "q19",
+      "type": "mcq",
+      "prompt": "Access, equity and well-being belong to the:",
+      "choices": [
+        "Social dimension",
+        "Environmental dimension",
+        "Economic dimension",
+        "Physical dimension"
+      ],
+      "answer": 0,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "These are social concerns."
+    },
+    {
+      "id": "q20",
+      "type": "mcq",
+      "prompt": "Costs, jobs and long-term viability belong to the:",
+      "choices": [
+        "Environmental dimension",
+        "Social dimension",
+        "Economic dimension",
+        "Biological dimension"
+      ],
+      "answer": 2,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "These are economic concerns."
+    },
+    {
+      "id": "q21",
+      "type": "mcq",
+      "prompt": "SDG 6 addresses:",
+      "choices": [
+        "Climate action",
+        "Clean water and sanitation",
+        "Life below water",
+        "Economic development"
+      ],
+      "answer": 1,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "SDG 6 focuses on water and sanitation."
+    },
+    {
+      "id": "q22",
+      "type": "mcq",
+      "prompt": "Which SDG addresses climate action?",
+      "choices": [
+        "SDG 6",
+        "SDG 14",
+        "SDG 16",
+        "SDG 13"
+      ],
+      "answer": 3,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "SDG 13 concerns climate action."
+    },
+    {
+      "id": "q23",
+      "type": "mcq",
+      "prompt": "SDG 14 addresses:",
+      "choices": [
+        "Life below water",
+        "Clean water and sanitation",
+        "Climate action",
+        "Resource costs"
+      ],
+      "answer": 0,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "SDG 14 focuses on marine life."
+    },
+    {
+      "id": "q24",
+      "type": "mcq",
+      "prompt": "Sustainable Development Goals are:",
+      "choices": [
+        "Local economic restrictions",
+        "National conservation laws",
+        "Shared global targets set by the United Nations",
+        "Methods of water purification"
+      ],
+      "answer": 2,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "SDGs provide shared global targets."
+    },
+    {
+      "id": "q25",
+      "type": "mcq",
+      "prompt": "Using treated wastewater for agriculture instead of some freshwater is an example of:",
+      "choices": [
+        "Overharvesting",
+        "Treated wastewater reuse",
+        "Habitat fragmentation",
+        "Desalination"
+      ],
+      "answer": 1,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "Suitable treated wastewater can replace freshwater."
+    },
+    {
+      "id": "q26",
+      "type": "mcq",
+      "prompt": "Bahrain’s treated wastewater reuse for agriculture supports the aims of:",
+      "choices": [
+        "SDG 13 only",
+        "SDG 14 only",
+        "Habitat restoration",
+        "SDG 6"
+      ],
+      "answer": 3,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "It supports water efficiency and reuse."
+    },
+    {
+      "id": "q27",
+      "type": "mcq",
+      "prompt": "A development project protects ecosystems while creating long-term jobs. Which dimensions are represented?",
+      "choices": [
+        "Environmental and economic",
+        "Social and physical",
+        "Chemical and biological",
+        "Abiotic and biotic"
+      ],
+      "answer": 0,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "Ecosystem protection and jobs represent two dimensions."
+    },
+    {
+      "id": "q28",
+      "type": "mcq",
+      "prompt": "Equal access to clean water mainly represents the:",
+      "choices": [
+        "Economic dimension",
+        "Environmental dimension",
+        "Social dimension",
+        "Atmospheric dimension"
+      ],
+      "answer": 2,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "Access and equity are social concerns."
+    },
+    {
+      "id": "q29",
+      "type": "mcq",
+      "prompt": "Evaluating the cost of a water conservation programme mainly addresses the:",
+      "choices": [
+        "Social dimension",
+        "Economic dimension",
+        "Biological dimension",
+        "Physical dimension"
+      ],
+      "answer": 1,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "Costs are part of the economic dimension."
+    },
+    {
+      "id": "q30",
+      "type": "mcq",
+      "prompt": "Which action best connects a local policy with a global water goal?",
+      "choices": [
+        "Increasing groundwater pumping",
+        "Expanding untreated discharge",
+        "Removing coastal vegetation",
+        "Reusing treated wastewater for suitable purposes"
+      ],
+      "answer": 3,
+      "topic": "LO1-1.2 Sustainable Development",
+      "explanation": "Wastewater reuse supports SDG 6."
+    },
+    {
+      "id": "q31",
+      "type": "mcq",
+      "prompt": "A producer:",
+      "choices": [
+        "Captures energy, usually through photosynthesis",
+        "Feeds only on consumers",
+        "Breaks down dead organisms only",
+        "Releases nitrogen gas directly"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Producers capture energy."
+    },
+    {
+      "id": "q32",
+      "type": "mcq",
+      "prompt": "Food-chain arrows point from:",
+      "choices": [
+        "Predator to prey",
+        "Consumer to producer",
+        "Food to the organism receiving energy",
+        "Decomposer to producer"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Arrows show energy transfer."
+    },
+    {
+      "id": "q33",
+      "type": "mcq",
+      "prompt": "Transfer efficiency is calculated using:",
+      "choices": [
+        "Lower-level energy ÷ higher-level energy × 100",
+        "Higher-level energy ÷ preceding-level energy × 100",
+        "Higher-level energy + preceding-level energy",
+        "Preceding-level energy − higher-level energy"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "This gives the percentage transferred."
+    },
+    {
+      "id": "q34",
+      "type": "mcq",
+      "prompt": "Decomposers:",
+      "choices": [
+        "Capture light energy",
+        "Produce atmospheric nitrogen",
+        "Feed only on producers",
+        "Break down wastes and dead matter, returning nutrients"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Decomposers recycle nutrients."
+    },
+    {
+      "id": "q35",
+      "type": "mcq",
+      "prompt": "Which process takes up carbon dioxide?",
+      "choices": [
+        "Photosynthesis",
+        "Respiration",
+        "Combustion",
+        "Decomposition"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Photosynthesis takes up CO₂."
+    },
+    {
+      "id": "q36",
+      "type": "mcq",
+      "prompt": "Nitrogen fixation involves:",
+      "choices": [
+        "Returning nitrogen gas to the atmosphere",
+        "Converting ammonium into nitrate",
+        "Converting atmospheric nitrogen into biologically available compounds",
+        "Removing nitrogen from plants"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Nitrogen-fixing bacteria perform this conversion."
+    },
+    {
+      "id": "q37",
+      "type": "mcq",
+      "prompt": "Nitrification involves converting:",
+      "choices": [
+        "Nitrogen gas into organic matter",
+        "Ammonium into nitrite and then nitrate",
+        "Nitrate directly into atmospheric nitrogen",
+        "Organic matter into oxygen"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Nitrifying bacteria carry out these conversions."
+    },
+    {
+      "id": "q38",
+      "type": "mcq",
+      "prompt": "Denitrification returns:",
+      "choices": [
+        "Carbon dioxide to plants",
+        "Ammonium to producers",
+        "Water vapour to soil",
+        "Nitrogen gas to the atmosphere"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Denitrification returns atmospheric nitrogen."
+    },
+    {
+      "id": "q39",
+      "type": "mcq",
+      "prompt": "Which sequence represents the water cycle?",
+      "choices": [
+        "Evaporation/transpiration → condensation → precipitation → runoff/infiltration",
+        "Precipitation → fixation → nitrification → runoff",
+        "Condensation → combustion → infiltration → respiration",
+        "Transpiration → decomposition → fixation → precipitation"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "This is the water-cycle sequence."
+    },
+    {
+      "id": "q40",
+      "type": "mcq",
+      "prompt": "A primary consumer feeds on:",
+      "choices": [
+        "Secondary consumers",
+        "Decomposers only",
+        "Producers",
+        "Atmospheric nitrogen"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Primary consumers eat producers."
+    },
+    {
+      "id": "q41",
+      "type": "mcq",
+      "prompt": "A secondary consumer feeds on:",
+      "choices": [
+        "Producers only",
+        "Primary consumers",
+        "Abiotic factors",
+        "Atmospheric gases"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Secondary consumers eat primary consumers."
+    },
+    {
+      "id": "q42",
+      "type": "mcq",
+      "prompt": "A food chain is:",
+      "choices": [
+        "A network of physical conditions",
+        "A group of organisms of one species",
+        "A cycle of chemical reactions",
+        "A sequence through which energy is transferred by feeding"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Food chains show feeding relationships."
+    },
+    {
+      "id": "q43",
+      "type": "mcq",
+      "prompt": "A food web is:",
+      "choices": [
+        "A network linking several food chains",
+        "A single trophic level",
+        "A group of producers only",
+        "A sequence of water transfers"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Food webs connect food chains."
+    },
+    {
+      "id": "q44",
+      "type": "mcq",
+      "prompt": "Trophic level refers to:",
+      "choices": [
+        "An organism’s physical location",
+        "The number of organisms present",
+        "An organism’s feeding position",
+        "The temperature of a habitat"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "It describes feeding position."
+    },
+    {
+      "id": "q45",
+      "type": "mcq",
+      "prompt": "Photosynthesis is the process by which producers:",
+      "choices": [
+        "Release usable energy from food",
+        "Use light energy to make organic molecules and take up CO₂",
+        "Convert nitrogen into nitrate",
+        "Return nitrogen to the atmosphere"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Photosynthesis uses light energy."
+    },
+    {
+      "id": "q46",
+      "type": "mcq",
+      "prompt": "Aerobic respiration:",
+      "choices": [
+        "Removes all atmospheric carbon",
+        "Converts nitrate into nitrogen gas",
+        "Captures energy directly from sunlight",
+        "Releases usable energy from food and releases CO₂"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Aerobic respiration releases energy and carbon dioxide."
+    },
+    {
+      "id": "q47",
+      "type": "mcq",
+      "prompt": "Nitrogen assimilation occurs when:",
+      "choices": [
+        "Plants take up and incorporate nitrogen compounds",
+        "Bacteria return nitrogen gas to the atmosphere",
+        "Water enters the soil",
+        "Nitrite changes into nitrate"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Plants incorporate nitrogen into organic molecules."
+    },
+    {
+      "id": "q48",
+      "type": "mcq",
+      "prompt": "Decomposition returns nutrients, including:",
+      "choices": [
+        "Oxygen",
+        "Sunlight",
+        "Ammonium",
+        "Infrared radiation"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Decomposition returns ammonium in the nitrogen cycle."
+    },
+    {
+      "id": "q49",
+      "type": "mcq",
+      "prompt": "Infiltration is:",
+      "choices": [
+        "Water flowing over land",
+        "Movement of water into the soil",
+        "Loss of water vapour from plants",
+        "Formation of atmospheric nitrogen"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Water enters the soil."
+    },
+    {
+      "id": "q50",
+      "type": "mcq",
+      "prompt": "Runoff is:",
+      "choices": [
+        "Water entering plant roots",
+        "Water changing into vapour",
+        "Water falling from the atmosphere",
+        "Water flowing over the land surface"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Runoff moves across the surface."
+    },
+    {
+      "id": "q51",
+      "type": "mcq",
+      "prompt": "Evaporation is the change of:",
+      "choices": [
+        "Liquid water into water vapour",
+        "Water vapour into liquid water",
+        "Rainwater into groundwater only",
+        "Nitrogen gas into nitrate"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Liquid water becomes vapour."
+    },
+    {
+      "id": "q52",
+      "type": "mcq",
+      "prompt": "Transpiration is:",
+      "choices": [
+        "Water flowing into soil",
+        "Rain falling from clouds",
+        "Loss of water vapour from plants",
+        "Conversion of vapour into liquid"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Plants lose water vapour."
+    },
+    {
+      "id": "q53",
+      "type": "mcq",
+      "prompt": "Condensation is the change of:",
+      "choices": [
+        "Liquid water into vapour",
+        "Water vapour into liquid water",
+        "Groundwater into runoff",
+        "Nitrogen into ammonium"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Vapour becomes liquid."
+    },
+    {
+      "id": "q54",
+      "type": "mcq",
+      "prompt": "Precipitation refers to:",
+      "choices": [
+        "Water entering the soil",
+        "Water released by plants",
+        "Water moving over land",
+        "Water falling from the atmosphere"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Rain is an example."
+    },
+    {
+      "id": "q55",
+      "type": "mcq",
+      "prompt": "The nitrogen cycle moves nitrogen through:",
+      "choices": [
+        "The atmosphere, soil and living organisms",
+        "Oceans only",
+        "Producers only",
+        "Atmospheric gases only"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Nitrogen moves through several parts of ecosystems."
+    },
+    {
+      "id": "q56",
+      "type": "mcq",
+      "prompt": "Which processes release carbon dioxide?",
+      "choices": [
+        "Fixation, nitrification and assimilation",
+        "Evaporation, condensation and precipitation",
+        "Respiration, decomposition and combustion",
+        "Infiltration, runoff and transpiration"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "These processes release CO₂."
+    },
+    {
+      "id": "q57",
+      "type": "mcq",
+      "prompt": "A producer contains 8,000 kJ and primary consumers contain 800 kJ. What is the transfer efficiency?",
+      "choices": [
+        "1%",
+        "10%",
+        "20%",
+        "80%"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "800 ÷ 8,000 × 100 = 10%."
+    },
+    {
+      "id": "q58",
+      "type": "mcq",
+      "prompt": "Producers contain 5,000 kJ and consumers contain 500 kJ. What percentage is transferred?",
+      "choices": [
+        "5%",
+        "50%",
+        "90%",
+        "10%"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "500 ÷ 5,000 × 100 = 10%."
+    },
+    {
+      "id": "q59",
+      "type": "mcq",
+      "prompt": "Why is less energy available at higher trophic levels?",
+      "choices": [
+        "Respiration, waste and uneaten material reduce transfer",
+        "Producers receive energy from consumers",
+        "All energy remains in organisms",
+        "Decomposers prevent respiration"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Not all energy passes to the next level."
+    },
+    {
+      "id": "q60",
+      "type": "mcq",
+      "prompt": "In the chain grass → herbivore → predator, the herbivore is a:",
+      "choices": [
+        "Producer",
+        "Secondary consumer",
+        "Primary consumer",
+        "Decomposer"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "It feeds on the producer."
+    },
+    {
+      "id": "q61",
+      "type": "mcq",
+      "prompt": "Which arrow correctly shows energy transfer?",
+      "choices": [
+        "Predator → prey",
+        "Producer → primary consumer",
+        "Secondary consumer → producer",
+        "Consumer → sunlight"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Arrows point toward the energy receiver."
+    },
+    {
+      "id": "q62",
+      "type": "mcq",
+      "prompt": "Which process converts ammonium into nitrite?",
+      "choices": [
+        "Assimilation",
+        "Denitrification",
+        "Fixation",
+        "Nitrification"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Nitrification converts ammonium into nitrite."
+    },
+    {
+      "id": "q63",
+      "type": "mcq",
+      "prompt": "Which process returns nitrogen gas to the atmosphere?",
+      "choices": [
+        "Denitrification",
+        "Nitrification",
+        "Assimilation",
+        "Decomposition"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Denitrification completes this return."
+    },
+    {
+      "id": "q64",
+      "type": "mcq",
+      "prompt": "Which process directly takes up atmospheric carbon dioxide?",
+      "choices": [
+        "Respiration",
+        "Combustion",
+        "Photosynthesis",
+        "Decomposition"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Producers take up CO₂."
+    },
+    {
+      "id": "q65",
+      "type": "mcq",
+      "prompt": "Rainwater enters the soil after precipitation. This movement is called:",
+      "choices": [
+        "Runoff",
+        "Infiltration",
+        "Condensation",
+        "Transpiration"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.1 Energy Flow and Cycles",
+      "explanation": "Infiltration moves water into soil."
+    },
+    {
+      "id": "q66",
+      "type": "mcq",
+      "prompt": "Nutrient-rich runoff can stimulate:",
+      "choices": [
+        "Habitat restoration",
+        "Nitrogen fixation",
+        "Coastal protection",
+        "Algal blooms"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Excess nutrients encourage algal growth."
+    },
+    {
+      "id": "q67",
+      "type": "mcq",
+      "prompt": "Habitat fragmentation involves:",
+      "choices": [
+        "Breaking habitat into smaller, separated patches",
+        "Connecting habitat patches",
+        "Increasing habitat size",
+        "Restoring degraded habitats"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Fragmentation divides habitats."
+    },
+    {
+      "id": "q68",
+      "type": "mcq",
+      "prompt": "Coastal aquifer salinization may occur when:",
+      "choices": [
+        "Rainfall increases",
+        "Wastewater is reused",
+        "Excessive pumping allows salty water to enter freshwater aquifers",
+        "Water demand decreases"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Excessive pumping increases salinity risk."
+    },
+    {
+      "id": "q69",
+      "type": "mcq",
+      "prompt": "Desalination:",
+      "choices": [
+        "Removes nutrients from soil",
+        "Produces freshwater from seawater",
+        "Returns groundwater to aquifers",
+        "Converts wastewater into rainfall"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Desalination provides freshwater."
+    },
+    {
+      "id": "q70",
+      "type": "mcq",
+      "prompt": "Water conservation includes:",
+      "choices": [
+        "Increasing leakage",
+        "Excessive groundwater pumping",
+        "Increasing irrigation regardless of demand",
+        "Repairing leaks and using efficient fixtures"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "These actions reduce water use."
+    },
+    {
+      "id": "q71",
+      "type": "mcq",
+      "prompt": "Overharvesting occurs when organisms are removed:",
+      "choices": [
+        "Faster than their populations can recover",
+        "After populations recover",
+        "Only during natural disturbances",
+        "At the same rate as reproduction"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Removal exceeds recovery."
+    },
+    {
+      "id": "q72",
+      "type": "mcq",
+      "prompt": "An algal bloom is:",
+      "choices": [
+        "A reduction in algae",
+        "A decrease in nutrient availability",
+        "Rapid growth of algae",
+        "An increase in groundwater storage"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Nutrient-rich runoff can stimulate blooms."
+    },
+    {
+      "id": "q73",
+      "type": "mcq",
+      "prompt": "Groundwater is:",
+      "choices": [
+        "Water flowing over the land",
+        "Water stored beneath the ground in soil and rock",
+        "Water falling from the atmosphere",
+        "Water stored only in plants"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Groundwater is stored underground."
+    },
+    {
+      "id": "q74",
+      "type": "mcq",
+      "prompt": "An aquifer is:",
+      "choices": [
+        "A surface water channel",
+        "A desalination facility",
+        "A layer of atmospheric water vapour",
+        "An underground permeable layer that stores and transmits water"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Aquifers store and transmit groundwater."
+    },
+    {
+      "id": "q75",
+      "type": "mcq",
+      "prompt": "Brine is:",
+      "choices": [
+        "Concentrated salty water produced by desalination",
+        "Treated freshwater",
+        "Water stored in soil",
+        "Water released by plants"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Brine is a desalination by-product."
+    },
+    {
+      "id": "q76",
+      "type": "mcq",
+      "prompt": "When algae die, microbial decomposition can:",
+      "choices": [
+        "Increase available light",
+        "Remove salinity",
+        "Consume dissolved oxygen",
+        "Prevent nutrient runoff"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Decomposition can reduce oxygen."
+    },
+    {
+      "id": "q77",
+      "type": "mcq",
+      "prompt": "Urban development can disrupt ecosystems by:",
+      "choices": [
+        "Increasing habitat connectivity",
+        "Removing or fragmenting habitat",
+        "Preventing population changes",
+        "Reducing all resource demand"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Development can remove or divide habitat."
+    },
+    {
+      "id": "q78",
+      "type": "mcq",
+      "prompt": "Bahrain relies heavily on which process for municipal water?",
+      "choices": [
+        "Nitrogen fixation",
+        "Infiltration",
+        "Condensation",
+        "Desalination"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Desalination provides freshwater from seawater."
+    },
+    {
+      "id": "q79",
+      "type": "mcq",
+      "prompt": "A major consideration in desalination is:",
+      "choices": [
+        "Energy use and concentrated brine management",
+        "Increased habitat connectivity",
+        "Nitrogen assimilation",
+        "Reduced atmospheric pressure"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Desalination has energy and brine costs."
+    },
+    {
+      "id": "q80",
+      "type": "mcq",
+      "prompt": "Which action matches irrigation to plant demand?",
+      "choices": [
+        "Continuous irrigation",
+        "Increased pumping",
+        "Demand-based irrigation",
+        "Uncontrolled discharge"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Irrigation should match actual demand."
+    },
+    {
+      "id": "q81",
+      "type": "mcq",
+      "prompt": "Which measurements can track water conservation progress?",
+      "choices": [
+        "Species richness only",
+        "Water-meter readings and salinity measurements",
+        "Temperature anomaly only",
+        "Predator abundance only"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "These measurements track water use and salinity."
+    },
+    {
+      "id": "q82",
+      "type": "mcq",
+      "prompt": "Treated wastewater can replace some freshwater when:",
+      "choices": [
+        "Salinity is ignored",
+        "All groundwater is removed",
+        "Irrigation demand increases",
+        "Water quality is controlled"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Reuse must be suitable and controlled."
+    },
+    {
+      "id": "q83",
+      "type": "mcq",
+      "prompt": "Excessive groundwater pumping may cause:",
+      "choices": [
+        "Lower groundwater levels and increased salinity",
+        "Increased aquifer storage",
+        "Reduced seawater influence",
+        "Greater habitat connectivity"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Pumping can worsen coastal salinization."
+    },
+    {
+      "id": "q84",
+      "type": "mcq",
+      "prompt": "Which sequence best represents nutrient pollution?",
+      "choices": [
+        "Runoff → increased oxygen → reduced algae",
+        "Algal bloom → runoff → oxygen production",
+        "Nutrient runoff → algal bloom → decomposition → oxygen reduction",
+        "Decomposition → infiltration → increased oxygen"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "This sequence explains oxygen depletion."
+    },
+    {
+      "id": "q85",
+      "type": "mcq",
+      "prompt": "Overharvesting differs from sustainable harvesting because it:",
+      "choices": [
+        "Always increases population size",
+        "Removes organisms faster than recovery",
+        "Connects separated habitats",
+        "Reduces resource demand"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.2 Human Impacts and Water Conservation",
+      "explanation": "Populations cannot recover fast enough."
+    },
+    {
+      "id": "q86",
+      "type": "mcq",
+      "prompt": "Resistance describes:",
+      "choices": [
+        "How quickly organisms reproduce",
+        "How many species are present",
+        "How populations increase",
+        "How little a system changes during disturbance"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "Resistance measures change during disturbance."
+    },
+    {
+      "id": "q87",
+      "type": "mcq",
+      "prompt": "Resilience describes:",
+      "choices": [
+        "How well a system recovers after disturbance",
+        "How little energy producers capture",
+        "How much salinity increases",
+        "How many organisms are harvested"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "Resilience measures recovery."
+    },
+    {
+      "id": "q88",
+      "type": "mcq",
+      "prompt": "Carrying capacity is:",
+      "choices": [
+        "The maximum number of ecosystems in an area",
+        "The rate of energy transfer",
+        "Population size an environment can support over time",
+        "The number of predators only"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "It depends on given conditions."
+    },
+    {
+      "id": "q89",
+      "type": "mcq",
+      "prompt": "A trophic cascade occurs when:",
+      "choices": [
+        "All populations remain unchanged",
+        "Changes at one trophic level indirectly affect others",
+        "Only producers change",
+        "Energy transfer stops completely"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "Effects spread across trophic levels."
+    },
+    {
+      "id": "q90",
+      "type": "mcq",
+      "prompt": "An invasive species is:",
+      "choices": [
+        "Any native species",
+        "Any predator",
+        "A species that cannot reproduce",
+        "An introduced species that spreads and causes harm"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "Spread and harm are important."
+    },
+    {
+      "id": "q91",
+      "type": "mcq",
+      "prompt": "Habitat connectivity allows:",
+      "choices": [
+        "Movement and recolonization after disturbance",
+        "Complete removal of predators",
+        "Increased habitat fragmentation",
+        "Permanent population decline"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "Connected habitats support movement."
+    },
+    {
+      "id": "q92",
+      "type": "mcq",
+      "prompt": "Ecological balance describes:",
+      "choices": [
+        "Populations that never change",
+        "Equal numbers of all organisms",
+        "A changing balance among populations and environmental conditions",
+        "An ecosystem without disturbances"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "Populations naturally fluctuate."
+    },
+    {
+      "id": "q93",
+      "type": "mcq",
+      "prompt": "Ecosystem stability includes the ability to:",
+      "choices": [
+        "Prevent all environmental change",
+        "Resist disturbance and recover afterwards",
+        "Maintain identical population sizes",
+        "Remove all competitors"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "Stability includes resistance and resilience."
+    },
+    {
+      "id": "q94",
+      "type": "mcq",
+      "prompt": "Recolonization is:",
+      "choices": [
+        "Removal of organisms from habitat",
+        "Permanent habitat fragmentation",
+        "Reduction of carrying capacity",
+        "Return of organisms after disturbance"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "Organisms return to a habitat."
+    },
+    {
+      "id": "q95",
+      "type": "mcq",
+      "prompt": "Prey populations increase, followed by an increase in predators. This represents:",
+      "choices": [
+        "Population interaction and feedback",
+        "Habitat fragmentation",
+        "Desalination",
+        "Nitrogen assimilation"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "Predator numbers may respond to prey availability."
+    },
+    {
+      "id": "q96",
+      "type": "mcq",
+      "prompt": "Predator numbers increase and prey numbers later decrease. Predator numbers may then decline because:",
+      "choices": [
+        "Salinity increases",
+        "Producers disappear completely",
+        "Food becomes scarce",
+        "Infiltration stops"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "Fewer prey means less food."
+    },
+    {
+      "id": "q97",
+      "type": "mcq",
+      "prompt": "A system changes very little during disturbance. It shows high:",
+      "choices": [
+        "Resilience",
+        "Resistance",
+        "Overharvesting",
+        "Fragmentation"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "High resistance means little change."
+    },
+    {
+      "id": "q98",
+      "type": "mcq",
+      "prompt": "A system changes greatly but recovers quickly. It shows high:",
+      "choices": [
+        "Salinity",
+        "Fragmentation",
+        "Overexploitation",
+        "Resilience"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "Recovery indicates resilience."
+    },
+    {
+      "id": "q99",
+      "type": "mcq",
+      "prompt": "An introduced species outcompetes native organisms and spreads. It is considered:",
+      "choices": [
+        "Invasive",
+        "Mutualistic",
+        "Abiotic",
+        "A producer"
+      ],
+      "answer": 0,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "It spreads and causes harm."
+    },
+    {
+      "id": "q100",
+      "type": "mcq",
+      "prompt": "Connected habitats can support ecosystem recovery by allowing:",
+      "choices": [
+        "Increased harvesting",
+        "Reduced movement",
+        "Recolonization",
+        "Complete habitat removal"
+      ],
+      "answer": 2,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "Organisms can return after disturbance."
+    },
+    {
+      "id": "q101",
+      "type": "mcq",
+      "prompt": "Severe or repeated disturbances may cause:",
+      "choices": [
+        "Immediate recovery in all systems",
+        "Long-lasting changes",
+        "Permanent resistance",
+        "Equal population sizes"
+      ],
+      "answer": 1,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "Repeated disturbances can delay recovery."
+    },
+    {
+      "id": "q102",
+      "type": "mcq",
+      "prompt": "Which evidence helps evaluate ecosystem stability after disturbance?",
+      "choices": [
+        "Atmospheric pressure only",
+        "Resource costs only",
+        "Rainfall on one day",
+        "Abundance, species richness and habitat conditions"
+      ],
+      "answer": 3,
+      "topic": "LO2-2.3 Ecological Balance and Ecosystem Stability",
+      "explanation": "These can be compared before and after disturbance."
+    },
+    {
+      "id": "q103",
+      "type": "mcq",
+      "prompt": "A biome is:",
+      "choices": [
+        "A broad ecological region characterized by climate and vegetation",
+        "A population of one species",
+        "A single food chain",
+        "A chemical condition"
+      ],
+      "answer": 0,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Biomes are broad ecological regions."
+    },
+    {
+      "id": "q104",
+      "type": "mcq",
+      "prompt": "Deserts are characterized by:",
+      "choices": [
+        "High precipitation and dense forests",
+        "Permanent surface water",
+        "Low precipitation and water-saving adaptations",
+        "Tree-dominated vegetation"
+      ],
+      "answer": 2,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Deserts receive little precipitation."
+    },
+    {
+      "id": "q105",
+      "type": "mcq",
+      "prompt": "Grasslands are dominated by:",
+      "choices": [
+        "Mangroves",
+        "Grasses",
+        "Coral reefs",
+        "Low-growing tundra vegetation only"
+      ],
+      "answer": 1,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Grasses dominate grasslands."
+    },
+    {
+      "id": "q106",
+      "type": "mcq",
+      "prompt": "Forests are characterized by:",
+      "choices": [
+        "Low-growing vegetation only",
+        "Absence of plants",
+        "Dominance of grasses",
+        "Tree-dominated vegetation"
+      ],
+      "answer": 3,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Trees dominate forests."
+    },
+    {
+      "id": "q107",
+      "type": "mcq",
+      "prompt": "Tundra commonly has:",
+      "choices": [
+        "A short growing season and low-growing vegetation",
+        "Dense tropical trees",
+        "High annual precipitation",
+        "Extensive coral reefs"
+      ],
+      "answer": 0,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Tundra has limited growing conditions."
+    },
+    {
+      "id": "q108",
+      "type": "mcq",
+      "prompt": "Mutualism occurs when:",
+      "choices": [
+        "One benefits and the other is harmed",
+        "One benefits and the other is unaffected",
+        "Both interacting organisms benefit",
+        "Both organisms are harmed"
+      ],
+      "answer": 2,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Both partners benefit."
+    },
+    {
+      "id": "q109",
+      "type": "mcq",
+      "prompt": "Commensalism occurs when:",
+      "choices": [
+        "Both organisms benefit",
+        "One benefits and the other is largely unaffected",
+        "One benefits and the other is harmed",
+        "Both compete for resources"
+      ],
+      "answer": 1,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "One benefits without significant effect on the other."
+    },
+    {
+      "id": "q110",
+      "type": "mcq",
+      "prompt": "Parasitism occurs when:",
+      "choices": [
+        "Both organisms benefit",
+        "Both organisms are unaffected",
+        "One organism feeds on prey",
+        "One organism benefits while the host is harmed"
+      ],
+      "answer": 3,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "The parasite benefits at the host’s expense."
+    },
+    {
+      "id": "q111",
+      "type": "mcq",
+      "prompt": "Primary succession begins where:",
+      "choices": [
+        "Soil is absent",
+        "Soil remains after disturbance",
+        "Vegetation is fully developed",
+        "Groundwater is available"
+      ],
+      "answer": 0,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Primary succession starts without soil."
+    },
+    {
+      "id": "q112",
+      "type": "mcq",
+      "prompt": "Secondary succession follows a disturbance where:",
+      "choices": [
+        "No soil exists",
+        "No organisms can return",
+        "Soil remains",
+        "Climate remains unchanged"
+      ],
+      "answer": 2,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Existing soil remains."
+    },
+    {
+      "id": "q113",
+      "type": "mcq",
+      "prompt": "Competition occurs when organisms:",
+      "choices": [
+        "Both benefit",
+        "Share a limited resource",
+        "Remain unaffected",
+        "Exchange atmospheric gases only"
+      ],
+      "answer": 1,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Organisms compete for limited resources."
+    },
+    {
+      "id": "q114",
+      "type": "mcq",
+      "prompt": "Predation involves:",
+      "choices": [
+        "Both organisms benefiting",
+        "Organisms sharing unlimited resources",
+        "One organism being unaffected",
+        "A predator feeding on prey"
+      ],
+      "answer": 3,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Energy transfers from prey to predator."
+    },
+    {
+      "id": "q115",
+      "type": "mcq",
+      "prompt": "Symbiosis is:",
+      "choices": [
+        "A close association between different organisms",
+        "Competition for abiotic resources only",
+        "A change in climate",
+        "A feeding level"
+      ],
+      "answer": 0,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "It includes mutualism, commensalism and parasitism."
+    },
+    {
+      "id": "q116",
+      "type": "mcq",
+      "prompt": "Permafrost is ground that remains frozen for at least:",
+      "choices": [
+        "One month",
+        "One season",
+        "Two consecutive years",
+        "Ten consecutive years"
+      ],
+      "answer": 2,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Permafrost remains frozen for at least two years."
+    },
+    {
+      "id": "q117",
+      "type": "mcq",
+      "prompt": "Ecological succession is:",
+      "choices": [
+        "Movement of water through soil",
+        "Change in community composition over time",
+        "Transfer of energy between trophic levels",
+        "Removal of atmospheric nitrogen"
+      ],
+      "answer": 1,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Communities change over time."
+    },
+    {
+      "id": "q118",
+      "type": "mcq",
+      "prompt": "Reduced leaves and nocturnal activity are adaptations associated with:",
+      "choices": [
+        "Forests",
+        "Grasslands",
+        "Tundra",
+        "Deserts"
+      ],
+      "answer": 3,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "These adaptations help conserve water."
+    },
+    {
+      "id": "q119",
+      "type": "mcq",
+      "prompt": "Seasonal water availability, grazing and fire may limit trees in:",
+      "choices": [
+        "Grasslands",
+        "Coral reefs",
+        "Mangroves",
+        "Tundra only"
+      ],
+      "answer": 0,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "These factors influence grassland vegetation."
+    },
+    {
+      "id": "q120",
+      "type": "mcq",
+      "prompt": "Tropical, temperate and boreal types belong to:",
+      "choices": [
+        "Deserts",
+        "Grasslands",
+        "Forests",
+        "Aquatic ecosystems"
+      ],
+      "answer": 2,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "These are forest types."
+    },
+    {
+      "id": "q121",
+      "type": "mcq",
+      "prompt": "Which factors are useful when interpreting climate graphs?",
+      "choices": [
+        "Species names only",
+        "Annual precipitation, wet and dry months, and temperature variation",
+        "Predator numbers only",
+        "Soil colour only"
+      ],
+      "answer": 1,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "These climate features help identify biomes."
+    },
+    {
+      "id": "q122",
+      "type": "mcq",
+      "prompt": "A disturbance removes vegetation but soil remains. Which succession is expected?",
+      "choices": [
+        "Primary succession",
+        "Mutualism",
+        "Parasitism",
+        "Secondary succession"
+      ],
+      "answer": 3,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Soil remains after disturbance."
+    },
+    {
+      "id": "q123",
+      "type": "mcq",
+      "prompt": "Two organisms benefit from a close association. This is:",
+      "choices": [
+        "Mutualism",
+        "Commensalism",
+        "Parasitism",
+        "Predation"
+      ],
+      "answer": 0,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Both benefit."
+    },
+    {
+      "id": "q124",
+      "type": "mcq",
+      "prompt": "One organism benefits while the other is largely unaffected. This is:",
+      "choices": [
+        "Competition",
+        "Mutualism",
+        "Commensalism",
+        "Parasitism"
+      ],
+      "answer": 2,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "One benefits without significantly affecting the other."
+    },
+    {
+      "id": "q125",
+      "type": "mcq",
+      "prompt": "Which interaction transfers energy from prey to predator?",
+      "choices": [
+        "Mutualism",
+        "Predation",
+        "Commensalism",
+        "Competition"
+      ],
+      "answer": 1,
+      "topic": "LO3-3.1 Terrestrial Biomes and Communities",
+      "explanation": "Predators feed on prey."
+    },
+    {
+      "id": "q126",
+      "type": "mcq",
+      "prompt": "Tubli Bay mangroves:",
+      "choices": [
+        "Increase coastal erosion",
+        "Remove fish habitats",
+        "Prevent all sediment movement",
+        "Trap sediment and shelter young animals"
+      ],
+      "answer": 3,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "Mangroves provide sediment control and shelter."
+    },
+    {
+      "id": "q127",
+      "type": "mcq",
+      "prompt": "Seagrass beds provide:",
+      "choices": [
+        "Feeding habitat for dugongs and support for fisheries",
+        "Only deep-sea habitat",
+        "Atmospheric nitrogen fixation only",
+        "Land for reclamation"
+      ],
+      "answer": 0,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "Seagrass supports dugongs and fisheries."
+    },
+    {
+      "id": "q128",
+      "type": "mcq",
+      "prompt": "Coral reefs provide:",
+      "choices": [
+        "Groundwater storage",
+        "Desert vegetation",
+        "Shelter and nursery habitat for fish",
+        "Atmospheric water storage"
+      ],
+      "answer": 2,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "Reefs support young fish."
+    },
+    {
+      "id": "q129",
+      "type": "mcq",
+      "prompt": "COP28 was held in:",
+      "choices": [
+        "Bahrain, 2022",
+        "Dubai, 2023",
+        "Qatar, 2024",
+        "Oman, 2021"
+      ],
+      "answer": 1,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "COP28 took place in Dubai in 2023."
+    },
+    {
+      "id": "q130",
+      "type": "mcq",
+      "prompt": "Blueprint Bahrain includes a stated carbon neutrality aim by:",
+      "choices": [
+        "2030",
+        "2040",
+        "2050",
+        "2060"
+      ],
+      "answer": 3,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "Bahrain reaffirmed its stated 2060 aim."
+    },
+    {
+      "id": "q131",
+      "type": "mcq",
+      "prompt": "Desertification is:",
+      "choices": [
+        "Land degradation in drylands driven by climate variation and human activity",
+        "Natural forest growth",
+        "Formation of aquatic habitats",
+        "Increased soil productivity"
+      ],
+      "answer": 0,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "Climate variation and human activities contribute."
+    },
+    {
+      "id": "q132",
+      "type": "mcq",
+      "prompt": "Mangroves are:",
+      "choices": [
+        "Freshwater grasses",
+        "Deep-sea organisms",
+        "Salt-tolerant coastal trees and shrubs",
+        "Desert shrubs only"
+      ],
+      "answer": 2,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "Mangroves tolerate salty coastal conditions."
+    },
+    {
+      "id": "q133",
+      "type": "mcq",
+      "prompt": "Dredging involves:",
+      "choices": [
+        "Planting coastal vegetation",
+        "Removing material from the seabed",
+        "Reducing water salinity",
+        "Creating freshwater aquifers"
+      ],
+      "answer": 1,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "Dredging removes seabed material."
+    },
+    {
+      "id": "q134",
+      "type": "mcq",
+      "prompt": "Land reclamation involves:",
+      "choices": [
+        "Restoring desert vegetation",
+        "Increasing groundwater storage",
+        "Connecting forest habitats",
+        "Creating land from water-covered areas"
+      ],
+      "answer": 3,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "Reclamation can remove coastal habitat."
+    },
+    {
+      "id": "q135",
+      "type": "mcq",
+      "prompt": "UNFCCC stands for:",
+      "choices": [
+        "United Nations Framework Convention on Climate Change",
+        "United Nations Fund for Coastal Conservation",
+        "Universal National Framework for Climate Control",
+        "United Nations Forum for Carbon Conservation"
+      ],
+      "answer": 0,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "UNFCCC is the international climate framework."
+    },
+    {
+      "id": "q136",
+      "type": "mcq",
+      "prompt": "COP stands for:",
+      "choices": [
+        "Climate Observation Programme",
+        "Carbon Organization Plan",
+        "Conference of the Parties",
+        "Coastal Protection Programme"
+      ],
+      "answer": 2,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "COP is the UNFCCC decision-making body."
+    },
+    {
+      "id": "q137",
+      "type": "mcq",
+      "prompt": "A global stocktake assesses:",
+      "choices": [
+        "National groundwater levels",
+        "Collective progress under the Paris Agreement",
+        "Species richness in Bahrain only",
+        "Individual ecosystem carrying capacity"
+      ],
+      "answer": 1,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "It assesses collective progress."
+    },
+    {
+      "id": "q138",
+      "type": "mcq",
+      "prompt": "Carbon neutrality involves:",
+      "choices": [
+        "Increasing all carbon emissions",
+        "Removing all greenhouse gases immediately",
+        "Stopping photosynthesis",
+        "Balancing carbon dioxide emissions with removal"
+      ],
+      "answer": 3,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "Emissions are balanced with removal."
+    },
+    {
+      "id": "q139",
+      "type": "mcq",
+      "prompt": "A green economy aims to:",
+      "choices": [
+        "Reduce environmental impact while supporting economic activity",
+        "Stop all economic activity",
+        "Increase pollution",
+        "Remove environmental protection"
+      ],
+      "answer": 0,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "It combines environmental and economic aims."
+    },
+    {
+      "id": "q140",
+      "type": "mcq",
+      "prompt": "Dredging can affect marine habitats by:",
+      "choices": [
+        "Reducing all suspended sediment",
+        "Increasing habitat connectivity",
+        "Increasing suspended sediment",
+        "Removing all seawater salinity"
+      ],
+      "answer": 2,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "Disturbed seabed material can enter the water."
+    },
+    {
+      "id": "q141",
+      "type": "mcq",
+      "prompt": "Land reclamation can affect marine ecosystems by:",
+      "choices": [
+        "Increasing nursery habitat",
+        "Removing coastal habitats",
+        "Reducing fishing pressure automatically",
+        "Increasing seagrass coverage"
+      ],
+      "answer": 1,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "Coastal habitat may be removed."
+    },
+    {
+      "id": "q142",
+      "type": "mcq",
+      "prompt": "Which activities can increase desertification?",
+      "choices": [
+        "Habitat restoration and controlled grazing",
+        "Improved irrigation and vegetation recovery",
+        "Reduced erosion and soil salinity",
+        "Overgrazing, vegetation loss and poor irrigation"
+      ],
+      "answer": 3,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "These activities increase land degradation."
+    },
+    {
+      "id": "q143",
+      "type": "mcq",
+      "prompt": "Declining soil productivity may affect:",
+      "choices": [
+        "Biodiversity, crop yields, farm incomes and water security",
+        "Only atmospheric temperature",
+        "Only coral reef diversity",
+        "Only marine salinity"
+      ],
+      "answer": 0,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "Soil degradation has several effects."
+    },
+    {
+      "id": "q144",
+      "type": "mcq",
+      "prompt": "Which actions can reduce desertification pressures?",
+      "choices": [
+        "Increased overgrazing",
+        "Removal of vegetation",
+        "Restoring vegetation, managing grazing and improving irrigation",
+        "Increasing soil salinity"
+      ],
+      "answer": 2,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "These actions reduce land degradation."
+    },
+    {
+      "id": "q145",
+      "type": "mcq",
+      "prompt": "Which pressures affect Bahrain’s coastal habitats?",
+      "choices": [
+        "Reduced fishing only",
+        "Pollution, warming and unsustainable fishing",
+        "Increased habitat connectivity only",
+        "Reduced suspended sediment only"
+      ],
+      "answer": 1,
+      "topic": "LO3-3.2 Bahrain’s Aquatic Ecosystems",
+      "explanation": "These pressures affect marine habitats."
+    },
+    {
+      "id": "q146",
+      "type": "mcq",
+      "prompt": "Genetic diversity is:",
+      "choices": [
+        "The number of ecosystems",
+        "The number of species",
+        "The distribution of habitats",
+        "Variation within a species"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Individuals of the same species can vary."
+    },
+    {
+      "id": "q147",
+      "type": "mcq",
+      "prompt": "Species richness is:",
+      "choices": [
+        "The number of species present",
+        "The number of individuals in one species",
+        "Variation within one species",
+        "The number of ecosystems present"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Richness counts species."
+    },
+    {
+      "id": "q148",
+      "type": "mcq",
+      "prompt": "Species evenness describes:",
+      "choices": [
+        "The number of habitats",
+        "Genetic variation within species",
+        "How evenly individuals are distributed among species",
+        "The number of trophic levels"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Evenness describes distribution."
+    },
+    {
+      "id": "q149",
+      "type": "mcq",
+      "prompt": "Ecosystem diversity is:",
+      "choices": [
+        "Variation within a population",
+        "Variety of ecosystems in an area",
+        "Number of individuals only",
+        "Number of producers only"
+      ],
+      "answer": 1,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "It compares different ecosystems."
+    },
+    {
+      "id": "q150",
+      "type": "mcq",
+      "prompt": "Ecosystem services are:",
+      "choices": [
+        "Harmful environmental changes",
+        "Methods of harvesting organisms",
+        "Atmospheric processes",
+        "Benefits provided by ecosystems"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Examples include pollination and nutrient recycling."
+    },
+    {
+      "id": "q151",
+      "type": "mcq",
+      "prompt": "Biodiversity includes:",
+      "choices": [
+        "Genetic, species and ecosystem diversity",
+        "Abiotic conditions only",
+        "Genetic diversity only",
+        "Species richness only"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Biodiversity includes three levels."
+    },
+    {
+      "id": "q152",
+      "type": "mcq",
+      "prompt": "Species diversity considers:",
+      "choices": [
+        "Temperature and salinity",
+        "Genetic variation only",
+        "Species richness and evenness",
+        "Ecosystem size only"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Both richness and evenness matter."
+    },
+    {
+      "id": "q153",
+      "type": "mcq",
+      "prompt": "Pollination is:",
+      "choices": [
+        "Recycling nutrients in soil",
+        "Transfer of pollen supporting plant reproduction",
+        "Breakdown of dead organisms",
+        "Storage of carbon in vegetation"
+      ],
+      "answer": 1,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Pollination supports plant reproduction."
+    },
+    {
+      "id": "q154",
+      "type": "mcq",
+      "prompt": "Nutrient recycling involves:",
+      "choices": [
+        "Permanent removal of nutrients",
+        "Storage of nutrients in atmosphere only",
+        "Removal of soil minerals",
+        "Return and reuse of nutrients within ecosystems"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Nutrients are returned and reused."
+    },
+    {
+      "id": "q155",
+      "type": "mcq",
+      "prompt": "Functional overlap occurs when:",
+      "choices": [
+        "Different species perform similar ecological roles",
+        "All species compete for one resource",
+        "Every species has a different habitat",
+        "All trophic levels disappear"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Similar roles can support ecosystem functions."
+    },
+    {
+      "id": "q156",
+      "type": "mcq",
+      "prompt": "Variation in drought tolerance among plants of one species represents:",
+      "choices": [
+        "Species richness",
+        "Ecosystem diversity",
+        "Genetic diversity",
+        "Species evenness"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "It is variation within a species."
+    },
+    {
+      "id": "q157",
+      "type": "mcq",
+      "prompt": "Reefs, mangroves and seagrass beds in one area represent:",
+      "choices": [
+        "Genetic diversity",
+        "Ecosystem diversity",
+        "Species evenness",
+        "Population density"
+      ],
+      "answer": 1,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "They are different ecosystems."
+    },
+    {
+      "id": "q158",
+      "type": "mcq",
+      "prompt": "Two sites contain the same number of species but different distributions of individuals. They differ in:",
+      "choices": [
+        "Species richness",
+        "Ecosystem diversity",
+        "Genetic diversity",
+        "Species evenness"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Equal richness can hide different evenness."
+    },
+    {
+      "id": "q159",
+      "type": "mcq",
+      "prompt": "Which organisms contribute to crop reproduction?",
+      "choices": [
+        "Pollinators",
+        "Decomposers only",
+        "Predators only",
+        "Nitrogen-fixing bacteria only"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Pollinators support reproduction."
+    },
+    {
+      "id": "q160",
+      "type": "mcq",
+      "prompt": "Which organisms recycle nutrients by breaking down material?",
+      "choices": [
+        "Producers",
+        "Primary consumers",
+        "Decomposers",
+        "Predators"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Decomposers recycle nutrients."
+    },
+    {
+      "id": "q161",
+      "type": "mcq",
+      "prompt": "Coastal vegetation can provide ecosystem services by:",
+      "choices": [
+        "Increasing sediment loss",
+        "Storing carbon and stabilizing sediments",
+        "Removing all fish habitats",
+        "Preventing photosynthesis"
+      ],
+      "answer": 1,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "These are ecosystem services."
+    },
+    {
+      "id": "q162",
+      "type": "mcq",
+      "prompt": "Genetic diversity can improve the chance that some individuals survive:",
+      "choices": [
+        "Only harvesting",
+        "Only habitat fragmentation",
+        "Only predation",
+        "Disease or drought"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Different individuals may tolerate different pressures."
+    },
+    {
+      "id": "q163",
+      "type": "mcq",
+      "prompt": "When comparing biodiversity at two sites, sampling should use:",
+      "choices": [
+        "Similar areas, methods and effort",
+        "Different methods at each site",
+        "Different sampling effort",
+        "Only one species"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Consistent sampling supports fair comparison."
+    },
+    {
+      "id": "q164",
+      "type": "mcq",
+      "prompt": "Sampling at only one time or location may miss:",
+      "choices": [
+        "All genetic diversity",
+        "All ecosystem services",
+        "Seasonal or spatial variation",
+        "All species richness"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Biodiversity can vary across time and space."
+    },
+    {
+      "id": "q165",
+      "type": "mcq",
+      "prompt": "If several species perform similar roles, an ecosystem function may continue when one species declines. This represents:",
+      "choices": [
+        "Species evenness",
+        "Functional overlap",
+        "Habitat fragmentation",
+        "Overexploitation"
+      ],
+      "answer": 1,
+      "topic": "LO4-4.1 Biodiversity and Ecosystem Services",
+      "explanation": "Other species may maintain the function."
+    },
+    {
+      "id": "q166",
+      "type": "mcq",
+      "prompt": "Habitat loss is:",
+      "choices": [
+        "Connecting habitat patches",
+        "Increasing habitat area",
+        "Restoring degraded habitat",
+        "Removal of habitat, including feeding and breeding places"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Habitat loss removes living space."
+    },
+    {
+      "id": "q167",
+      "type": "mcq",
+      "prompt": "Habitat fragmentation involves:",
+      "choices": [
+        "Division of habitat into smaller, separated patches",
+        "Increasing habitat connectivity",
+        "Creating new ecosystems",
+        "Protecting continuous habitat"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Fragmentation separates habitat patches."
+    },
+    {
+      "id": "q168",
+      "type": "mcq",
+      "prompt": "Overexploitation is:",
+      "choices": [
+        "Protection of organisms",
+        "Restoration of habitats",
+        "Harvesting organisms faster than populations can recover",
+        "Increasing population reproduction"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Harvesting exceeds recovery."
+    },
+    {
+      "id": "q169",
+      "type": "mcq",
+      "prompt": "In situ conservation involves:",
+      "choices": [
+        "Storing seeds in a facility",
+        "Protecting organisms in their natural habitat",
+        "Removing organisms from their habitat",
+        "Storing organisms outside natural habitat"
+      ],
+      "answer": 1,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "In situ means in natural habitat."
+    },
+    {
+      "id": "q170",
+      "type": "mcq",
+      "prompt": "Ex situ conservation occurs:",
+      "choices": [
+        "Within natural habitat only",
+        "Inside protected forests only",
+        "Through habitat corridors",
+        "Outside natural habitat"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Seed banks are an example."
+    },
+    {
+      "id": "q171",
+      "type": "mcq",
+      "prompt": "Habitat corridors:",
+      "choices": [
+        "Connect habitat patches and support movement",
+        "Remove habitat patches",
+        "Increase habitat fragmentation",
+        "Restrict all movement"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Corridors improve connectivity."
+    },
+    {
+      "id": "q172",
+      "type": "mcq",
+      "prompt": "A baseline is:",
+      "choices": [
+        "A desired future outcome",
+        "A final conservation result",
+        "Initial conditions used as a reference",
+        "A harvesting restriction"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "A baseline supports comparison."
+    },
+    {
+      "id": "q173",
+      "type": "mcq",
+      "prompt": "A target is:",
+      "choices": [
+        "An initial condition",
+        "A measurable desired outcome",
+        "A natural disturbance",
+        "A comparison habitat only"
+      ],
+      "answer": 1,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Targets should be measurable."
+    },
+    {
+      "id": "q174",
+      "type": "mcq",
+      "prompt": "Monitoring involves:",
+      "choices": [
+        "Measuring conditions once only",
+        "Removing all threats immediately",
+        "Establishing habitat fragmentation",
+        "Repeated tracking of conditions and outcomes"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Monitoring tracks change over time."
+    },
+    {
+      "id": "q175",
+      "type": "mcq",
+      "prompt": "Pollution involves:",
+      "choices": [
+        "Harmful changes to air, soil or water quality",
+        "Increased habitat connectivity",
+        "Improved ecosystem health",
+        "Increased genetic diversity"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Pollution harms environmental quality."
+    },
+    {
+      "id": "q176",
+      "type": "mcq",
+      "prompt": "Conservation is:",
+      "choices": [
+        "Removal of all organisms",
+        "Uncontrolled harvesting",
+        "Protection and management of organisms and habitats",
+        "Division of habitats"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Conservation protects biodiversity."
+    },
+    {
+      "id": "q177",
+      "type": "mcq",
+      "prompt": "A protected area is:",
+      "choices": [
+        "An area used only for harvesting",
+        "An area managed to conserve habitats and species",
+        "A seed-storage facility",
+        "An area without organisms"
+      ],
+      "answer": 1,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Protected areas conserve biodiversity."
+    },
+    {
+      "id": "q178",
+      "type": "mcq",
+      "prompt": "Habitat restoration involves:",
+      "choices": [
+        "Removing healthy habitats",
+        "Increasing pollution",
+        "Dividing habitat into patches",
+        "Repairing degraded habitats"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Restoration supports ecological recovery."
+    },
+    {
+      "id": "q179",
+      "type": "mcq",
+      "prompt": "A seed bank:",
+      "choices": [
+        "Stores seeds for conservation and possible future recovery",
+        "Protects marine habitats directly",
+        "Measures species evenness",
+        "Removes invasive species"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Seed banks are ex situ conservation."
+    },
+    {
+      "id": "q180",
+      "type": "mcq",
+      "prompt": "A catch limit is:",
+      "choices": [
+        "A restriction on habitat movement",
+        "A permanent ban on all fishing",
+        "A restriction on the amount harvested",
+        "A method of habitat restoration"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Catch limits restrict harvesting amounts."
+    },
+    {
+      "id": "q181",
+      "type": "mcq",
+      "prompt": "A seasonal closure is:",
+      "choices": [
+        "Permanent habitat removal",
+        "Temporary prohibition on harvesting during a specified period",
+        "A restriction on habitat connectivity",
+        "Continuous harvesting"
+      ],
+      "answer": 1,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "Harvesting is restricted temporarily."
+    },
+    {
+      "id": "q182",
+      "type": "mcq",
+      "prompt": "A reference site is used to:",
+      "choices": [
+        "Increase harvesting",
+        "Store seeds",
+        "Remove all organisms",
+        "Help assess conservation outcomes through comparison"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "It provides comparison evidence."
+    },
+    {
+      "id": "q183",
+      "type": "mcq",
+      "prompt": "Protected areas and habitat corridors are most directly useful for addressing:",
+      "choices": [
+        "Habitat loss and fragmentation",
+        "Atmospheric temperature anomalies",
+        "Acid deposition only",
+        "Groundwater salinity only"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "These actions protect and connect habitats."
+    },
+    {
+      "id": "q184",
+      "type": "mcq",
+      "prompt": "Which action directly addresses excessive harvesting?",
+      "choices": [
+        "Dredging",
+        "Land reclamation",
+        "Catch limits or seasonal closures",
+        "Increased groundwater pumping"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "These controls manage harvesting."
+    },
+    {
+      "id": "q185",
+      "type": "mcq",
+      "prompt": "A degraded wetland is restored. Which indicators can measure recovery?",
+      "choices": [
+        "Atmospheric nitrogen only",
+        "Native vegetation cover, water quality and successful breeding",
+        "Resource costs only",
+        "Salinity of unrelated aquifers only"
+      ],
+      "answer": 1,
+      "topic": "LO4-4.2 Biodiversity Threats and Conservation",
+      "explanation": "These indicators measure wetland recovery."
+    },
+    {
+      "id": "q186",
+      "type": "mcq",
+      "prompt": "Acid deposition involves:",
+      "choices": [
+        "Carbon dioxide forming oxygen",
+        "Methane forming groundwater",
+        "Nitrogen fixation in soil",
+        "Sulfur dioxide and nitrogen oxides forming sulfuric and nitric acids"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "These pollutants react to form acids."
+    },
+    {
+      "id": "q187",
+      "type": "mcq",
+      "prompt": "A decrease of one pH unit represents:",
+      "choices": [
+        "A tenfold increase in hydrogen ion concentration",
+        "A tenfold decrease in hydrogen ion concentration",
+        "No change in acidity",
+        "A twofold increase in hydrogen ion concentration"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "Each pH unit represents a tenfold change."
+    },
+    {
+      "id": "q188",
+      "type": "mcq",
+      "prompt": "The enhanced greenhouse effect results from:",
+      "choices": [
+        "Lower greenhouse gas concentrations",
+        "Reduced infrared absorption",
+        "Higher greenhouse gas concentrations",
+        "Increased nitrogen fixation"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "More greenhouse gases strengthen warming."
+    },
+    {
+      "id": "q189",
+      "type": "mcq",
+      "prompt": "A temperature anomaly is:",
+      "choices": [
+        "Total annual rainfall",
+        "Difference from the reference-period average",
+        "Maximum temperature only",
+        "Minimum temperature only"
+      ],
+      "answer": 1,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "Anomalies compare temperature with a baseline."
+    },
+    {
+      "id": "q190",
+      "type": "mcq",
+      "prompt": "Mitigation involves:",
+      "choices": [
+        "Preparing coasts for flooding",
+        "Adjusting to higher temperatures",
+        "Responding to habitat loss only",
+        "Reducing greenhouse gas emissions or enhancing removal"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "Mitigation addresses the causes of warming."
+    },
+    {
+      "id": "q191",
+      "type": "mcq",
+      "prompt": "Adaptation involves:",
+      "choices": [
+        "Preparing for or adjusting to climate impacts",
+        "Increasing greenhouse gas emissions",
+        "Measuring temperature only",
+        "Removing all atmospheric carbon dioxide"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "Adaptation addresses climate impacts."
+    },
+    {
+      "id": "q192",
+      "type": "mcq",
+      "prompt": "Coral bleaching may occur when heat stress causes corals to:",
+      "choices": [
+        "Increase nutrient storage",
+        "Gain additional symbiotic algae",
+        "Lose symbiotic algae and become pale",
+        "Increase calcium production"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "Heat stress can cause bleaching."
+    },
+    {
+      "id": "q193",
+      "type": "mcq",
+      "prompt": "Acid rain is:",
+      "choices": [
+        "Dry deposition without precipitation",
+        "Wet acid deposition containing acidic substances",
+        "Rain containing only carbon dioxide",
+        "Groundwater with increased salinity"
+      ],
+      "answer": 1,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "Acid rain is wet deposition."
+    },
+    {
+      "id": "q194",
+      "type": "mcq",
+      "prompt": "Dry deposition occurs when:",
+      "choices": [
+        "Acidic rain reaches the ground",
+        "Snow contains acidic substances",
+        "Water vapour condenses",
+        "Acid-forming pollutants or acidic particles reach surfaces without precipitation"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "Dry deposition does not require rain."
+    },
+    {
+      "id": "q195",
+      "type": "mcq",
+      "prompt": "Acidification is:",
+      "choices": [
+        "A decrease in pH that may damage soil and aquatic ecosystems",
+        "An increase in soil nutrients only",
+        "An increase in water availability",
+        "A decrease in atmospheric gases"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "Lower pH can damage ecosystems."
+    },
+    {
+      "id": "q196",
+      "type": "mcq",
+      "prompt": "Greenhouse gases absorb and re-emit:",
+      "choices": [
+        "Incoming nitrogen gas",
+        "Visible light only",
+        "Outgoing infrared radiation",
+        "Atmospheric water only"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "This contributes to the greenhouse effect."
+    },
+    {
+      "id": "q197",
+      "type": "mcq",
+      "prompt": "The greenhouse effect is warming associated with greenhouse gases:",
+      "choices": [
+        "Removing all solar radiation",
+        "Absorbing and re-emitting outgoing infrared radiation",
+        "Preventing evaporation",
+        "Returning nitrogen to the atmosphere"
+      ],
+      "answer": 1,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "Greenhouse gases contribute to warming."
+    },
+    {
+      "id": "q198",
+      "type": "mcq",
+      "prompt": "Climate change includes long-term changes in:",
+      "choices": [
+        "Species richness only",
+        "Groundwater storage only",
+        "Habitat connectivity only",
+        "Temperature, rainfall, extremes and sea level"
+      ],
+      "answer": 3,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "Climate change includes several long-term changes."
+    },
+    {
+      "id": "q199",
+      "type": "mcq",
+      "prompt": "A climate trend is:",
+      "choices": [
+        "A sustained change indicated by evidence over a longer period",
+        "A single warm year",
+        "A daily temperature measurement",
+        "A short-term rainfall event"
+      ],
+      "answer": 0,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "Long-term evidence is needed to establish a trend."
+    },
+    {
+      "id": "q200",
+      "type": "mcq",
+      "prompt": "The reference-period average is:",
+      "choices": [
+        "The highest temperature recorded",
+        "The temperature of one warm year",
+        "The average over a chosen baseline period used to calculate anomalies",
+        "The difference between two daily temperatures"
+      ],
+      "answer": 2,
+      "topic": "LO4-4.3 Acid Deposition and Climate Change",
+      "explanation": "Temperature anomalies are calculated against this average."
+    },
+    {
+      "id": "q201",
+      "type": "mcq",
+      "prompt": "Which statement best describes the carbon cycle?",
+      "choices": [
+        "Nitrogen moves through soil and living organisms.",
+        "Water moves through evaporation and precipitation.",
+        "Photosynthesis takes up CO₂, while respiration, decomposition and combustion release it.",
+        "Nutrients move between trophic levels only."
+      ],
+      "answer": 2,
+      "topic": "Coverage Check",
+      "explanation": "These processes describe the movement of carbon."
+    },
+    {
+      "id": "q202",
+      "type": "mcq",
+      "prompt": "Which statement best describes the water cycle?",
+      "choices": [
+        "Evaporation and transpiration are followed by condensation and precipitation.",
+        "Fixation is followed by nitrification and denitrification.",
+        "Photosynthesis is followed by respiration and combustion.",
+        "Decomposition is followed by nitrogen assimilation."
+      ],
+      "answer": 0,
+      "topic": "Coverage Check",
+      "explanation": "These are the main stages of the water cycle."
+    },
+    {
+      "id": "q203",
+      "type": "mcq",
+      "prompt": "Nutrient runoff can cause:",
+      "choices": [
+        "Reduced algal growth",
+        "Increased habitat connectivity",
+        "Reduced decomposition",
+        "Algal blooms and dissolved oxygen consumption during decomposition"
+      ],
+      "answer": 3,
+      "topic": "Coverage Check",
+      "explanation": "Nutrients stimulate algal blooms, and decomposition consumes oxygen."
+    },
+    {
+      "id": "q204",
+      "type": "mcq",
+      "prompt": "Which statement describes coastal aquifer salinization?",
+      "choices": [
+        "Freshwater enters the atmosphere.",
+        "Excessive pumping allows salty water to enter freshwater aquifers.",
+        "Treated wastewater enters agricultural soil.",
+        "Rainwater moves into the ground."
+      ],
+      "answer": 1,
+      "topic": "Coverage Check",
+      "explanation": "Excessive pumping can allow seawater to enter freshwater aquifers."
+    },
+    {
+      "id": "q205",
+      "type": "mcq",
+      "prompt": "Which statement describes parasitism?",
+      "choices": [
+        "Both interacting organisms benefit.",
+        "One organism benefits while the other is unaffected.",
+        "One organism benefits while the host is harmed.",
+        "Both organisms are harmed."
+      ],
+      "answer": 2,
+      "topic": "Coverage Check",
+      "explanation": "The parasite benefits at the host's expense."
+    },
+    {
+      "id": "q206",
+      "type": "mcq",
+      "prompt": "Which of the following is an example of a host being harmed by another organism?",
+      "choices": [
+        "Parasitism",
+        "Mutualism",
+        "Commensalism",
+        "Competition"
+      ],
+      "answer": 0,
+      "topic": "Coverage Check",
+      "explanation": "In parasitism, the host is harmed."
+    },
+    {
+      "id": "q207",
+      "type": "mcq",
+      "prompt": "Which statement best describes ecological succession?",
+      "choices": [
+        "Movement of water into soil",
+        "Transfer of energy between consumers",
+        "Removal of organisms faster than recovery",
+        "Change in the composition of an ecological community over time"
+      ],
+      "answer": 3,
+      "topic": "Coverage Check",
+      "explanation": "Succession describes changes in communities over time."
+    },
+    {
+      "id": "q208",
+      "type": "mcq",
+      "prompt": "Which statement describes secondary succession?",
+      "choices": [
+        "Succession that starts where soil is absent",
+        "Succession following disturbance where soil remains",
+        "Succession that occurs only in deserts",
+        "Succession that prevents community changes"
+      ],
+      "answer": 1,
+      "topic": "Coverage Check",
+      "explanation": "Secondary succession occurs where soil remains."
+    },
+    {
+      "id": "q209",
+      "type": "mcq",
+      "prompt": "Which statement describes primary succession?",
+      "choices": [
+        "Succession after a disturbance where soil remains",
+        "Changes in population size",
+        "Succession that starts where soil is absent",
+        "Recovery of an ecosystem after drought"
+      ],
+      "answer": 2,
+      "topic": "Coverage Check",
+      "explanation": "Primary succession begins without soil."
+    },
+    {
+      "id": "q210",
+      "type": "mcq",
+      "prompt": "Which statement best describes functional overlap?",
+      "choices": [
+        "Different species perform similar ecological roles.",
+        "All species perform completely different roles.",
+        "Species have identical genetic information.",
+        "All organisms occupy the same trophic level."
+      ],
+      "answer": 0,
+      "topic": "Coverage Check",
+      "explanation": "Similar ecological roles may allow an ecosystem function to continue if one species declines."
+    }
+  ]
+}

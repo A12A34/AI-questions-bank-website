@@ -1,6 +1,14 @@
 {
   "banks": [
     {
+      "id": "bio-final-exam",
+      "title": "BIO Final Exam",
+      "file": "final/bio-final-exam.json",
+      "subject": "Final",
+      "gradeLevel": "Grade 12",
+      "difficulty": "Intermediate"
+    },
+    {
       "id": "dl-final-exam",
       "title": "DL Final Exam",
       "file": "final/dl-final-exam.json",
