@@ -1,4 +1,5 @@
-import { initPreferences, getPreferences, restorePreferences } from "./preferences.mjs?v=2";
+import { initPreferences, getPreferences, restorePreferences } from "./preferences.mjs?v=3";
+import { initHosted, openHost } from "./hosted.mjs";
 import { mountAuthoring } from "./quiz-editor.mjs";
 import { api, dashboard, placementFields, node } from "./platform.js";
 import { downloadOfflineQuizHtml } from "./offline-export.js?v=2";
@@ -383,6 +384,13 @@ function saveJson(key, value) {
 
 
 function allQuizMetadata() { return state.banks; }
+function canHost(quiz) {
+  if (!state.user || !quiz) return false;
+  const meta = state.banks.find(q => q.id === quiz.id) || quiz;
+  const folder = catalog?.folders.find(f => f.id === meta.folder_id);
+  return (meta.status === "draft" && meta.author_id === state.user.id) ||
+    (meta.status === "approved" && (!meta.folder_id || folder?.visible));
+}
 
 function showFeedbackStatus(message, isError = false) {
   els.feedbackStatus.hidden = false;
@@ -1095,7 +1103,7 @@ function showHomeError(message) {
     globalThis.studySessionUser = state.user;
     if (!catalog.semesters.some(s => s.id === semester)) semester = catalog.settings.default_semester;
     persist("qb-home", semester);
-    state.banks = catalog.quizzes.filter(q => q.status === "approved");
+    state.banks = catalog.quizzes.filter(q => q.status === "approved" || (q.status === "draft" && q.author_id === state.user?.id));
     state.folders = catalog.folders.filter(f => f.semester_id === semester)
       .map(f => ({ name: f.name, permission: f.visible ? "public" : "private" }));
     renderSwitcher(); renderAccountBar();
@@ -1154,6 +1162,11 @@ function renderHome() {
             catch(error) { showHomeError("Could not download quiz: " + error.message); }
             finally { download.disabled = false; download.textContent = "Download"; }
           }); entry.append(download); list.append(entry);
+          if (canHost(bank)) {
+            const host = document.createElement("button");
+            host.type = "button"; host.className = "btn btn-secondary"; host.textContent = "Host Quiz";
+            host.addEventListener("click", () => openHost(bank)); entry.append(host);
+          }
         });
       folder.append(list);
       els.bankList.append(folder);
@@ -1236,6 +1249,8 @@ function openBankSetup(bank) {
 }
 
 function showSetupView(show) {
+  const host = document.getElementById("host-current");
+  if (host) host.hidden = !show || !state.bank || !canHost(state.bank);
   if (els.quizSetup) els.quizSetup.hidden = !show;
   if (els.quizActive) els.quizActive.hidden = show;
   if (els.flashcardsView) els.flashcardsView.hidden = true;
@@ -2777,6 +2792,7 @@ async function init() {
     await loadAccountState(bootstrap);
     await loadBanks(bootstrap);
     renderHome();
+    initHosted({getUser: () => state.user, getCurrent: () => state.bank});
   } catch (error) {
     showHomeError(error.message || "Could not load the website.");
   }

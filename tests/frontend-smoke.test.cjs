@@ -34,6 +34,7 @@ test("home initializes and remembers the selected semester", async () => {
     localStorage: { getItem: k => storage.get(k) ?? null, setItem: (k,v) => storage.set(k,v), removeItem: k => storage.delete(k) },
     api: async path => path === "me" ? { user: null, state: null } : catalog,
     initPreferences() {}, getPreferences: () => ({theme:"light",accent:"#175bb5",size:"medium",view:"list"}), restorePreferences() {},
+    initHosted() {}, openHost() {},
     node: () => new Element(), dashboard() {}, placementFields() {}, downloadOfflineQuizHtml() {},
     addEventListener() {}, console, setTimeout, clearTimeout,
   };

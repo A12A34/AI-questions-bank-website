@@ -33,6 +33,16 @@ The browser-only accounts from the old site are not valid Supabase accounts. Use
 
 The former GitHub Pages deployment workflow has been replaced by checks. Disable any already-published GitHub Pages site in repository settings if it exposes the old static banks. Repository visibility also controls access to the source files.
 
+## Hosted quizzes
+
+Apply `supabase/migrations/003_hosted_quizzes.sql` after the platform migration before deploying the hosted quiz API. The tables and functions are server-only. The existing Supabase server credentials are used.
+
+Signed-in users can host visible approved quizzes and their own drafts. Share the six-digit code, link or QR with players. Guests join with a nickname and preset avatar. Sessions support 20 players, live host controls and self-paced challenges with a deadline of up to seven days. Live sessions expire after 24 hours. Player credentials are retained in the current browser tab for reconnection.
+
+Classic and Teams score objective answers, with an optional time bonus for timed live questions. Island Journey advances on correct answers. Writing, fill and code use self-assessment after reveal and are reported separately from objective scores. Submitted code is never executed. Hosts can download a CSV report. Public practice banks remain accessible during games, so these sessions are intended for classroom engagement.
+
+BIO choice updates can be checked with `node scripts/update-bio-choices.cjs` and applied with `--apply`. The script checks the live question IDs, prompts and answer positions and updates only that bank's choices.
+
 ## Administration
 
 Admins can manage quizzes, folders, users, site settings and activity from the dashboard. A folder move also moves its quizzes to the target semester. Move quizzes out before deleting a folder. The API prevents an admin from removing their own admin access. Public access controls whether visitors can browse without signing in. Hidden folders and unpublished quizzes are excluded from the public catalog.

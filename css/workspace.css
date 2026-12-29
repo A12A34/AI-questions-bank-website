@@ -35,7 +35,7 @@ html[data-theme="dark"] {
 }
 html[data-theme] body { background-image: none; }
 html, body { font-size: 16px; line-height: 1.55; }
-.app { width: min(100% - 4rem, 1320px); padding: 0 0 4rem; }
+.app { width: calc(100% - 4rem); padding: 0 0 4rem; }
 .skip-link {
   position: fixed; top: .5rem; left: .5rem; z-index: 20;
   padding: .6rem 1rem; background: var(--bg-elev); color: var(--accent);

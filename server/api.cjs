@@ -127,10 +127,12 @@ async function catalog(user) {
   if (!settings.public_access && !user) fail(401, "Sign in to view this site.");
   const visible = new Set(folders.filter(f => f.visible).map(f => f.id));
   return { semesters, settings, folders: admin ? folders : folders.filter(f => f.visible),
-    quizzes: quizzes.filter(q => admin || (q.status === "approved" && (!q.folder_id || visible.has(q.folder_id)))),
+    quizzes: quizzes.filter(q => admin || (q.status === "approved" && (!q.folder_id || visible.has(q.folder_id))) ||
+      (user && q.author_id === user.id && q.status === "draft")),
     user };
 }
 const studyRoute = require("./study.cjs").createStudyRoutes({db,fail,requireUser,requireAdmin,validateKey});
+const hostedRoute = require("./hosted.cjs").createHostedRoutes({db,fail,requireUser,validateKey});
 async function route(req, res, path, body) {
   const method = req.method;
   if (path === "auth/register" || path === "auth/login") {
@@ -154,6 +156,10 @@ async function route(req, res, path, body) {
     return { ok: true };
   }
   const user = await identity(req, res);
+  if (path.startsWith("hosted/")) {
+    const result = await hostedRoute(req, path, body, user);
+    if (result !== undefined) return result;
+  }
   if (path.startsWith("study/") || path === "admin/study") {
     const result = await studyRoute(path, method, body, user);
     if (result !== undefined) return result;

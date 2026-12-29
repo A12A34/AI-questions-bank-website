@@ -1,4 +1,5 @@
-const defaults = {theme:"light",accent:"#175bb5",size:"medium",view:"list"};
+const defaults = {theme:"light",accent:"#175bb5",size:"medium",view:"list",background:"neutral",font:"default",density:"comfortable",contrast:"standard",motion:"normal"};
+const fields=Object.keys(defaults);
 const key = "qb-appearance-v1";
 const colors = ["#175bb5","#7047bd","#087a56","#b24426","#a63272"];
 const media = matchMedia("(prefers-color-scheme: dark)");
@@ -7,8 +8,13 @@ function clean(p={}) {
   return {
     theme:["light","dark","system"].includes(p.theme)?p.theme:defaults.theme,
     accent:/^#[0-9a-f]{6}$/i.test(p.accent||"")?p.accent:defaults.accent,
-    size:["small","medium","large"].includes(p.size)?p.size:defaults.size,
-    view:["grid","list"].includes(p.view)?p.view:defaults.view
+    size:["small","medium","large","extra"].includes(p.size)?p.size:defaults.size,
+    view:["grid","list"].includes(p.view)?p.view:defaults.view,
+    background:["neutral","warm","cool"].includes(p.background)?p.background:defaults.background,
+    font:["default","system","serif","monospace"].includes(p.font)?p.font:defaults.font,
+    density:["compact","comfortable","spacious"].includes(p.density)?p.density:defaults.density,
+    contrast:["standard","high"].includes(p.contrast)?p.contrast:defaults.contrast,
+    motion:["normal","reduced"].includes(p.motion)?p.motion:defaults.motion
   };
 }
 function local() { try{
@@ -36,6 +42,7 @@ function apply() {
   root.dataset.theme=dark?"dark":"light";
   root.dataset.textSize=prefs.size;
   root.dataset.quizView=prefs.view;
+  for(const field of ["background","font","density","contrast","motion"])root.dataset[field]=prefs[field];
   const accent=readable(prefs.accent,dark);
   root.style.setProperty("--accent",accent);
   root.style.setProperty("--accent-strong",accent);
@@ -46,7 +53,7 @@ function apply() {
   root.style.setProperty("--accent-ink",luminance(accent)>.179?"#101820":"#ffffff");
   document.querySelectorAll("[data-view-choice]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.viewChoice===prefs.view)));
   const form=document.getElementById("appearance-form");
-  if(form){for(const field of ["theme","accent","size","view"]) form.elements[field].value=prefs[field];}
+  if(form){for(const field of fields) if(form.elements[field])form.elements[field].value=prefs[field];}
 }
 export function getPreferences(){return {...prefs};}
 export function setPreferences(value,notify=true) {
@@ -69,7 +76,12 @@ export function initPreferences(onChange) {
     <label>Theme<select name="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>
     <label>Accent color<input type="color" name="accent"></label>
     <div class="accent-presets" aria-label="Accent presets"></div>
-    <label>Text size<select name="size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label>
+    <label>Text size<select name="size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="extra">Extra Large</option></select></label>
+    <label>Background<select name="background"><option value="neutral">Neutral</option><option value="warm">Warm</option><option value="cool">Cool</option></select></label>
+    <label>Font<select name="font"><option value="default">Default</option><option value="system">System</option><option value="serif">Serif</option><option value="monospace">Monospace</option></select></label>
+    <label>Density<select name="density"><option value="compact">Compact</option><option value="comfortable">Comfortable</option><option value="spacious">Spacious</option></select></label>
+    <label>Contrast<select name="contrast"><option value="standard">Standard</option><option value="high">High</option></select></label>
+    <label>Motion<select name="motion"><option value="normal">Normal</option><option value="reduced">Reduced</option></select></label>
     <label>Default subject folder view<select name="view"><option value="grid">Grid</option><option value="list">List</option></select></label>
     <button type="button" data-reset class="btn btn-secondary">Reset settings</button>
   </form>`;

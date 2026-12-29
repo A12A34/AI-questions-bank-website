@@ -100,7 +100,7 @@ html[data-theme="light"] body {
 }
 
 .app {
-  width: min(100% - 2rem, 1600px);
+  width: calc(100% - 2rem);
   max-width: none;
   margin: 0 auto;
   padding: 1.5rem 1.25rem 4rem;
@@ -1839,7 +1839,7 @@ input.numeric-answer.incorrect {
 
 @media (max-width: 680px) {
   .app {
-    width: min(100% - 1rem, 1600px);
+    width: calc(100% - 1rem);
     padding-inline: 0.5rem;
   }
 
