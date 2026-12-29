@@ -1,4 +1,4 @@
-import { initPreferences, getPreferences, restorePreferences } from "./preferences.mjs";
+import { initPreferences, getPreferences, restorePreferences } from "./preferences.mjs?v=2";
 import { mountAuthoring } from "./quiz-editor.mjs";
 import { api, dashboard, placementFields, node } from "./platform.js";
 import { downloadOfflineQuizHtml } from "./offline-export.js?v=2";

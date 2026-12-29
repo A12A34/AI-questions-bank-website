@@ -70,7 +70,7 @@ export function initPreferences(onChange) {
     <label>Accent color<input type="color" name="accent"></label>
     <div class="accent-presets" aria-label="Accent presets"></div>
     <label>Text size<select name="size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label>
-    <label>Default view<select name="view"><option value="grid">Grid</option><option value="list">List</option></select></label>
+    <label>Default subject folder view<select name="view"><option value="grid">Grid</option><option value="list">List</option></select></label>
     <button type="button" data-reset class="btn btn-secondary">Reset settings</button>
   </form>`;
   document.body.append(dialog);
