@@ -2,6 +2,9 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const E=require("../server/hosted-engine.cjs");
 const {createHostedRoutes}=require("../server/hosted.cjs");
+test("hosted Vercel route uses the platform handler",()=>{
+  assert.equal(require("../api/hosted/[action].js"),require("../server/api.cjs").handler);
+});
 const quiz={title:"Test",questions:[
   {id:"q1",type:"mcq",prompt:"Pick",choices:["A","B"],answer:1,explanation:"B"},
   {id:"q2",type:"tf",prompt:"True?",answer:true},
