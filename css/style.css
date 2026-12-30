@@ -142,8 +142,7 @@ html[data-theme="light"] body {
   width: 0.7rem;
   height: 0.7rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--ok));
-  box-shadow: 0 0 16px rgba(110, 168, 254, 0.55);
+  background: var(--accent);
 }
 
 .tagline {
@@ -841,7 +840,7 @@ h1 {
 
 .segmented label:has(input:checked) {
   background: var(--accent-strong);
-  color: #081018;
+  color: var(--accent-ink, #fff);
   font-weight: 600;
 }
 
@@ -1796,7 +1795,7 @@ input.numeric-answer.incorrect {
 
 .btn-primary {
   background: var(--accent-strong);
-  color: #081018;
+  color: var(--accent-ink, #fff);
 }
 
 .btn-secondary {

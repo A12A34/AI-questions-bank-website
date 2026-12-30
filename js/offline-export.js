@@ -4,6 +4,16 @@
  * Completely standalone: zero server, zero build step, zero external dependencies required.
  */
 
+import {
+  PRESET_IDS,
+  THEME_PRESETS,
+  getOfflineThemeRuntimeData,
+  getOfflineThemeScriptSource,
+  getSharedThemeCss,
+  resolveThemeTokens,
+  tokensToCssDeclarations,
+} from "./theme-tokens.mjs";
+
 // ─── Serialization & Escaping Helpers ────────────────────────────────────────
 
 /**
@@ -85,9 +95,6 @@ function getOfflineStyles() {
       font-size: 17px;
       line-height: 1.6;
       min-height: 100vh;
-      background-image:
-        radial-gradient(1200px 500px at 10% -10%, rgba(77, 141, 255, 0.12), transparent 50%),
-        radial-gradient(800px 400px at 100% 0%, rgba(61, 214, 140, 0.06), transparent 45%);
     }
 
     .sr-only {
@@ -133,8 +140,7 @@ function getOfflineStyles() {
       width: 0.8rem;
       height: 0.8rem;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--ok));
-      box-shadow: 0 0 16px rgba(110, 168, 254, 0.55);
+      background: var(--accent);
     }
 
     .tagline {
@@ -216,7 +222,7 @@ function getOfflineStyles() {
 
     .segmented label:has(input:checked) {
       background: var(--accent-strong);
-      color: #081018;
+      color: var(--accent-ink, #fff);
     }
 
     .segmented input {
@@ -346,7 +352,7 @@ function getOfflineStyles() {
 
     .btn-link:hover, .btn-link:focus-visible {
       text-decoration: underline;
-      background: rgba(110, 168, 254, 0.12);
+      background: var(--accent-soft);
       outline: none;
     }
 
@@ -388,11 +394,11 @@ function getOfflineStyles() {
 
     .filter-chip:hover {
       border-color: var(--accent);
-      background: rgba(110, 168, 254, 0.12);
+      background: var(--accent-soft);
     }
 
     .filter-chip.is-active {
-      background: rgba(110, 168, 254, 0.16);
+      background: var(--accent-soft-strong);
       border-color: var(--accent);
       color: var(--text);
       font-weight: 600;
@@ -404,12 +410,12 @@ function getOfflineStyles() {
       opacity: 0.9;
       padding: 0.1rem 0.45rem;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.3);
-      color: var(--muted);
+      background: var(--chip-count-bg, rgba(0, 0, 0, 0.15));
+      color: var(--chip-count-text, var(--muted));
     }
 
     .filter-chip.is-active .chip-count {
-      background: rgba(110, 168, 254, 0.22);
+      background: var(--accent-soft-strong);
       color: var(--accent);
     }
 
@@ -431,7 +437,7 @@ function getOfflineStyles() {
     }
 
     .grouping-card:hover { border-color: var(--accent); }
-    .grouping-card:has(input:checked) { border-color: var(--accent); background: rgba(110, 168, 254, 0.12); }
+    .grouping-card:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
     .grouping-card:has(input:disabled) { opacity: 0.55; cursor: not-allowed; }
     .grouping-card input[type="radio"] { margin-top: 0.25rem; accent-color: var(--accent-strong); flex-shrink: 0; }
     .grouping-card-body { display: grid; gap: 0.18rem; }
@@ -456,7 +462,7 @@ function getOfflineStyles() {
     }
 
     .shuffle-option:hover:not(.is-disabled) { border-color: var(--accent); }
-    .shuffle-option:has(input:checked):not(.is-disabled) { border-color: rgba(110, 168, 254, 0.55); background: rgba(110, 168, 254, 0.08); }
+    .shuffle-option:has(input:checked):not(.is-disabled) { border-color: var(--accent-border); background: var(--accent-soft); }
     .shuffle-option.is-disabled { opacity: 0.5; cursor: not-allowed; }
     .shuffle-option input[type="checkbox"] { margin-top: 0.25rem; accent-color: var(--accent-strong); width: 1rem; height: 1rem; flex-shrink: 0; }
     .shuffle-option-body { display: grid; gap: 0.15rem; }
@@ -860,12 +866,12 @@ function getOfflineStyles() {
 
     .jump-btn.is-active {
       border-color: var(--accent-strong);
-      box-shadow: 0 0 0 2px rgba(77, 141, 255, 0.4);
+      box-shadow: var(--focus-shadow);
     }
 
     .jump-btn.is-answered {
-      background: #243044;
-      border-color: #3d4a60;
+      background: var(--answered-bg, var(--accent-soft));
+      border-color: var(--accent-border, var(--border));
     }
 
     .jump-btn.is-bookmarked::after {
@@ -909,7 +915,7 @@ function getOfflineStyles() {
       margin: 0.85rem 0 0;
       padding: 0.55rem 0.9rem;
       border-left: 3px solid var(--accent);
-      background: rgba(110, 168, 254, 0.08);
+      background: var(--accent-soft);
       border-radius: 0 10px 10px 0;
       color: var(--accent);
       font-size: 1.15rem;
@@ -960,7 +966,7 @@ function getOfflineStyles() {
       padding: 0.25rem 0.65rem;
       border: 1px solid var(--accent);
       border-radius: 0.5rem;
-      background: rgba(110, 168, 254, 0.08);
+      background: var(--accent-soft);
       color: var(--text);
       font-size: 0.85rem;
       font-weight: 600;
@@ -1366,6 +1372,21 @@ function getOfflineStyles() {
       --muted: #625773;
       --accent: #6041aa;
       --accent-strong: #6041aa;
+      --accent-hover: #4e348d;
+      --accent-ink: #ffffff;
+      --accent-soft: #6041aa1c;
+      --accent-soft-strong: #6041aa2e;
+      --accent-border: #6041aa7a;
+      --focus-shadow: 0 0 0 3px #6041aa55;
+      --answered-bg: #ece7f8;
+      --chip-count-bg: #eae4f6;
+      --chip-count-text: #302442;
+      --hero-bg: #e3d4fa;
+      --hero-end: #efe6ff;
+      --hero-border: #d4c5f2;
+      --hero-text: #30254d;
+      --hero-muted: #51466a;
+      --hero-accent: #58458e;
       --ok: #187047;
       --ok-bg: rgba(24, 112, 71, .1);
       --err: #ad2844;
@@ -1385,49 +1406,88 @@ function getOfflineStyles() {
       --muted: #b8b0ca;
       --accent: #c1afff;
       --accent-strong: #b9a4ff;
+      --accent-hover: #d1c4ff;
+      --accent-ink: #211637;
+      --accent-soft: #c1afff2e;
+      --accent-soft-strong: #c1afff47;
+      --accent-border: #c1afff99;
+      --focus-shadow: 0 0 0 3px #c1afff88;
+      --answered-bg: #362e50;
+      --chip-count-bg: #352d4e;
+      --chip-count-text: #f4f0ff;
+      --hero-bg: #2e2447;
+      --hero-end: #362952;
+      --hero-border: #51416e;
+      --hero-text: #f4f0ff;
+      --hero-muted: #d0c5e5;
+      --hero-accent: #c8b6ff;
       --ok: #65d99e;
       --err: #ff8fa5;
       --warn: #f0c14a;
     }
     body { background-image: none; font-size: 16px; }
     .app { width: min(100% - 4rem, 1320px); padding: 0 0 4rem; }
-    .topbar { min-height: 76px; margin-bottom: 2rem; padding: .8rem 0; justify-content: flex-start; }
+    .topbar { min-height: 76px; margin-bottom: 2rem; padding: .8rem 0; justify-content: flex-start; gap: .75rem; }
     .brand { letter-spacing: -.035em; font-size: 1.18rem; }
     .brand-mark {
       display: grid; place-items: center; width: 40px; height: 40px;
-      border-radius: 12px; background: #6041aa; color: white; box-shadow: none;
+      border-radius: 12px; background: var(--accent-strong); color: var(--accent-ink, #fff); box-shadow: none;
     }
     .brand-mark svg { width: 25px; height: 25px; }
     .tagline { border-left: 1px solid var(--border); padding-left: .9rem; }
-    #offline-theme-toggle { margin-left: auto; }
+    .offline-topbar-actions { margin-left: auto; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
     .quiz-header {
-      padding: 1.6rem 2rem; border: 1px solid #d4c5f2; border-radius: 20px;
-      background: #e9defb; color: #302442; margin-bottom: 1.5rem;
+      padding: 1.6rem 2rem; border: 1px solid var(--hero-border); border-radius: 20px;
+      background: linear-gradient(115deg, var(--hero-bg), var(--hero-end)); color: var(--hero-text); margin-bottom: 1.5rem;
     }
-    :root[data-theme="dark"] .quiz-header { background: #302649; color: var(--text); border-color: #51416e; }
     .quiz-title, .quiz-header-row .quiz-title {
       font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.15;
       letter-spacing: -.045em; overflow-wrap: anywhere;
     }
     .quiz-header-row { flex-wrap: wrap; }
     .offline-eyebrow {
-      margin: 0 0 .45rem; color: var(--accent); font-size: .72rem;
+      margin: 0 0 .45rem; color: var(--hero-accent, var(--accent)); font-size: .72rem;
       font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
     }
     .btn { border-radius: 9px; min-height: 40px; }
-    .btn-primary { background: var(--accent-strong); color: #fff; }
-    :root[data-theme="dark"] .btn-primary { color: #211637; }
-    .btn-primary:hover:not(:disabled) { background: #7658bd; color: white; }
+    .btn-primary { background: var(--accent-strong); color: var(--accent-ink, #fff); border-color: transparent; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover, var(--accent-strong)); color: var(--accent-ink, #fff); }
     .quiz-setup, .card, .jump-nav, .pinned-reference { box-shadow: var(--shadow); }
     .choice { border-radius: 10px; }
     :where(button, input, select, textarea, a):focus-visible {
       outline: 3px solid var(--accent) !important; outline-offset: 3px;
     }
+    .offline-appearance-dialog {
+      width: min(480px, calc(100% - 1.5rem)); max-height: min(88vh, 760px); padding: 0; overflow: hidden;
+      border: 1px solid var(--border); border-radius: 16px; background: var(--bg-elev); color: var(--text);
+      box-shadow: var(--shadow); overscroll-behavior: contain;
+    }
+    .offline-appearance-dialog::backdrop { background: rgba(8, 10, 18, 0.58); }
+    .offline-appearance-form { display: flex; flex-direction: column; max-height: min(88vh, 760px); }
+    .offline-appearance-header, .offline-appearance-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+      padding: .9rem 1.15rem; border-bottom: 1px solid var(--border); flex: none;
+    }
+    .offline-appearance-footer { border-bottom: 0; border-top: 1px solid var(--border); }
+    .offline-appearance-header h2 { margin: 0; font-size: 1.08rem; }
+    .offline-appearance-body {
+      flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+      padding: 1rem 1.15rem; display: grid; gap: .8rem;
+    }
+    .offline-appearance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+    .offline-appearance-dialog label { display: grid; gap: .3rem; font-size: .84rem; font-weight: 600; }
+    .offline-appearance-dialog select { width: 100%; padding: .48rem .6rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; }
+    .offline-appearance-dialog input[type="color"] { width: 48px; height: 38px; padding: 2px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); cursor: pointer; }
+    .offline-custom-toggle { display: flex !important; align-items: center; gap: .5rem; }
+    .offline-custom-colors { display: flex; flex-wrap: wrap; gap: .85rem; align-items: center; }
+    ${getSharedThemeCss()}
     @media (max-width: 680px) {
       .app { width: calc(100% - 2rem); padding: 0 0 3rem; }
       .topbar { min-height: 62px; margin-bottom: 1rem; }
       .tagline { display: none; }
+      .offline-topbar-actions { margin-left: 0; width: 100%; }
       .quiz-header { padding: 1.2rem; }
+      .offline-appearance-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -3730,20 +3790,29 @@ function getOfflineClientScript() {
  * @param {object} bank - Question bank containing `title` and `questions`
  * @returns {string} Standalone HTML document string
  */
-export function buildOfflineQuizHtml(bank, mathAssets = {}) {
+export function buildOfflineQuizHtml(bank, mathAssets = {}, initialPreferences = null) {
   const title = escapeHtml(bank?.title || "Question Bank");
   const jsonPayload = serializeJsonForScript(bank);
   const styles = getOfflineStyles();
   const clientScript = getOfflineClientScript();
   const mathScripts = [mathAssets.katex, mathAssets.autoRender].filter(Boolean).join("\n");
+  const resolved = resolveThemeTokens(initialPreferences || undefined, false);
+  const { mode, prefs, tokens, metaThemeColor } = resolved;
+  const themeConfigJson = serializeJsonForScript(getOfflineThemeRuntimeData(prefs));
+  const themeScript = getOfflineThemeScriptSource("qb-offline-appearance-v1");
+  const presetOptions = PRESET_IDS.map((id) => `<option value="${id}">${escapeHtml(THEME_PRESETS[id].label)}</option>`).join("");
+  const isDark = mode === "dark";
 
   return `<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="${mode}" data-preset="${prefs.preset}" data-text-size="${prefs.size}" data-background="${prefs.background}" data-font="${prefs.font}" data-density="${prefs.density}" data-contrast="${prefs.contrast}" data-motion="${prefs.motion}" style="color-scheme: ${mode}; ${escapeHtml(tokensToCssDeclarations(tokens))}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="${escapeHtml(metaThemeColor)}" />
     <title>${title}</title>
+    <script id="offline-theme-config" type="application/json">${themeConfigJson}</script>
     <style>${styles}\n${mathAssets.css || ""}</style>
+    <script>${themeScript}</script>
   </head>
   <body>
     <div class="app">
@@ -3753,8 +3822,41 @@ export function buildOfflineQuizHtml(bank, mathAssets = {}) {
           <span>Question Bank</span>
         </div>
         <p class="tagline">Offline study workspace</p>
-        <button type="button" id="offline-theme-toggle" class="btn btn-ghost" aria-pressed="false">Dark mode</button>
+        <div class="offline-topbar-actions">
+          <button type="button" id="offline-theme-toggle" class="btn btn-ghost" aria-pressed="${String(isDark)}">${isDark ? "Light mode" : "Dark mode"}</button>
+          <button type="button" id="offline-settings-toggle" class="btn btn-ghost" aria-haspopup="dialog">Settings</button>
+        </div>
       </header>
+      <dialog id="offline-appearance-dialog" class="offline-appearance-dialog" aria-labelledby="offline-appearance-title">
+        <form id="offline-appearance-form" class="offline-appearance-form">
+          <header class="offline-appearance-header">
+            <h2 id="offline-appearance-title">Appearance settings</h2>
+            <button type="button" data-close class="btn btn-ghost">Close</button>
+          </header>
+          <div class="offline-appearance-body">
+            <div class="offline-appearance-grid">
+              <label>Mode<select name="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>
+              <label>Preset<select name="preset">${presetOptions}</select></label>
+              <label>Background tint<select name="background"><option value="neutral">Neutral</option><option value="warm">Warm</option><option value="cool">Cool</option></select></label>
+              <label>Text size<select name="size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="extra">Extra Large</option></select></label>
+              <label>Font<select name="font"><option value="default">Default</option><option value="system">System</option><option value="serif">Serif</option><option value="monospace">Monospace</option></select></label>
+              <label>Density<select name="density"><option value="compact">Compact</option><option value="comfortable">Comfortable</option><option value="spacious">Spacious</option></select></label>
+              <label>Contrast<select name="contrast"><option value="standard">Standard</option><option value="high">High</option></select></label>
+              <label>Motion<select name="motion"><option value="normal">Normal</option><option value="reduced">Reduced</option></select></label>
+            </div>
+            <label>Accent color<input type="color" name="accent" /></label>
+            <label class="offline-custom-toggle"><input type="checkbox" name="customEnabled" /> Override surface &amp; text colors</label>
+            <div class="offline-custom-colors">
+              <label>Background<input type="color" name="customBg" /></label>
+              <label>Surface<input type="color" name="customSurface" /></label>
+              <label>Text<input type="color" name="customText" /></label>
+            </div>
+          </div>
+          <footer class="offline-appearance-footer">
+            <button type="button" data-reset class="btn btn-secondary">Reset to exported theme</button>
+          </footer>
+        </form>
+      </dialog>
 
       <main class="view" aria-labelledby="quiz-title">
         <header class="quiz-header">
@@ -3978,17 +4080,6 @@ export function buildOfflineQuizHtml(bank, mathAssets = {}) {
 
     <!-- Quiz Engine Runtime -->
     <script>${clientScript}</script>
-    <script>
-      (function () {
-        var button = document.getElementById("offline-theme-toggle");
-        button.addEventListener("click", function () {
-          var dark = document.documentElement.dataset.theme !== "dark";
-          document.documentElement.dataset.theme = dark ? "dark" : "light";
-          button.setAttribute("aria-pressed", String(dark));
-          button.textContent = dark ? "Light mode" : "Dark mode";
-        });
-      })();
-    </script>
   </body>
 </html>`;
 }
@@ -4083,10 +4174,10 @@ async function loadOfflineMathAssets() {
  * Builds the offline quiz HTML and triggers a browser download.
  * @param {object} bank - Question bank object
  */
-export async function downloadOfflineQuizHtml(bank) {
+export async function downloadOfflineQuizHtml(bank, initialPreferences = null) {
   const preparedBank = await inlineBankImages(bank);
   const mathAssets = await loadOfflineMathAssets();
-  const html = buildOfflineQuizHtml(preparedBank, mathAssets);
+  const html = buildOfflineQuizHtml(preparedBank, mathAssets, initialPreferences);
   const blob = new Blob([html], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const safeTitle = (bank?.title || "question-bank")

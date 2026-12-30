@@ -1,8 +1,8 @@
-import { initPreferences, getPreferences, restorePreferences } from "./preferences.mjs?v=3";
+import { initPreferences, getPreferences, restorePreferences } from "./preferences.mjs?v=4";
 import { initHosted, openHost } from "./hosted.mjs";
 import { mountAuthoring } from "./quiz-editor.mjs";
 import { api, dashboard, placementFields, node } from "./platform.js";
-import { downloadOfflineQuizHtml } from "./offline-export.js?v=2";
+import { downloadOfflineQuizHtml } from "./offline-export.js?v=3";
 
 const STORAGE_KEYS = {
   shuffleQuestions: "qb-shuffle-questions",
@@ -1342,7 +1342,7 @@ function renderHome() {
           const download = document.createElement("button"); download.type = "button"; download.className = "btn btn-secondary download-quiz"; download.textContent = "Download"; download.setAttribute("aria-label", "Download " + bank.title);
           download.addEventListener("click", async () => {
             download.disabled = true; download.textContent = "Downloading…";
-            try { const result = await api("quizzes/" + encodeURIComponent(bank.id)); await downloadOfflineQuizHtml({ ...result.quiz.content, id:bank.id }); }
+            try { const result = await api("quizzes/" + encodeURIComponent(bank.id)); await downloadOfflineQuizHtml({ ...result.quiz.content, id:bank.id }, getPreferences()); }
             catch(error) { showHomeError("Could not download quiz: " + error.message); }
             finally { download.disabled = false; download.textContent = "Download"; }
           }); entry.append(download); list.append(entry);
@@ -1366,7 +1366,7 @@ function renderHome() {
 async function exportCurrentBank() {
   if (!state.bank) return;
   try {
-    await downloadOfflineQuizHtml(state.bank);
+    await downloadOfflineQuizHtml(state.bank, getPreferences());
   } catch (error) {
     window.alert(`Could not create an offline quiz: ${error.message}`);
     console.error("[quiz] Offline export failed:", error);

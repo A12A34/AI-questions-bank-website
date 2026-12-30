@@ -41,3 +41,23 @@ test("offline progress validation and completion threshold",async()=>{
   assert.equal(isAutoComplete(60,false),false);
   assert.equal(isAutoComplete(60,true),true);
 });
+
+test("offline Study Hub HTML bakes user appearance preferences and valid scripts",async()=>{
+  const vm=require("node:vm");
+  const {buildOfflineStudyHtml}=await import("../js/study-content.mjs");
+  const html=buildOfflineStudyHtml(
+    "<section><h1>Lesson</h1></section>",
+    "<nav><a href='#lesson'>Lesson</a></nav>",
+    {theme:"dark",preset:"amber",background:"warm",size:"extra",font:"monospace",density:"compact",contrast:"high",motion:"reduced"}
+  );
+  assert.match(html,/data-theme="dark"/);
+  assert.match(html,/data-preset="amber"/);
+  assert.match(html,/data-text-size="extra"/);
+  assert.match(html,/data-font="monospace"/);
+  assert.match(html,/data-density="compact"/);
+  assert.match(html,/id="offline-theme-toggle"/);
+  assert.match(html,/id="offline-settings-toggle"/);
+  for(const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g)){
+    assert.doesNotThrow(()=>new vm.Script(match[1]));
+  }
+});

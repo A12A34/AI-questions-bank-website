@@ -1,4 +1,5 @@
 import {api} from "./platform.js";
+import {getPreferences} from "./preferences.mjs?v=4";
 import {renderMarkdown,toMarkdown,downloadFile,progressFile,parseProgress,isAutoComplete,offlineStudy} from "./study-content.mjs";
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -72,7 +73,7 @@ async function getLesson(id){return (await api("study/lessons/"+encodeURICompone
 async function downloadLessons(items,name){
   status("Preparing offline download…");
   const full=await Promise.all(items.map(l=>getLesson(l.id)));
-  const html=await offlineStudy(full);
+  const html=await offlineStudy(full, getPreferences());
   downloadFile(name.replace(/[^a-z0-9_-]+/gi,"-")+".html",html,"text/html");status("Offline download ready.");
 }
 async function reader(id,version) {
