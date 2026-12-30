@@ -1418,6 +1418,7 @@ function getOfflineClientScript() {
     if (reference.text) {
       const text = document.createElement("div");
       text.className = "pinned-reference-text";
+      text.dir = "auto";
       text.textContent = String(reference.text);
       content.append(text);
     }

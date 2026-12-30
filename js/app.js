@@ -542,6 +542,168 @@ function scheduleMathBatch(elements) {
   requestAnimationFrame(step);
 }
 
+function appendPinnedInline(parent, text) {
+  const re = /(!\[[^\]]*\]\([^)]+\)|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
+  let pos = 0;
+  for (const m of text.matchAll(re)) {
+    if (m.index > pos) parent.append(document.createTextNode(text.slice(pos, m.index)));
+    const s = m[0];
+    let node;
+    if (s.startsWith("![")) {
+      const a = s.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+      const src = a ? a[2].trim() : "";
+      if (src && isSafeImageSource(src)) {
+        node = document.createElement("img");
+        node.src = src;
+        node.alt = a[1];
+        node.loading = "lazy";
+      } else {
+        node = document.createTextNode(a ? a[1] : s);
+      }
+    } else if (s.startsWith("[")) {
+      const a = s.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      let href = "";
+      if (a) {
+        try {
+          const u = new URL(a[2].trim(), window.location.href);
+          if (u.protocol === "https:" || u.protocol === "http:") href = u.href;
+        } catch {}
+      }
+      if (href) {
+        node = document.createElement("a");
+        node.href = href;
+        node.textContent = a[1];
+        node.target = "_blank";
+        node.rel = "noopener noreferrer";
+      } else {
+        node = document.createTextNode(a ? a[1] : s);
+      }
+    } else if (s.startsWith("**")) {
+      node = document.createElement("strong");
+      node.textContent = s.slice(2, -2);
+    } else if (s.startsWith("*")) {
+      node = document.createElement("em");
+      node.textContent = s.slice(1, -1);
+    } else {
+      node = document.createElement("code");
+      node.textContent = s.slice(1, -1);
+    }
+    parent.append(node);
+    pos = m.index + s.length;
+  }
+  if (pos < text.length) parent.append(document.createTextNode(text.slice(pos)));
+}
+
+function renderPinnedMarkdown(rawText) {
+  const root = document.createElement("div");
+  root.className = "pinned-reference-text pinned-reference-rich";
+  root.dir = "auto";
+  const lines = String(rawText || "").replace(/\r/g, "").split("\n");
+  const splitRow = (line) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+  const isTableSep = (line) => /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line.trim());
+
+  let i = 0;
+  while (i < lines.length) {
+    const raw = lines[i++];
+    const line = raw.trim();
+    if (!line) continue;
+
+    if (line.startsWith("```")) {
+      const buf = [];
+      while (i < lines.length && !lines[i].trim().startsWith("```")) buf.push(lines[i++]);
+      if (i < lines.length) i++;
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      code.textContent = buf.join("\n");
+      pre.append(code);
+      root.append(pre);
+      continue;
+    }
+
+    if (/^[-*_]{3,}$/.test(line)) {
+      root.append(document.createElement("hr"));
+      continue;
+    }
+
+    const h = line.match(/^(#{1,6})\s+(.+)$/);
+    if (h) {
+      const heading = document.createElement("h" + Math.min(6, Math.max(3, h[1].length + 2)));
+      heading.className = "pinned-ref-h" + h[1].length;
+      heading.dir = "auto";
+      appendPinnedInline(heading, h[2]);
+      root.append(heading);
+      continue;
+    }
+
+    if (line.includes("|") && i < lines.length && isTableSep(lines[i])) {
+      const headers = splitRow(line);
+      i++; // skip separator
+      const wrap = document.createElement("div");
+      wrap.className = "pinned-ref-table-wrap";
+      const table = document.createElement("table");
+      table.className = "pinned-ref-table";
+      table.dir = "auto";
+      const thead = document.createElement("thead");
+      const htr = document.createElement("tr");
+      headers.forEach((cell) => {
+        const th = document.createElement("th");
+        th.dir = "auto";
+        appendPinnedInline(th, cell);
+        htr.append(th);
+      });
+      thead.append(htr);
+      table.append(thead);
+      const tbody = document.createElement("tbody");
+      while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
+        const cols = splitRow(lines[i++]);
+        const tr = document.createElement("tr");
+        headers.forEach((_, idx) => {
+          const td = document.createElement("td");
+          td.dir = "auto";
+          appendPinnedInline(td, cols[idx] ?? "");
+          tr.append(td);
+        });
+        tbody.append(tr);
+      }
+      table.append(tbody);
+      wrap.append(table);
+      root.append(wrap);
+      continue;
+    }
+
+    if (/^[-*]\s+/.test(line) || /^\d+\.\s+/.test(line)) {
+      const ordered = /^\d+\.\s+/.test(line);
+      const list = document.createElement(ordered ? "ol" : "ul");
+      list.dir = "auto";
+      const itemRe = ordered ? /^\d+\.\s+/ : /^[-*]\s+/;
+      const addItem = (s) => {
+        const li = document.createElement("li");
+        li.dir = "auto";
+        appendPinnedInline(li, s.replace(itemRe, ""));
+        list.append(li);
+      };
+      addItem(line);
+      while (i < lines.length && itemRe.test(lines[i].trim())) addItem(lines[i++].trim());
+      root.append(list);
+      continue;
+    }
+
+    if (line.startsWith("> ")) {
+      const bq = document.createElement("blockquote");
+      bq.dir = "auto";
+      appendPinnedInline(bq, line.slice(2));
+      root.append(bq);
+      continue;
+    }
+
+    const p = document.createElement("p");
+    p.dir = "auto";
+    appendPinnedInline(p, line);
+    root.append(p);
+  }
+  return root;
+}
+
 function renderPinnedReference(bank) {
   const reference = bank?.pinnedReferences;
   if (!els.pinnedReference || !els.pinnedReferenceContent) return;
@@ -550,10 +712,7 @@ function renderPinnedReference(bank) {
   if (!reference) return;
 
   if (reference.text) {
-    const text = document.createElement("div");
-    text.className = "pinned-reference-text";
-    text.textContent = String(reference.text);
-    els.pinnedReferenceContent.append(text);
+    els.pinnedReferenceContent.append(renderPinnedMarkdown(reference.text));
   }
 
   imageSources(reference.images ?? reference.image)
