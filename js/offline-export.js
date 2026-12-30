@@ -565,6 +565,127 @@ function getOfflineStyles() {
       line-height: 1.45;
     }
 
+    .pinned-reference-rich {
+      white-space: normal;
+      display: grid;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .pinned-reference-rich p,
+    .pinned-reference-rich ul,
+    .pinned-reference-rich ol,
+    .pinned-reference-rich blockquote,
+    .pinned-reference-rich pre {
+      margin: 0;
+    }
+
+    .pinned-reference-rich ul,
+    .pinned-reference-rich ol {
+      padding-inline-start: 1.25rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .pinned-reference-rich code {
+      padding: 0.1rem 0.3rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface);
+      font-size: 0.85em;
+    }
+
+    .pinned-reference-rich pre {
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      overflow-x: auto;
+    }
+
+    .pinned-reference-rich pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .pinned-reference-rich .pinned-ref-h1,
+    .pinned-reference-rich .pinned-ref-h2,
+    .pinned-reference-rich .pinned-ref-h3,
+    .pinned-reference-rich .pinned-ref-h4,
+    .pinned-reference-rich .pinned-ref-h5,
+    .pinned-reference-rich .pinned-ref-h6 {
+      margin: 0.6rem 0 0.15rem;
+      color: var(--accent);
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+
+    .pinned-reference-rich .pinned-ref-h1 { font-size: 1.12rem; font-weight: 700; }
+    .pinned-reference-rich .pinned-ref-h2 { font-size: 1.02rem; font-weight: 700; }
+    .pinned-reference-rich .pinned-ref-h3 { font-size: 0.94rem; font-weight: 700; }
+    .pinned-reference-rich .pinned-ref-h4 { font-size: 0.88rem; font-weight: 700; }
+    .pinned-reference-rich .pinned-ref-h5 { font-size: 0.84rem; font-weight: 600; }
+    .pinned-reference-rich .pinned-ref-h6 { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+
+    .pinned-reference-rich blockquote {
+      padding: 0.4rem 0.7rem;
+      border-inline-start: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 6px;
+    }
+
+    .pinned-reference-rich img {
+      display: block;
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin: 0.25rem 0;
+    }
+
+    .pinned-reference-rich hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 0.4rem 0;
+    }
+
+    .pinned-ref-table-wrap {
+      overflow-x: auto;
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .pinned-ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pinned-ref-table th,
+    .pinned-ref-table td {
+      padding: 0.4rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    .pinned-ref-table th {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .pinned-ref-table tbody tr:nth-child(even) td {
+      background: color-mix(in srgb, var(--surface) 45%, transparent);
+    }
+
+    .pinned-ref-table tr:last-child td {
+      border-bottom: 0;
+    }
+
     .pinned-reference-media {
       margin: 0;
     }
@@ -1408,6 +1529,193 @@ function getOfflineClientScript() {
     target.append(wrap);
   }
 
+  function appendPinnedInline(parent, text) {
+    const re = /(!\\[[^\\]]*\\]\\([^)]+\\)|\\[[^\\]]+\\]\\([^)]+\\)|\\*\\*[^*]+\\*\\*|__[^_]+__|~~[^~]+~~|\\*[^*]+\\*|\`[^\`]+\`)/g;
+    let pos = 0;
+    for (const m of text.matchAll(re)) {
+      if (m.index > pos) parent.append(document.createTextNode(text.slice(pos, m.index)));
+      const s = m[0];
+      let node;
+      if (s.startsWith("![")) {
+        const a = s.match(/^!\\[([^\\]]*)\\]\\(([^)]+)\\)$/);
+        const src = a ? a[2].trim() : "";
+        if (src && /^(https?:\\/\\/|\\/|\.\\/|\.\.\\/|data:image\\/)/i.test(src)) {
+          node = document.createElement("img");
+          node.src = src;
+          node.alt = a[1];
+          node.loading = "lazy";
+        } else {
+          node = document.createTextNode(a ? a[1] : s);
+        }
+      } else if (s.startsWith("[")) {
+        const a = s.match(/^\\[([^\\]]+)\\]\\(([^)]+)\\)$/);
+        let href = "";
+        if (a) {
+          try {
+            const u = new URL(a[2].trim(), window.location.href);
+            if (u.protocol === "https:" || u.protocol === "http:") href = u.href;
+          } catch {}
+        }
+        if (href) {
+          node = document.createElement("a");
+          node.href = href;
+          node.textContent = a[1];
+          node.target = "_blank";
+          node.rel = "noopener noreferrer";
+        } else {
+          node = document.createTextNode(a ? a[1] : s);
+        }
+      } else if (s.startsWith("**") || s.startsWith("__")) {
+        node = document.createElement("strong");
+        appendPinnedInline(node, s.slice(2, -2));
+      } else if (s.startsWith("~~")) {
+        node = document.createElement("del");
+        appendPinnedInline(node, s.slice(2, -2));
+      } else if (s.startsWith("*")) {
+        node = document.createElement("em");
+        appendPinnedInline(node, s.slice(1, -1));
+      } else {
+        node = document.createElement("code");
+        node.textContent = s.slice(1, -1);
+      }
+      parent.append(node);
+      pos = m.index + s.length;
+    }
+    if (pos < text.length) parent.append(document.createTextNode(text.slice(pos)));
+  }
+
+  function renderPinnedMarkdown(rawText) {
+    const root = document.createElement("div");
+    root.className = "pinned-reference-text pinned-reference-rich";
+    root.dir = "auto";
+    const lines = String(rawText || "").replace(/\\r/g, "").split("\\n");
+    const splitRow = (line) => {
+      const trimmed = line.trim().replace(/^\\|/, "").replace(/(?<!\\\\)\\|$/, "");
+      return trimmed.split(/(?<!\\\\)\\|/).map((c) => c.replace(/\\\\\\|/g, "|").trim());
+    };
+    const isTableSep = (line) => /^\\|?\\s*:?-{1,}:?\\s*(\\|\\s*:?-{1,}:?\\s*)+\\|?$/.test(line.trim());
+    const parseAlign = (cell) => {
+      const c = cell.trim();
+      if (c.startsWith(":") && c.endsWith(":")) return "center";
+      if (c.endsWith(":")) return "end";
+      if (c.startsWith(":")) return "start";
+      return "";
+    };
+
+    let i = 0;
+    while (i < lines.length) {
+      const raw = lines[i++];
+      const line = raw.trim();
+      if (!line) continue;
+
+      if (line.startsWith("\`\`\`")) {
+        const buf = [];
+        while (i < lines.length && !lines[i].trim().startsWith("\`\`\`")) buf.push(lines[i++]);
+        if (i < lines.length) i++;
+        const pre = document.createElement("pre");
+        const code = document.createElement("code");
+        code.textContent = buf.join("\\n");
+        pre.append(code);
+        root.append(pre);
+        continue;
+      }
+
+      if (/^[-*_]{3,}$/.test(line)) {
+        root.append(document.createElement("hr"));
+        continue;
+      }
+
+      const h = line.match(/^(#{1,6})\\s+(.+?)\\s*#*$/);
+      if (h) {
+        const level = h[1].length;
+        const heading = document.createElement("h" + Math.min(6, Math.max(3, level + 2)));
+        heading.className = "pinned-ref-h" + level;
+        heading.dir = "auto";
+        appendPinnedInline(heading, h[2]);
+        root.append(heading);
+        continue;
+      }
+
+      if (line.includes("|") && i < lines.length && isTableSep(lines[i])) {
+        const headers = splitRow(line);
+        const alignments = splitRow(lines[i]).map(parseAlign);
+        i++;
+        const wrap = document.createElement("div");
+        wrap.className = "pinned-ref-table-wrap";
+        const table = document.createElement("table");
+        table.className = "pinned-ref-table";
+        table.dir = "auto";
+        const thead = document.createElement("thead");
+        const htr = document.createElement("tr");
+        headers.forEach((cell, idx) => {
+          const th = document.createElement("th");
+          th.scope = "col";
+          th.dir = "auto";
+          if (alignments[idx]) th.style.textAlign = alignments[idx];
+          appendPinnedInline(th, cell);
+          htr.append(th);
+        });
+        thead.append(htr);
+        table.append(thead);
+        const tbody = document.createElement("tbody");
+        while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
+          const cols = splitRow(lines[i++]);
+          const tr = document.createElement("tr");
+          headers.forEach((_, idx) => {
+            const td = document.createElement("td");
+            td.dir = "auto";
+            if (alignments[idx]) td.style.textAlign = alignments[idx];
+            appendPinnedInline(td, cols[idx] ?? "");
+            tr.append(td);
+          });
+          tbody.append(tr);
+        }
+        table.append(tbody);
+        wrap.append(table);
+        root.append(wrap);
+        continue;
+      }
+
+      if (/^[-*+]\\s+/.test(line) || /^\\d+\\.\\s+/.test(line)) {
+        const ordered = /^\\d+\\.\\s+/.test(line);
+        const list = document.createElement(ordered ? "ol" : "ul");
+        list.dir = "auto";
+        const itemRe = ordered ? /^\\d+\\.\\s+/ : /^[-*+]\\s+/;
+        const addItem = (s) => {
+          const li = document.createElement("li");
+          li.dir = "auto";
+          appendPinnedInline(li, s.replace(itemRe, ""));
+          list.append(li);
+        };
+        addItem(line);
+        while (i < lines.length && itemRe.test(lines[i].trim())) addItem(lines[i++].trim());
+        root.append(list);
+        continue;
+      }
+
+      if (/^>\\s?/.test(line)) {
+        const bq = document.createElement("blockquote");
+        bq.dir = "auto";
+        const quoteLines = [line.replace(/^>\\s?/, "")];
+        while (i < lines.length && /^>\\s?/.test(lines[i].trim())) {
+          quoteLines.push(lines[i++].trim().replace(/^>\\s?/, ""));
+        }
+        quoteLines.forEach((ql, idx) => {
+          if (idx > 0) bq.append(document.createElement("br"));
+          appendPinnedInline(bq, ql);
+        });
+        root.append(bq);
+        continue;
+      }
+
+      const p = document.createElement("p");
+      p.dir = "auto";
+      appendPinnedInline(p, line);
+      root.append(p);
+    }
+    return root;
+  }
+
   function renderPinnedReference() {
     const panel = document.getElementById("pinned-reference");
     const content = document.getElementById("pinned-reference-content");
@@ -1416,11 +1724,7 @@ function getOfflineClientScript() {
     content.replaceChildren();
 
     if (reference.text) {
-      const text = document.createElement("div");
-      text.className = "pinned-reference-text";
-      text.dir = "auto";
-      text.textContent = String(reference.text);
-      content.append(text);
+      content.append(renderPinnedMarkdown(reference.text));
     }
 
     safeImages(reference.images ?? reference.image).forEach((image) => {

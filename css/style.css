@@ -2115,7 +2115,8 @@ input.numeric-answer.incorrect {
 .pinned-reference-rich {
   white-space: normal;
   display: grid;
-  gap: 0.45rem;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
 .pinned-reference-rich p,
@@ -2133,23 +2134,50 @@ input.numeric-answer.incorrect {
   gap: 0.25rem;
 }
 
+.pinned-reference-rich code {
+  padding: 0.1rem 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  font-size: 0.85em;
+}
+
+.pinned-reference-rich pre {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.pinned-reference-rich pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
 .pinned-reference-rich .pinned-ref-h1,
 .pinned-reference-rich .pinned-ref-h2,
 .pinned-reference-rich .pinned-ref-h3,
 .pinned-reference-rich .pinned-ref-h4,
 .pinned-reference-rich .pinned-ref-h5,
 .pinned-reference-rich .pinned-ref-h6 {
-  margin: 0.55rem 0 0.1rem;
+  margin: 0.6rem 0 0.15rem;
   color: var(--accent);
   line-height: 1.3;
+  text-wrap: balance;
+  scroll-margin-top: 1rem;
 }
 
-.pinned-reference-rich .pinned-ref-h1 { font-size: 1.05rem; }
-.pinned-reference-rich .pinned-ref-h2 { font-size: 0.96rem; }
-.pinned-reference-rich .pinned-ref-h3 { font-size: 0.88rem; }
+.pinned-reference-rich .pinned-ref-h1 { font-size: 1.12rem; font-weight: 700; }
+.pinned-reference-rich .pinned-ref-h2 { font-size: 1.02rem; font-weight: 700; }
+.pinned-reference-rich .pinned-ref-h3 { font-size: 0.94rem; font-weight: 700; }
+.pinned-reference-rich .pinned-ref-h4 { font-size: 0.88rem; font-weight: 700; }
+.pinned-reference-rich .pinned-ref-h5 { font-size: 0.84rem; font-weight: 600; }
+.pinned-reference-rich .pinned-ref-h6 { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
 
 .pinned-reference-rich blockquote {
-  padding: 0.35rem 0.65rem;
+  padding: 0.4rem 0.7rem;
   border-inline-start: 3px solid var(--accent);
   background: var(--surface);
   border-radius: 6px;
@@ -2166,11 +2194,12 @@ input.numeric-answer.incorrect {
 .pinned-reference-rich hr {
   border: 0;
   border-top: 1px solid var(--border);
-  margin: 0.35rem 0;
+  margin: 0.4rem 0;
 }
 
 .pinned-ref-table-wrap {
   overflow-x: auto;
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: 8px;
 }
@@ -2179,20 +2208,26 @@ input.numeric-answer.incorrect {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .pinned-ref-table th,
 .pinned-ref-table td {
-  padding: 0.35rem 0.5rem;
+  padding: 0.4rem 0.55rem;
   border-bottom: 1px solid var(--border);
   text-align: start;
   vertical-align: top;
+  overflow-wrap: anywhere;
 }
 
 .pinned-ref-table th {
   background: var(--surface);
   color: var(--accent);
   font-weight: 700;
+}
+
+.pinned-ref-table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--surface) 45%, transparent);
 }
 
 .pinned-ref-table tr:last-child td {
