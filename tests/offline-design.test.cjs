@@ -9,6 +9,7 @@ test("offline exports include standalone purple themes and valid scripts", async
   assert.match(html, /id="offline-theme-toggle"/);
   assert.match(html, /--accent: #6041aa/);
   assert.match(html, /:root\[data-theme="dark"\]/);
+  assert.match(html, /pinnedReferences:\s*parsed\.pinnedReferences/);
   for (const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     assert.doesNotThrow(() => new vm.Script(match[1]));
   }

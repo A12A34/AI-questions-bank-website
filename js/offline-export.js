@@ -1680,6 +1680,7 @@ function getOfflineClientScript() {
       id: parsed.id || "quiz",
       title: parsed.title || "Question Bank",
       questions: validQuestions,
+      pinnedReferences: parsed.pinnedReferences,
     };
   }
 
