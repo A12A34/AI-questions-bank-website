@@ -327,6 +327,12 @@
       "subject": "Machine Learning",
       "gradeLevel": "University",
       "difficulty": "Intermediate"
+    },
+    {
+      "id": "arabic-final-exam",
+      "title": "Arabic Final Exam",
+      "file": "final/arabic-final-exam.json",
+      "subject": "Final"
     }
   ]
 }
